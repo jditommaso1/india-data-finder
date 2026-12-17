@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from build import ACCESS, STATES, UNION_TERRITORIES, load, problems  # noqa: E402
 from build_backdrop import END, START, build_scene  # noqa: E402
 from common import SITE, SITE_DATA  # noqa: E402
-from stamp import site_version  # noqa: E402
+from stamp import PAGES, site_version  # noqa: E402
 
 # The publishers' own domains. A link elsewhere (a news story, a mirror) is a mistake.
 OFFICIAL = (
@@ -82,10 +82,12 @@ def test_site_matches_catalogue(cat, site_cat):
     assert national == sorted(national), "national datasets must come before state sources"
 
 
-def test_site_is_stamped_and_has_the_backdrop():
-    html = (SITE / "index.html").read_text(encoding="utf-8")
+@pytest.mark.parametrize("page", sorted(PAGES))
+def test_site_is_stamped_and_has_the_backdrop(page):
+    html = (SITE / page).read_text(encoding="utf-8")
     v = site_version()
     assert f'<meta name="version" content="{v}">' in html, "run pipeline/build.py to restamp"
-    assert f'"style.css?v={v}"' in html and f'"app.js?v={v}"' in html
+    for asset in PAGES[page]:
+        assert f'"{asset}?v={v}"' in html, f"{asset} in {page}"
     assert html.count(START) == 1 and html.count(END) == 1
     assert build_scene() in html

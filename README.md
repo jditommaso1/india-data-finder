@@ -57,7 +57,29 @@ uv run python -m http.server 8010 --bind 127.0.0.1 -d site
 
 then open http://127.0.0.1:8010/.
 
-## How it works
+## Compare data
+
+`site/compare.html` charts series from the Reserve Bank of India's two statistical handbooks
+(*Handbook of Statistics on Indian States* and *Handbook of Statistics on the Indian Economy*,
+2025-26 editions): find a table, pick up to 8 states or series, and switch between the values,
+the % change from the year before and an index. The chart can be downloaded as CSV and shared
+as a link. Every chart links to the RBI's own table.
+
+The tables are read from the handbooks' PDFs by `pipeline/rbi_tables.py`:
+
+1. Download the two whole-book PDFs from the RBI's publication pages in a browser (the RBI's
+   server answers scripts with a bot check, so this step is by hand) and save them in `raw/rbi/`
+   (not committed).
+2. Run `uv run python pipeline/rbi_tables.py` (the first run reads every page, which takes about
+   ten minutes; the pages are then kept next to the PDF), then `uv run python pipeline/build.py`.
+
+A table is published only if every number in it reads cleanly: a row or column of years,
+numbers (or a "no data" mark) in every cell, state names it recognises, and no figure that
+appears twice with two values. Everything else is listed with the reason in
+`data/rbi-tables-report.md`. Where the base year changes, both bases are kept and the chart
+marks the break rather than joining them. `pipeline/tests/test_compare.py` also checks a
+handful of figures typed in by hand from the printed pages.
+
 
 A static site: `site/index.html`, `site/style.css` and `site/app.js`, no libraries. The search
 runs in the browser: a query is matched to topics (through the words in `topics.yaml`), to

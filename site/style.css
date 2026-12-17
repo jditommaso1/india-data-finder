@@ -208,6 +208,92 @@ mark { background: none; color: var(--accent-hover); font-weight: inherit; text-
 .foot p { margin: 0 0 6px; max-width: 900px; }
 .foot a { color: inherit; }
 
+/* Pages: Find datasets | Compare data */
+.nav { display: flex; gap: 4px; margin-left: auto; align-self: center; }
+.nav a {
+  color: var(--ink-2); text-decoration: none; font-size: .933rem;
+  padding: 5px 11px; border: 1px solid transparent; border-radius: 999px;
+}
+.nav a:hover { color: var(--ink); border-color: var(--line-strong); }
+.nav a[aria-current="page"] { color: var(--accent-ink); background: var(--accent); }
+
+/* Compare: the table finder */
+.picker { position: relative; }
+.table-list {
+  position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 20; margin: 0; padding: 6px;
+  list-style: none; max-height: min(60vh, 460px); overflow: auto;
+  background: var(--surface); border: 1px solid var(--line-strong); border-radius: 10px; box-shadow: var(--shadow);
+}
+.table-list .list-group { padding: 8px 10px 4px; color: var(--ink-3); font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
+.table-list .option { display: flex; flex-direction: column; gap: 1px; padding: 7px 10px; border-radius: 7px; cursor: pointer; }
+.table-list .option:hover, .table-list .option[aria-selected="true"] { background: var(--surface-2); }
+.table-list .option[aria-selected="true"] { box-shadow: inset 2px 0 0 var(--accent); }
+.opt-title { color: var(--ink); }
+.opt-meta { font-size: .8rem; }
+
+/* Compare: which states or series */
+.series-pick { margin-top: 14px; }
+.series-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+.link-btn { margin-left: auto; font: .867rem var(--sans); color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.link-btn:hover { color: var(--accent-hover); }
+.series-chips { display: flex; flex-wrap: wrap; gap: 4px; max-height: 172px; overflow: auto; padding: 2px; }
+.chip.pick[aria-pressed="false"] { text-decoration: none; border-style: solid; border-color: var(--line); color: var(--ink-2); }
+.chip.pick[aria-pressed="false"]::before { box-shadow: inset 0 0 0 1px var(--ink-3); }
+.chip.pick[aria-pressed="true"] { color: var(--ink); border-color: var(--ink-3); background: var(--surface-2); }
+.chip.pick:disabled { opacity: .45; cursor: not-allowed; }
+.chip.pick:disabled:hover { border-color: var(--line); color: var(--ink-2); }
+.seg { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.seg button {
+  font: .867rem/1 var(--sans); color: var(--ink-2); cursor: pointer;
+  background: transparent; border: 1px solid var(--line-strong); border-radius: 999px; padding: 6px 11px;
+}
+.seg button:hover { color: var(--ink); border-color: var(--accent); }
+.seg button[aria-pressed="true"] { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+.range { display: flex; gap: 10px; align-items: center; }
+.range label { display: flex; align-items: center; gap: 6px; }
+
+/* Compare: the chart */
+.chart-title { margin-bottom: 2px; }
+.chart-sub { margin: 0 0 10px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 8px; font-size: .867rem; color: var(--ink-2); }
+.key { display: inline-flex; align-items: center; gap: 6px; }
+.key-line { display: inline-block; width: 14px; height: 2px; border-radius: 1px; flex: none; }
+.chart-wrap { position: relative; }
+#chart { display: block; width: 100%; outline-offset: 4px; touch-action: pan-y; }
+#chart .grid line { stroke: #12383c; stroke-width: 1; shape-rendering: crispEdges; }
+#chart .grid line.zero { stroke: #2b5a5f; }
+#chart .axis-label { fill: var(--ink-3); font: 12px var(--sans); font-variant-numeric: tabular-nums; }
+#chart .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+#chart .dot { stroke: var(--surface); stroke-width: 2; }
+#chart .ref { stroke: var(--ink-3); stroke-width: 1.5; stroke-dasharray: 6 4; }
+#chart .ref-label { paint-order: stroke; stroke: #051315; stroke-width: 4px; stroke-linejoin: round; }
+#chart .cross { stroke: var(--ink-3); stroke-width: 1; pointer-events: none; }
+#chart .hit { fill: transparent; cursor: crosshair; }
+#chart .end-label line { stroke-width: 2; stroke-linecap: round; }
+#chart .end-label text { fill: var(--ink-2); font: 12.5px var(--sans); }
+.tip {
+  position: absolute; top: 8px; z-index: 5; pointer-events: none; min-width: 150px; max-width: 280px;
+  padding: 8px 10px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 8px; box-shadow: var(--shadow);
+  font-size: .867rem;
+}
+.tip-head { color: var(--ink-3); margin-bottom: 4px; }
+.tip-row { display: grid; grid-template-columns: 14px auto 1fr; align-items: center; gap: 8px; line-height: 1.6; }
+.tip-row strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+.tip-row .muted { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chart-note { margin: 8px 0 0; }
+.chart-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn.ghost:hover { background: var(--surface-2); color: var(--accent-hover); border-color: var(--accent-hover); }
+.data-table { margin-top: 14px; }
+.data-table summary { cursor: pointer; color: var(--ink-2); }
+.data-table summary:hover { color: var(--ink); }
+.table-scroll { overflow: auto; max-height: 420px; margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; }
+.data-table table { border-collapse: collapse; font-size: .867rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.data-table th, .data-table td { padding: 5px 10px; border-bottom: 1px solid var(--line); text-align: right; }
+.data-table thead th { position: sticky; top: 0; background: var(--surface); color: var(--ink-3); font-weight: 500; }
+.data-table tbody th { position: sticky; left: 0; background: var(--surface); text-align: left; font-weight: 500; color: var(--ink); }
+.source { margin: 14px 0 0; color: var(--ink-2); }
+
 /* Backdrop: the animated hexagon scene from the author's HUD theme for the Claude app, in cyan
    (markup written into index.html by pipeline/build_backdrop.py). Fixed behind everything and
    never catching clicks; content sits on frosted panels over it. CSS animation only. Readers
@@ -251,6 +337,8 @@ mark { background: none; color: var(--accent-hover); font-weight: inherit; text-
 
 @media (max-width: 640px) {
   .tagline { display: none; }
+  .top-inner { flex-wrap: wrap; gap: 6px 12px; }
+  .range { flex-wrap: wrap; }
   h1, .brand { font-size: 1.35rem; }
   .card { padding: 12px 12px 14px; }
   .group-head { margin-left: -12px; margin-right: -12px; padding-left: 12px; padding-right: 12px; }

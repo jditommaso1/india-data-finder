@@ -1,4 +1,4 @@
-"""The animated hexagon backdrop, written inline into site/index.html (copied from Policy Lab).
+"""The animated hexagon backdrop, written inline into each page (copied from Policy Lab).
 
 A port of the "Backdrop" scene from the author's HUD theme for the Claude desktop app
 (recoloured cyan): a dim hex grid on near-black, two soft glows, traces that walk the hexagon
@@ -157,19 +157,23 @@ def build_scene() -> str:
     ])
 
 
+PAGES = ["index.html", "compare.html"]
+
+
 def write_backdrop() -> int:
-    """Replace the markup between the backdrop markers in index.html; returns its size."""
-    page = SITE / "index.html"
-    html = page.read_text(encoding="utf-8")
+    """Replace the markup between the backdrop markers in each page; returns its size."""
     block = f'{START}\n<div class="backdrop" aria-hidden="true">\n{build_scene()}\n</div>\n{END}'
     pattern = re.compile(re.escape(START) + ".*?" + re.escape(END), re.S)
-    if pattern.search(html):
-        html = pattern.sub(lambda _: block, html)
-    else:
-        html = html.replace("<body>\n", f"<body>\n{block}\n", 1)
-    page.write_text(html, encoding="utf-8", newline="\n")
+    for name in PAGES:
+        page = SITE / name
+        html = page.read_text(encoding="utf-8")
+        if pattern.search(html):
+            html = pattern.sub(lambda _: block, html)
+        else:
+            html = html.replace("<body>\n", f"<body>\n{block}\n", 1)
+        page.write_text(html, encoding="utf-8", newline="\n")
     return len(block)
 
 
 if __name__ == "__main__":
-    print(f"wrote the backdrop into index.html ({write_backdrop() / 1024:.0f} kB)")
+    print(f"wrote the backdrop into {', '.join(PAGES)} ({write_backdrop() / 1024:.0f} kB)")
