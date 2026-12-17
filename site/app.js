@@ -1,6 +1,7 @@
 /* India Data Finder.
    Type a topic -> see the national datasets about it, then the state-level sources.
-   Name a state (or pick one) -> see only that state's own sources.
+   Name a state (or pick one) -> see that state's own sources first, then the national datasets
+   that give figures for each state.
    Everything is static: data/catalogue.json (built from catalogue/*.yaml by pipeline/build.py)
    holds the datasets, the topic words and the licence texts. Search runs in the browser.
    The search, access filter and state live in the URL (?q=health&state=Kerala&access=free)
@@ -80,23 +81,28 @@
     const all = raw.trim() === "*";
     const topical = p.words.length > 0 || all;
     const pick = (d) => (all ? 1 : score(d, p));
+    const best = (list) => list.map((d) => [d, pick(d)]).filter(([, s]) => s > 0)
+      .sort((a, b) => b[1] - a[1] || a[0].name.localeCompare(b[0].name)).map(([d]) => d);
+    const nationalAll = cat.datasets.filter((d) => d.level === "national");
     let fallback = false;
-    // Searching for a state (typed, or picked in the State menu) shows only that state's own
-    // sources; national datasets appear only when no state is chosen.
+    // Searching for a state (typed, or picked in the State menu) shows that state's own sources
+    // first, then the national datasets that give figures for each state.
     if (state) {
       const own = cat.datasets.filter((d) => d.level === "state" && d.state === state);
-      let states = own;
-      if (topical && !all) {
-        // With a topic too, the state's sources that cover it, best first; if none do, all of
-        // the state's sources, so the search never comes back empty.
-        const scored = own.map((d) => [d, pick(d)]).filter(([, s]) => s > 0).sort((a, b) => b[1] - a[1]);
-        states = scored.length ? scored.map(([d]) => d) : own;
-        fallback = !scored.length;
+      const withStates = nationalAll.filter((d) => (d.breakdowns || []).includes("state"));
+      if (!p.words.length) {
+        // A state on its own: all of its sources, then every national dataset with state
+        // figures, flagship sources first.
+        const national = withStates.slice().sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || a.name.localeCompare(b.name));
+        return { p, state, national, states: own, topical: false, fallback };
       }
-      return { p, state, national: [], states, topical: false, fallback };
+      // With a topic too, the state's sources that cover it, best first; if none do, all of the
+      // state's sources, so its own section is never empty.
+      const scored = best(own);
+      fallback = !scored.length;
+      return { p, state, national: best(withStates), states: fallback ? own : scored, topical: true, fallback };
     }
-    const national = topical ? cat.datasets.filter((d) => d.level === "national").map((d) => [d, pick(d)])
-      .filter(([, s]) => s > 0).sort((a, b) => b[1] - a[1] || a[0].name.localeCompare(b[0].name)).map(([d]) => d) : [];
+    const national = topical ? best(nationalAll) : [];
     // Across all states: the sources that cover the topic, grouped by state in alphabetical order.
     const states = topical ? cat.datasets.filter((d) => d.level === "state").map((d) => [d, pick(d)])
       .filter(([, s]) => s > 0).sort((a, b) => a[0].state.localeCompare(b[0].state) || b[1] - a[1]).map(([d]) => d) : [];
@@ -168,37 +174,42 @@
 
     el.intro.hidden = !!searching;
     el.summary.hidden = !searching;
-    el.national.hidden = !r.topical;
-    el.statewise.hidden = !(r.state || r.topical);
+    el.national.hidden = !(r.topical || r.state);
+    el.statewise.hidden = !(r.topical || r.state);
     el.empty.hidden = true;
 
     if (!searching) { syncUrl(); return; }
 
+    // With a state, its own sources come first; otherwise the national datasets do.
+    const [first, second] = r.state ? [el.statewise, el.national] : [el.national, el.statewise];
+    if (first.nextElementSibling !== second) first.after(second);
+
     const all = raw.trim() === "*";
     const topic = r.p.words.join(" ");
+    const what = all ? "the whole catalogue" : `“${esc(r.state ? topic : raw.trim())}”`;
     const sources = (n) => `<strong>${n}</strong> state-level source${n === 1 ? "" : "s"}`;
+    const datasets = (n) => `<strong>${n}</strong> national dataset${n === 1 ? "" : "s"}`;
     const hiddenNote = hiddenCount ? ` <span class="muted">${hiddenCount} more hidden by the access filter.</span>` : "";
     if (r.state) {
-      el.summary.innerHTML = (r.fallback
-        ? `No ${esc(r.state)} source is listed under “${esc(topic)}”, so here are all ${sources(sts.length)} for ${esc(r.state)}.`
-        : topic
-          ? `Results for “${esc(topic)}” in ${esc(r.state)}: ${sources(sts.length)}.`
-          : `${esc(r.state)}: ${sources(sts.length)}.`) + hiddenNote;
+      const st = esc(r.state);
+      el.summary.innerHTML = (topic ? `Results for ${what} in ${st}: ` : `${st}: `) +
+        `${sources(sts.length)} from ${st} itself, then ${datasets(nat.length)} with figures for ${st}.` + hiddenNote;
+      el.national.querySelector(".group-title").textContent = `National datasets with figures for ${r.state}`;
     } else {
-      const what = all ? "The whole catalogue" : `Results for “${esc(raw.trim())}”`;
-      el.summary.innerHTML = `${what}: <strong>${nat.length}</strong> national dataset${nat.length === 1 ? "" : "s"} and ${sources(sts.length)}.` + hiddenNote;
+      el.summary.innerHTML = `${all ? "The whole catalogue" : `Results for ${what}`}: ${datasets(nat.length)} and ${sources(sts.length)}.` + hiddenNote;
+      el.national.querySelector(".group-title").textContent = "National datasets";
     }
 
-    el.nationalCount.textContent = r.topical ? `${nat.length}` : "";
+    el.nationalCount.textContent = `${nat.length}`;
     el.nationalList.innerHTML = nat.map((d) => nationalCard(d, r.p)).join("");
-    if (r.topical && !nat.length) {
+    if (!nat.length) {
       el.nationalList.innerHTML = `<li class="muted">No national dataset matches${hiddenCount ? " with these access types" : ""}.</li>`;
     }
 
     el.stateCount.textContent = `${sts.length}`;
     el.stateList.innerHTML = sts.map((d) => stateRow(d, r.p, !!r.state && sts.length <= 3)).join("");
     el.stateNote.textContent = r.state
-      ? `National datasets are hidden while a state is chosen; most of them also give figures for ${r.state}. Search without a state to see them.`
+      ? (r.fallback ? `None of ${r.state}'s own sources is listed under “${topic}”, so all of them are shown.` : "")
       : (sts.length ? "Each state's statistics office and Economic Survey. Click a row for details, or pick a state above." : "");
     if (!sts.length) {
       el.stateList.innerHTML = r.state
@@ -206,7 +217,7 @@
         : `<li class="muted">No state-level source matches. Most national datasets above give figures for each state.</li>`;
     }
 
-    if (r.topical && !nat.length && !sts.length) {
+    if (!r.state && r.topical && !nat.length && !sts.length) {
       el.national.hidden = el.statewise.hidden = true;
       el.empty.hidden = false;
       el.empty.innerHTML = `<p>Nothing matches ${what}${hiddenCount ? " with these access types" : ""}. Try a broader topic:</p>` +
