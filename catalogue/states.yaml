@@ -1,0 +1,646 @@
+# State-level sources: published by (or only about) one state or union territory. Shown after
+# the national datasets in search results.
+#
+# Same fields as national.yaml, plus `state`. For most states there is one entry for the
+# state's statistics office (Directorate of Economics and Statistics, DES) and, where the
+# Economic Survey is published on a separate official site, a second entry for that.
+#
+# Topics are kept to what these publications reliably cover, so a search for a topic does not
+# list every state. Searching a state's name lists all of its sources.
+#
+# Checked against each official site (or the publisher's own documents) in December 2026.
+# Several Indian government sites are slow or time out from outside India; the links are the
+# official addresses even when they do not open from abroad.
+
+- id: ap-des
+  state: Andhra Pradesh
+  name: Directorate of Economics and Statistics, Andhra Pradesh – publications
+  publisher: Directorate of Economics and Statistics, Government of Andhra Pradesh
+  topics: [economy, agriculture, prices, population]
+  covers: >-
+    Statistical Abstract, Districts at a Glance and District Handbooks of Statistics, GSDP and
+    district domestic product estimates, Agricultural Statistics at a Glance, Season and Crop
+    Reports, and monthly price bulletins. The state's annual Socio-Economic Survey is prepared by
+    the Planning Department and tabled with the budget.
+  breakdowns: [district]
+  years: Annual editions (Statistical Abstract 2024 is the latest listed)
+  updates: Annual
+  access: free
+  license: unstated
+  url: https://des.ap.gov.in/MainPage.do?mode=menuBind&tabname=publications
+
+- id: arunachal-des
+  state: Arunachal Pradesh
+  name: Statistical Abstract of Arunachal Pradesh and state publications
+  publisher: Directorate of Economics and Statistics, Government of Arunachal Pradesh
+  topics: [economy, prices, agriculture, population]
+  covers: >-
+    Statistical Abstract (latest: 2024, published 2025), State and District Domestic Product
+    estimates, price bulletins, Budget in Brief and the Statistical Atlas.
+  breakdowns: [district]
+  years: Annual editions
+  updates: Annual
+  access: free
+  license: unstated
+  url: https://ecostatistics.arunachal.gov.in/state_publication.php
+
+- id: assam-des
+  state: Assam
+  name: Economic Survey, Assam and Statistical Abstract
+  publisher: Directorate of Economics and Statistics, Government of Assam
+  topics: [economy, public finance, agriculture, prices, population]
+  covers: >-
+    The annual Economic Survey, Assam (editions from 2011-12 to 2024-25), the Statistical
+    Abstract and Statistical Handbook, and Assam at a Glance.
+  breakdowns: [district]
+  years: Economic Survey 2011-12 to 2024-25; Statistical Abstract editions to 2021
+  updates: Annual
+  access: free
+  license: unstated
+  url: https://des.assam.gov.in/taxonomy/term/5614
+
+- id: bihar-des
+  state: Bihar
+  name: Bihar Data Lab
+  publisher: Directorate of Economics and Statistics, Government of Bihar
+  topics: [economy, agriculture, prices, population]
+  covers: >-
+    The state statistics office's data portal: search and download state and district data
+    sets as spreadsheets or PDFs.
+  breakdowns: [district]
+  years: Varies by data set
+  updates: As data are added
+  access: free
+  license: unstated
+  url: https://statedata.bihar.gov.in/dataLab/
+
+- id: bihar-es
+  state: Bihar
+  name: Bihar Economic Survey
+  publisher: Finance Department, Government of Bihar
+  topics: [economy, public finance, agriculture, employment]
+  covers: >-
+    The state's annual review of its economy, presented at the start of the budget session, with
+    statistical tables on state income, public finance, agriculture, industry and social sectors.
+  years: Annual editions (2024-25 is the latest listed in English and Hindi)
+  updates: Annual
+  access: free
+  license: unstated
+  url: https://state.bihar.gov.in/finance/
+
+- id: chhattisgarh-des
+  state: Chhattisgarh
+  name: Directorate of Economics and Statistics, Chhattisgarh – publications
+  publisher: Directorate of Economics and Statistics, Government of Chhattisgarh
+  topics: [economy, public finance, agriculture, population]
+  covers: >-
+    Chhattisgarh Statistical Abstract, Chhattisgarh at a Glance, the Economic Survey, District
+    Handbooks, State Domestic Product estimates, vital statistics, and the economic and purpose
+    classification of the state budget.
+  breakdowns: [district]
+  years: Annual editions
+  updates: Annual
+  access: free
+  license: unstated
+  url: https://descg.gov.in/Pub.aspx
+
+- id: goa-dpse
+  state: Goa
+  name: Economic Survey of Goa and Goa Economy in Figures
+  publisher: Directorate of Planning, Statistics and Evaluation, Government of Goa
+  topics: [economy, public finance, agriculture, prices]
+  covers: >-
+    The annual Economic Survey (editions to 2025-26), Goa Economy in Figures (to 2026),
+    performance budgets and other statistical publications.
+  years: Economic Survey 2015-16 to 2025-26
+  updates: Annual
+  access: free
+  license: unstated
+  url: https://dpse.goa.gov.in/publications.htm
+
+- id: gujarat-des
+  state: Gujarat
+  name: Socio-Economic Review, Gujarat and Statistical Abstract
+  publisher: Directorate of Economics and Statistics, Government of Gujarat
+  topics: [economy, public finance, agriculture, prices, population]
+  covers: >-
+    The annual Socio-Economic Review (published with the budget), Statistical Abstract and
+    Statistical Outline, Budget in Brief, and district socio-economic reviews and statistical
+    abstracts.
+  breakdowns: [district, taluka]
+  years: Annual editions
+  updates: Annual
+  access: free
+  license: unstated
+  url: https://gujecostat.gujarat.gov.in/publications-branch
+
+- id: haryana-desa
+  state: Haryana
+  name: Department of Economic and Statistical Affairs, Haryana
+  publisher: Department of Economic and Statistical Affairs, Government of Haryana
+  topics: [economy, public finance, agriculture, prices, population]
+  covers: >-
+    The Economic Survey of Haryana, the Statistical Abstract of Haryana, State and District
+    Domestic Product estimates and other state statistics.
+  breakdowns: [district]
+  years: Annual editions
+  updates: Annual
+  access: free
+  license: unstated
+  url: https://esaharyana.gov.in/
+
+- id: hp-es
+  state: Himachal Pradesh
+  name: Economic Survey of Himachal Pradesh and Statistical Abstract
+  publisher: Economics and Statistics Department, Government of Himachal Pradesh
+  topics: [economy, public finance, agriculture, prices]
+  covers: >-
+    The annual Economic Survey (latest 2025-26) and the Statistical Abstract of Himachal Pradesh
+    (latest listed 2022-23).
+  years: Economic Survey editions from 2012-13 to 2025-26
+  updates: Annual
+  access: free
+  license: unstated
+  url: https://himachalservices.nic.in/economics/en-IN/economic-survey.html
+
+- id: jharkhand-des
+  state: Jharkhand
+  name: Directorate of Economics and Statistics, Jharkhand
+  publisher: Directorate of Economics and Statistics, Government of Jharkhand
+  topics: [economy, agriculture, population]
+  covers: >-
+    Jharkhand: A Statistical Profile (latest 2022), with state income, vital statistics,
+    rainfall and other socio-economic tables.
+  breakdowns: [district]
+  years: Statistical Profile 2022 is the latest found
+  updates: Irregular
+  access: free
+  license: unstated
+  url: http://www.ejhardesdata.jharkhand.gov.in/
+
+- id: jharkhand-es
+  state: Jharkhand
+  name: Jharkhand Economic Survey
+  publisher: Finance Department (Centre for Fiscal Studies), Government of Jharkhand
+  topics: [economy, public finance, agriculture, employment]
+  covers: >-
+    The state's annual Economic Survey, published with the budget documents.
+  years: Annual editions from 2013-14 to 2025-26
+  updates: Annual
+  access: free
+  license: unstated
+  url: https://finance.jharkhand.gov.in/budget2025.aspx
+
+- id: karnataka-des
+  state: Karnataka
+  name: Economic Survey of Karnataka
+  publisher: Directorate of Economics and Statistics, Government of Karnataka
+  topics: [economy, public finance, agriculture, prices, population]
+  covers: >-
+    The annual Economic Survey of Karnataka, with the Directorate's other reports: revised
+    estimates of state income, crop reporting and annual reports.
+  years: Economic Survey 2013-14 to 2023-24 on this page
+  updates: Annual
+  access: free
+  license: unstated
+  url: https://des.karnataka.gov.in/info-4/Economics+Survey/Reports/en
+
+- id: kerala-des
+  state: Kerala
+  name: Department of Economics and Statistics, Kerala
+  publisher: Department of Economics and Statistics, Government of Kerala
+  topics: [economy, agriculture, prices, population]
+  covers: >-
+    Kerala's state statistics office: state income estimates, agricultural statistics, prices,
+    vital statistics and the state's statistical publications.
+  breakdowns: [district]
+  years: Annual editions
+  updates: Annual
+  access: free
+  license: unstated
+  url: https://ecostat.kerala.gov.in/
+
+- id: kerala-er
+  state: Kerala
+  name: Kerala Economic Review
+  publisher: Kerala State Planning Board
+  topics: [economy, public finance, agriculture, employment, health, education]
+  covers: >-
+    The annual review of Kerala's economy presented with the state budget, with an appendix of
+    statistical tables.
+  years: Annual editions
+  updates: Annual
+  access: free
+  license: unstated
+  url: https://spb.kerala.gov.in/
+
+- id: mp-des
+  state: Madhya Pradesh
+  name: Directorate of Economics and Statistics, Madhya Pradesh – publications
+  publisher: Directorate of Economics and Statistics, Government of Madhya Pradesh
+  topics: [economy, public finance, agriculture, population]
+  covers: >-
+    The Madhya Pradesh Economic Survey (in Hindi), Madhya Pradesh at a Glance, the statistical
+    abstract, and state and district domestic product estimates.
+  breakdowns: [district]
+  years: Economic Survey editions from 2015-16 on this page; later editions exist
+  updates: Annual
+  access: free
+  license: unstated
+  url: http://des.mp.gov.in/hi-in/Publication
+
+- id: maharashtra-des
+  state: Maharashtra
+  name: Directorate of Economics and Statistics, Maharashtra
+  publisher: Directorate of Economics and Statistics, Planning Department, Government of Maharashtra
+  topics: [economy, agriculture, prices, population]
+  covers: >-
+    State and district income estimates, district socio-economic reviews, price and agricultural
+    statistics, and other state statistical publications.
+  breakdowns: [district]
+  years: Annual editions
+  updates: Annual
+  access: free
+  license: unstated
+  url: https://mahades.maharashtra.gov.in/
+
+- id: maharashtra-es
+  state: Maharashtra
+  name: Economic Survey of Maharashtra
+  publisher: Directorate of Economics and Statistics, Planning Department, Government of Maharashtra
+  topics: [economy, public finance, agriculture, employment]
+  covers: >-
+    The annual Economic Survey presented in the budget session (the 2022-23 edition was the
+    62nd), with statistical tables on state income, public finance, banking and sectors.
+  years: Annual; this page has the 2024-25 edition
+  updates: Annual
+  access: free
+  license: unstated
+  url: https://plan.maharashtra.gov.in/en/publication/economic-survey-of-maharashtra-2024-25/
+
+- id: manipur-des
+  state: Manipur
+  name: Directorate of Economics and Statistics, Manipur – downloads
+  publisher: Directorate of Economics and Statistics, Government of Manipur
+  topics: [economy, agriculture, population]
+  covers: >-
+    Economic Survey, Manipur (several editions to 2020-21), older Economic Reviews, NSS state
+    reports and state domestic product estimates.
+  years: Editions to about 2021
+  updates: Irregular
+  access: free
+  license: unstated
+  url: http://desmanipur.gov.in/Download.aspx
+
+- id: meghalaya-des
+  state: Meghalaya
+  name: Statistical Handbook, Statistical Abstract and Socio Economic Review of Meghalaya
+  publisher: Directorate of Economics and Statistics, Government of Meghalaya
+  topics: [economy, agriculture, prices, population, gender]
+  covers: >-
+    Statistical Handbook (to 2025), Statistical Abstract (10th edition, 2024), Meghalaya Socio
+    Economic Review 2025, crop area and yield handbooks, district statistics and gender
+    statistics.
+  breakdowns: [district]
+  years: Statistical Abstracts back to 1978
+  updates: Annual
+  access: free
+  license: unstated
+  url: http://des.megplanning.gov.in/pub_ref.htm
+
+- id: mizoram-des
+  state: Mizoram
+  name: Statistical Handbook Mizoram
+  publisher: Directorate of Economics and Statistics, Government of Mizoram
+  topics: [economy, agriculture, population]
+  covers: >-
+    The annual Statistical Handbook (25th edition, 2024), Statistical Abstract, economic census
+    reports, and district and village profiles.
+  breakdowns: [district, village]
+  years: Handbooks from 2008 to 2024
+  updates: Annual
+  access: free
+  license: unstated
+  url: https://des.mizoram.gov.in/
+
+- id: nagaland-des
+  state: Nagaland
+  name: Department of Economics and Statistics, Nagaland
+  publisher: Department of Economics and Statistics, Government of Nagaland
+  topics: [economy, agriculture, population]
+  covers: >-
+    Nagaland's state statistics office: the state's statistical handbook, economic survey,
+    state domestic product estimates and other publications.
+  breakdowns: [district]
+  years: Annual editions
+  updates: Annual
+  access: free
+  license: unstated
+  url: https://statistics.nagaland.gov.in/
+
+- id: odisha-des
+  state: Odisha
+  name: Odisha Economic Survey and Directorate of Economics and Statistics publications
+  publisher: Directorate of Economics and Statistics, Planning and Convergence Department, Government of Odisha
+  topics: [economy, public finance, agriculture, prices, population, gender]
+  covers: >-
+    The Odisha Economic Survey (2014-15 to 2025-26, with statistical appendices), District
+    Statistical Handbooks, NSS state reports, prices and CPI, agriculture and economic census
+    reports, and Women and Men in Odisha.
+  breakdowns: [district]
+  years: Economic Survey 2014-15 to 2025-26
+  updates: Annual
+  access: free
+  license: unstated
+  url: https://des.odisha.gov.in/en/pages/publication
+
+- id: punjab-eso
+  state: Punjab
+  name: Economic Survey of Punjab and Statistical Abstract of Punjab
+  publisher: Economic and Statistical Organisation, Government of Punjab
+  topics: [economy, public finance, agriculture, prices, population]
+  covers: >-
+    The annual Economic Survey and Statistical Abstract, both presented to the Legislative
+    Assembly with the budget documents.
+  breakdowns: [district]
+  years: Economic Survey 2015-16 onward; Statistical Abstract 2019 onward on this page
+  updates: Annual
+  access: free
+  license: unstated
+  url: https://esopb.gov.in/static/Publications.html
+
+- id: rajasthan-des
+  state: Rajasthan
+  name: Statistical Abstract Application of Rajasthan (SAAR)
+  publisher: Directorate of Economics and Statistics, Government of Rajasthan
+  topics: [economy, agriculture, prices, population]
+  covers: >-
+    The Directorate's statistical abstracts in one application: Statistical Abstract, Basic
+    Statistics, Socio-Economic Statistics, Some Facts about Rajasthan and District Statistical
+    Outlines.
+  breakdowns: [district]
+  years: Annual editions
+  updates: Annual
+  access: free
+  license: unstated
+  url: https://saar.rajasthan.gov.in/About.aspx
+
+- id: rajasthan-er
+  state: Rajasthan
+  name: Economic Review of Rajasthan
+  publisher: Directorate of Economics and Statistics, Government of Rajasthan (published with the state budget)
+  topics: [economy, public finance, agriculture, employment]
+  covers: >-
+    The annual Economic Review published with the state budget documents, in English and Hindi.
+  years: Annual editions
+  updates: Annual
+  access: free
+  license: unstated
+  url: https://finance.rajasthan.gov.in/website/StateBudgetAll.aspx
+
+- id: sikkim-desme
+  state: Sikkim
+  name: Directorate of Economics, Statistics, Monitoring and Evaluation, Sikkim
+  publisher: Directorate of Economics, Statistics, Monitoring and Evaluation (DESM&E), Government of Sikkim
+  topics: [economy, population]
+  covers: >-
+    Sikkim's state statistics office: the Economic Survey of Sikkim, economic census and other
+    state statistics.
+  years: Annual editions
+  updates: Annual
+  access: free
+  license: unstated
+  url: https://www.sikkim.gov.in/departments/desme
+
+- id: tn-des
+  state: Tamil Nadu
+  name: Department of Economics and Statistics, Tamil Nadu
+  publisher: Department of Economics and Statistics, Government of Tamil Nadu
+  topics: [economy, agriculture, prices, population]
+  covers: >-
+    Tamil Nadu's state statistics office: state income, agriculture, industry, housing and price
+    statistics, and the economic census.
+  breakdowns: [district]
+  years: Annual editions
+  updates: Annual
+  access: free
+  license: unstated
+  url: https://des.tn.gov.in/
+
+- id: tn-es
+  state: Tamil Nadu
+  name: Economic Survey of Tamil Nadu
+  publisher: Finance Department, Government of Tamil Nadu
+  topics: [economy, public finance, agriculture, employment]
+  covers: >-
+    The state's Economic Survey, published with the budget (the 2024-25 edition is the latest
+    linked).
+  years: Annual editions
+  updates: Annual
+  access: free
+  license: unstated
+  url: https://financedept.tn.gov.in/en/
+
+- id: telangana-des
+  state: Telangana
+  name: Directorate of Economics and Statistics, Telangana
+  publisher: Directorate of Economics and Statistics, Planning Department, Government of Telangana
+  topics: [economy, agriculture, employment, population]
+  covers: >-
+    Telangana Socio Economic Outlook (prepared with the Planning Department; editions to 2025),
+    the monthly Telangana's Economic Pulse bulletin, and other state statistics.
+  breakdowns: [district]
+  years: Socio Economic Outlook 2015 to 2025
+  updates: Annual, with a monthly bulletin
+  access: free
+  license: unstated
+  url: https://des.telangana.gov.in/
+
+- id: tripura-des
+  state: Tripura
+  name: Economic Review of Tripura and Statistical Abstract
+  publisher: Directorate of Economics and Statistics, Government of Tripura
+  topics: [economy, public finance, agriculture, population]
+  covers: >-
+    The Economic Review of Tripura (2012-13 to 2021-22), Statistical Abstract of Tripura and Some
+    Basic Statistics of Tripura.
+  years: Economic Review 2012-13 to 2021-22
+  updates: Annual
+  access: free
+  license: unstated
+  url: https://ecostat.tripura.gov.in/Economic_Review
+
+- id: up-des
+  state: Uttar Pradesh
+  name: Statistical Abstract, Uttar Pradesh
+  publisher: Economics and Statistics Division, State Planning Institute, Government of Uttar Pradesh
+  topics: [economy, agriculture, prices, population]
+  covers: >-
+    The annual Statistical Abstract of Uttar Pradesh, with state and district tables, and the
+    Division's other statistical publications.
+  breakdowns: [district]
+  years: Editions from 2016 onward on this page
+  updates: Annual
+  access: free
+  license: unstated
+  url: https://updes.up.nic.in/updes/s_abstract.html
+
+- id: uk-des
+  state: Uttarakhand
+  name: Directorate of Economics and Statistics, Uttarakhand – statistical publications
+  publisher: Directorate of Economics and Statistics, Planning Department, Government of Uttarakhand
+  topics: [economy, agriculture, industry, population]
+  covers: >-
+    Uttarakhand at a Glance (2013-14 to 2024-25), the Statistical Diary, the Economic Survey,
+    District Domestic Product estimates, state ASI reports and NSS state reports.
+  breakdowns: [district]
+  years: Annual editions
+  updates: Annual
+  access: free
+  license: unstated
+  url: https://des.uk.gov.in/statistical-publications/
+
+- id: wb-baes
+  state: West Bengal
+  name: Bureau of Applied Economics and Statistics, West Bengal
+  publisher: Bureau of Applied Economics and Statistics, Department of Planning, Statistics and Programme Monitoring, Government of West Bengal
+  topics: [economy, public finance, agriculture, prices, population]
+  covers: >-
+    The annual Economic Review (released in the budget session), State and District Statistical
+    Handbooks, the Statistical Abstract, state budget analysis and GSDP estimates.
+  breakdowns: [district, block]
+  years: Annual editions
+  updates: Annual
+  access: free
+  license: unstated
+  url: https://baes.wb.gov.in/Public/CPI_About_Us.aspx
+
+# ---------------------------------------------------------------------------- Union territories
+- id: andaman-des
+  state: Andaman and Nicobar Islands
+  name: Basic Statistics, Andaman and Nicobar Islands
+  publisher: Directorate of Economics and Statistics, Andaman and Nicobar Administration
+  topics: [economy, population, environment]
+  covers: >-
+    Basic Statistics (latest 2024-25), Andaman and Nicobar at a Glance, Island-wise Statistical
+    Outline, meteorological statistics and district and transport statistics.
+  breakdowns: [district, island]
+  years: Annual editions
+  updates: Annual
+  access: free
+  license: unstated
+  url: http://andssw1.and.nic.in/ecostat/index.php
+
+- id: chandigarh-stats
+  state: Chandigarh
+  name: Statistical Abstract of Chandigarh
+  publisher: Chandigarh Administration
+  topics: [economy, population]
+  covers: >-
+    The annual Statistical Abstract (2018 to 2024): population, agriculture, health, industry,
+    taxation, education, labour, police and crime, tourism; plus a census of government
+    employees.
+  years: 2018 to 2024
+  updates: Annual
+  access: free
+  license: unstated
+  url: https://chandigarh.gov.in/statistics
+
+- id: dnhdd-stats
+  state: Dadra and Nagar Haveli and Daman and Diu
+  name: Department of Planning and Statistics, Dadra and Nagar Haveli and Daman and Diu
+  publisher: UT Administration of Dadra and Nagar Haveli and Daman and Diu
+  topics: [economy, population]
+  covers: >-
+    The Statistical Diary, GSDP estimates and Economic Census reports for the union territory.
+  years: Mostly 2016 to 2019 editions online
+  updates: Irregular
+  access: free
+  license: unstated
+  url: https://ddd.gov.in/planning-and-statistics/
+
+- id: delhi-des
+  state: Delhi
+  name: Directorate of Economics and Statistics, Delhi
+  publisher: Directorate of Economics and Statistics, Government of NCT of Delhi
+  topics: [economy, prices, population, health]
+  covers: >-
+    Delhi's statistics office (also the Office of the Chief Registrar of Births and Deaths): state
+    income, prices, the Delhi Statistical Handbook, and births and deaths registration reports.
+  years: Annual editions
+  updates: Annual
+  access: free
+  license: unstated
+  url: https://des.delhi.gov.in/
+
+- id: delhi-es
+  state: Delhi
+  name: Economic Survey of Delhi
+  publisher: Planning Department, Government of NCT of Delhi
+  topics: [economy, public finance, employment, health, education]
+  covers: >-
+    The annual Economic Survey (about 21 chapters: state economy, public finance, energy,
+    transport, health, employment and more). Links to the 2025-26 edition (March 2026).
+  years: Editions from 2007-08 to 2025-26
+  updates: Annual
+  access: free
+  license: unstated
+  url: https://delhiplanning.delhi.gov.in/sites/default/files/2026-03/economic_survey_english_0.pdf
+
+- id: jk-des
+  state: Jammu and Kashmir
+  name: Directorate of Economics and Statistics, Jammu and Kashmir
+  publisher: Directorate of Economics and Statistics, UT Administration of Jammu and Kashmir
+  topics: [economy, public finance, agriculture, population]
+  covers: >-
+    The Digest of Statistics (latest 2024-25), the Economic Survey of Jammu and Kashmir, and
+    district statistical handbooks.
+  breakdowns: [district]
+  years: Annual editions
+  updates: Annual
+  access: free
+  license: unstated
+  url: https://ecostatjk.nic.in/
+
+- id: ladakh-stats
+  state: Ladakh
+  name: Statistical Handbook, Ladakh
+  publisher: Directorate of Economics and Statistics, Planning, Development and Monitoring Department, UT of Ladakh
+  topics: [economy, population]
+  covers: >-
+    The annual statistical handbook and NSS surveys for Ladakh; district handbooks for Kargil
+    and Leh are on the district websites.
+  breakdowns: [district]
+  years: Annual editions
+  updates: Annual
+  access: free
+  license: unstated
+  url: https://ladakh.gov.in/planning-department/
+
+- id: lakshadweep-stats
+  state: Lakshadweep
+  name: Lakshadweep statistical reports
+  publisher: Department of Planning, Statistics and Taxation, Lakshadweep Administration
+  topics: [economy, population]
+  covers: >-
+    Basic Statistics (2014, 2018), the Statistical Handbook (2023 and 2025) and key indicators
+    for the islands.
+  years: 2014 to 2025
+  updates: Irregular
+  access: free
+  license: unstated
+  url: https://lakshadweep.gov.in/document-category/reports/
+
+- id: puducherry-des
+  state: Puducherry
+  name: Directorate of Economics and Statistics, Puducherry
+  publisher: Directorate of Economics and Statistics, Government of Puducherry
+  topics: [economy, prices, population]
+  covers: >-
+    Puducherry's statistics office: state income estimates, prices and the territory's
+    statistical publications.
+  years: Annual editions
+  updates: Annual
+  access: free
+  license: unstated
+  url: https://statistics.py.gov.in/

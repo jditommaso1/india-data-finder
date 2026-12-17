@@ -1,0 +1,27 @@
+# Licence wording shown on the site. Each dataset names one of these keys under `license`.
+mospi: >-
+  Free of charge under MoSPI's data dissemination guidelines (issued in line with the National
+  Data Sharing and Accessibility Policy, 2012); cite the National Statistics Office as the source.
+godl: >-
+  Government Open Data License – India (GODL): free to use, share and adapt, with attribution.
+gov: >-
+  Government publication. The site states no open licence: free to read and download; cite the
+  publisher.
+rbi: >-
+  Reserve Bank of India publication. The site states no open licence: free to read and download;
+  cite the RBI.
+dhs: >-
+  DHS Program conditions of use: free to registered users, for the research project described in
+  the request; no redistribution.
+icpsr: >-
+  ICPSR terms of use: free to registered users for research and teaching; no redistribution.
+lasi: >-
+  Data use agreement with IIPS or the Gateway to Global Aging Data: for research use; no
+  redistribution.
+cc-by-nc-sa: >-
+  CC BY-NC-SA 4.0: free for non-commercial use with attribution, and shared alike; commercial use
+  needs a separate licence.
+subscription: >-
+  Commercial subscription; terms set by the publisher (many universities subscribe).
+unstated: >-
+  No licence stated on the site; cite the publisher.
