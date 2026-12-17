@@ -61,8 +61,9 @@ then open http://127.0.0.1:8010/.
 
 A static site: `site/index.html`, `site/style.css` and `site/app.js`, no libraries. The search
 runs in the browser: a query is matched to topics (through the words in `topics.yaml`), to
-dataset names, keywords, publishers and descriptions, and to state names ("Kerala health"
-shows national health datasets and Kerala's own sources). The search, state and access filter
+dataset names, keywords, publishers and descriptions. Naming a state (or picking it in the
+State menu) shows only that state's own sources: "Kerala health" lists Kerala's sources that
+cover health, and national datasets are hidden until the state is cleared. The search, state and access filter
 are kept in the address bar, so a search can be shared as a link.
 
 Pushing to `main` publishes `site/` to GitHub Pages (`.github/workflows/pages.yml`).
