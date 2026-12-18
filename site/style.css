@@ -293,6 +293,11 @@ mark { background: none; color: var(--accent-hover); font-weight: inherit; text-
 .data-table th, .data-table td { padding: 5px 10px; border-bottom: 1px solid var(--line); text-align: right; }
 .data-table thead th { position: sticky; top: 0; background: var(--surface); color: var(--ink-3); font-weight: 500; }
 .data-table tbody th { position: sticky; left: 0; background: var(--surface); text-align: left; font-weight: 500; color: var(--ink); }
+.footnotes { margin: 18px 0 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.footnotes h2 { margin: 0 0 6px; font-size: 1rem; }
+.footnotes ul { margin: 0; padding-left: 1.5em; color: var(--ink-2); font-size: .9rem; line-height: 1.5; }
+.footnotes li { margin: 0 0 5px; overflow-wrap: anywhere; }
+.footnotes p { margin: 6px 0 0; }
 .source { margin: 14px 0 0; color: var(--ink-2); }
 
 /* Backdrop: the animated hexagon scene from the author's HUD theme for the Claude app, in cyan

@@ -4,13 +4,15 @@
    "title": "Handbook of Statistics on Indian States",
    "short": "RBI States handbook",
    "page": "https://www.rbi.org.in/Scripts/AnnualPublications.aspx?head=Handbook%20of%20Statistics%20on%20Indian%20States",
-   "catalogue": "rbi-states-handbook"
+   "catalogue": "rbi-states-handbook",
+   "notes": "https://rbidocs.rbi.org.in/rdocs/Publications/PDFs/NOTESHSI30112026615BD82C70914A8095FA7118E4362DA0.PDF"
   },
   "economy": {
    "title": "Handbook of Statistics on the Indian Economy",
    "short": "RBI Indian Economy handbook",
    "page": "https://www.rbi.org.in/Scripts/AnnualPublications.aspx?head=Handbook%20of%20Statistics%20on%20Indian%20Economy",
-   "catalogue": "rbi-economy-handbook"
+   "catalogue": "rbi-economy-handbook",
+   "notes": "https://rbidocs.rbi.org.in/rdocs/Publications/PDFs/01NOTES3107202666A7D02832C74E749181EEE01BDC92BF.PDF"
   }
  },
  "tables": [

@@ -12,7 +12,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from build import STATES, UNION_TERRITORIES  # noqa: E402
 from common import ROOT, SITE_DATA  # noqa: E402
-from rbi_tables import BOOKS, STATE_NAMES, Table, check, number, period, read_page, state_key  # noqa: E402
+from rbi_tables import BOOKS, STATE_NAMES, footnotes_of, Table, check, number, period, read_page, state_key  # noqa: E402
 
 COMPARE = SITE_DATA / "compare"
 
@@ -175,3 +175,25 @@ def test_every_table_on_the_rbi_list_is_published_or_explained():
 def test_bracketed_figures_are_refused():
     assert number("(53.7)") == "(53.7)"        # a small survey sample, not minus 53.7
     assert number("-53.7") == -53.7
+
+
+def test_footnotes_are_split_and_joined():
+    notes, source, back = footnotes_of([
+        "TABLE 1: X", "(Days)", "Year A B", "2004 1 2", "2005 3 4", "-: Not Available.",
+        "Notes: 1. Figures for 2014 include", "2015 as well.", "2. A second note.", "Also see Notes on Tables.",
+        "Source: Ministry of X,", "Government of India.", "62"])
+    assert notes == ["-: Not Available.", "Figures for 2014 include 2015 as well.", "A second note."]
+    assert source == "Ministry of X, Government of India."
+    assert back
+
+
+@pytest.mark.parametrize("book, number, text", [
+    ("states", 18, "Andhra Pradesh and Telangana are reported separately from 2014–15 onwards"),
+    ("economy", 132, "The exchange rate for Japanese Yen is in ₹ per 100 Yen."),
+    ("economy", 132, "The Euro replaced the Deutsche Mark (D.M.) w.e.f. January 1, 1999."),
+    ("economy", 181, "The data relate to investment in equities only."),
+])
+def test_footnotes_match_the_printed_page(book, number, text):
+    _, data = tables()
+    t = next(t for t in data if t["book"] == book and t["number"] == number)
+    assert any(text in n for n in t["footnotes"])

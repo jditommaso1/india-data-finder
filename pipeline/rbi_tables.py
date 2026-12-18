@@ -147,6 +147,9 @@ class Table:
     problems: list[str] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
     abbreviations: dict[str, str] = field(default_factory=dict)
+    footnotes: list[str] = field(default_factory=list)             # the RBI's own, as printed
+    original: str = ""                                             # where the RBI says it got the data
+    back_notes: bool = False                                       # 'Also see Notes on Tables'
 
     @property
     def id(self) -> str:
@@ -401,6 +404,9 @@ def to_json(t: Table, links: dict) -> dict:
         "marks": [t.marks.get(c, "") for c in t.columns] if t.marks else None,
         "rows": rows,
         "notes": t.notes or None,
+        "footnotes": t.footnotes or None,
+        "original": t.original or None,
+        "backNotes": t.back_notes or None,
         "source": {"book": book["title"], "page": book["page"], "catalogue": book["catalogue"],
                    "table": links.get("pdf") or links.get("xlsx") or book["page"], "pages": t.pages},
     }
@@ -431,6 +437,16 @@ def listing(book: str) -> dict[int, dict]:
     if not out:
         raise SystemExit(f"Found no tables on the RBI page for the {book} handbook; delete {path.name} and retry")
     return out
+
+
+def notes_link(book: str) -> str:
+    """The official PDF of the handbook's explanatory 'Notes on Tables'."""
+    page = (RAW / f"{book}-listing.html").read_text(encoding="utf-8", errors="replace")
+    row = next((tr for tr in re.split(r"<tr>", page) if re.search(r">\s*Notes on Tables\s*<", tr)), "")
+    m = re.search(r"href='(https://rbidocs[^']+NOTES[^']+\.PDF)'", row, re.I)
+    if not m:
+        raise SystemExit(f"Found no 'Notes on Tables' link on the RBI page for the {book} handbook")
+    return m.group(1)
 
 
 def book_of(pdf_path: Path, first_text: str) -> str:
@@ -634,6 +650,55 @@ def unit_from(head: list[str]) -> str:
     return " · ".join([u for u in [unit] + extra if u])
 
 
+FOOT_START = re.compile(r"^\s*(?:notes?\s*:|sources?\s*:|also see notes|see notes on|[-–.*#@$^]+\s*:|[*#@$^]+\s*[A-Z]|[A-Z]{1,3}\s*:\s*[A-Z][a-z])", re.I)
+FOOT_KEY = re.compile(r"^(?:[A-Z][A-Za-z0-9&]{0,6}|[*#@$^]+|[-–.])\s?:\s|^[*#@$^]+\s*(?=[A-Z])")
+BACK_NOTES = re.compile(r"\s*(?:also\s+)?see\s+notes\s+on\s+tables?\s*\.?\s*", re.I)
+
+
+def footnotes_of(texts: list[str]) -> tuple[list[str], str, bool]:
+    """The notes printed under a table, one string each and in the RBI's words; the source it
+    names; and whether it points to the explanatory notes at the back of the book."""
+    start = next((k for k, t in enumerate(texts) if k > 3 and FOOT_START.match(t)), None)
+    if start is None:
+        return [], "", False
+    notes: list[str] = []
+    source: list[str] = []
+    into, expected, back = notes, 1, False
+    for line in texts[start:]:
+        line = clean(line)
+        if re.fullmatch(r"\d{1,3}|\(?(?:contd|concld|continued|concluded)\.?\)?", line, re.I):
+            continue                                  # the page number, or '(Continued)'
+        if BACK_NOTES.search(line):
+            back = True
+            line = clean(BACK_NOTES.sub(" ", line))
+            if re.fullmatch(r"(?:notes?\s*:?)?\s*(?:\d+\.)?", line, re.I):
+                into, expected = notes, expected + bool(re.search(r"\d", line))
+                continue
+        m = re.match(r"^sources?\s*:\s*", line, re.I)
+        if m:
+            into = source
+            line = line[m.end():]
+            if line:
+                source.append(line)
+            continue
+        m = re.match(r"^notes?\s*:\s*", line, re.I)
+        fresh = bool(m)
+        if m:
+            into, line, expected = notes, line[m.end():], 1
+        m = re.match(r"^(\d{1,2})\s?\.\s+(?=\S)|^(\d{1,2})\.(?=[A-Z])", line)
+        if m and int(m.group(1) or m.group(2)) == expected:
+            into, line, fresh, expected = notes, line[m.end():], True, expected + 1
+        elif FOOT_KEY.match(line):
+            into, fresh = notes, True
+        if not line:
+            continue
+        if fresh or not into:
+            into.append(line)
+        else:
+            into[-1] += " " + line
+    return [label(n) for n in notes], label(" ".join(source)), back
+
+
 def tables_on(page: dict) -> list[tuple[int, str, list[str], list[list[list]]]]:
     """The tables printed on a page: (number, title, its lines of text, its grids). Short tables
     share a page, so each grid goes to the title printed above it."""
@@ -672,6 +737,10 @@ def read_pdf(path: Path) -> list[Table]:
             for g in grids:
                 read_page(g, t, i)
             t.abbreviations.update(abbreviations("\n".join(texts)))
+            notes, original, back = footnotes_of(texts)
+            t.footnotes += [x for x in notes if x not in t.footnotes]   # repeated on every page
+            t.original = t.original or original
+            t.back_notes = t.back_notes or back
     return list(tables.values())
 
 
@@ -728,7 +797,7 @@ def main(paths: list[Path]) -> None:
                       "kind": data["kind"], "from": first, "to": data["periods"][-1], "rows": len(data["rows"]),
                       "alias": search_words(t.title, []),
                       "words": " ".join(filter(None, [search_words("", names), " ".join(names)[:600]]))})
-    (OUT / "index.json").write_text(json.dumps({"books": {k: {kk: v[kk] for kk in ("title", "short", "page", "catalogue")}
+    (OUT / "index.json").write_text(json.dumps({"books": {k: {**{kk: v[kk] for kk in ("title", "short", "page", "catalogue")}, "notes": notes_link(k)}
                                                           for k, v in BOOKS.items()},
                                                 "tables": index}, ensure_ascii=False, indent=1), encoding="utf-8")
     REPORT.parent.mkdir(parents=True, exist_ok=True)

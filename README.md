@@ -63,7 +63,8 @@ then open http://127.0.0.1:8010/.
 (*Handbook of Statistics on Indian States* and *Handbook of Statistics on the Indian Economy*,
 2025-26 editions): find a table, pick up to 8 states or series, and switch between the values,
 the % change from the year before and an index. The chart can be downloaded as CSV and shared
-as a link. Every chart links to the RBI's own table.
+as a link. Every chart links to the RBI's own table and shows the notes printed under it, in the
+RBI's words; the CSV carries them too.
 
 The tables are read from the handbooks' PDFs by `pipeline/rbi_tables.py`:
 

@@ -29,6 +29,7 @@
     intro: $("cmp-intro"), counts: $("cmp-counts"), block: $("chart-block"), empty: $("cmp-empty"),
     title: $("chart-title"), sub: $("chart-sub"), legend: $("legend"), wrap: $("chart-wrap"), svg: $("chart"), tip: $("tip"),
     chartNote: $("chart-note"), csv: $("csv"), copy: $("copy-link"), copied: $("copied"), numbers: $("numbers"), source: $("source"),
+    foot: $("footnotes"), footList: $("footnote-list"), footMore: $("footnote-more"),
   };
 
   let index = null;         // { books, tables }
@@ -352,6 +353,7 @@
     if (marks.length) notes.push(`Marked by the RBI: ${marks.join(", ")} (e.g. P = provisional, RE = revised estimate, BE = budget estimate).`);
     if (table.notes) notes.push("Rows of the RBI's table that are not single years (such as months, quarters or averages) are not shown.");
     el.chartNote.textContent = notes.join(" ");
+    drawFootnotes(src);
     el.source.replaceChildren(
       document.createTextNode("Source: Reserve Bank of India, "),
       Object.assign(text("a", null, `${src.title}, Table ${table.number}`), { href: table.source.table, target: "_blank", rel: "noopener" }),
@@ -359,6 +361,23 @@
       Object.assign(text("a", null, "catalogue entry"), { href: `./?q=${encodeURIComponent(src.title)}` }),
       document.createTextNode("."),
     );
+    if (table.original) el.source.append(document.createTextNode(` Where the RBI got it: ${table.original.replace(/\.$/, "")}.`));
+  }
+
+  // The notes printed under the RBI's table, in its own words: they say what changed in a series
+  // (a state split, a merged bank) and how to read it.
+  function drawFootnotes(src) {
+    const notes = table.footnotes || [];
+    el.footList.replaceChildren(...notes.map((n) => text("li", null, n)));
+    el.footMore.replaceChildren();
+    if (table.backNotes) {
+      el.footMore.append(
+        document.createTextNode("The RBI explains this table further in its "),
+        Object.assign(text("a", null, "Notes on Tables"), { href: src.notes, target: "_blank", rel: "noopener" }),
+        document.createTextNode(" (PDF)."),
+      );
+    }
+    el.foot.hidden = !notes.length && !table.backNotes;
   }
 
   function baseBreaks() {
@@ -589,6 +608,8 @@
       "",
       q(`${table.title}; ${what}`),
       q(`Source: Reserve Bank of India, ${index.books[table.book].title}, Table ${table.number}: ${table.source.table}`),
+      ...(table.original ? [q(`Where the RBI got it: ${table.original}`)] : []),
+      ...(table.footnotes || []).map((n) => q(`RBI note: ${n}`)),
       q(`Read from the RBI's PDF by India Data Finder (${location.origin}${location.pathname}); check against the original before citing.`),
     ];
     const blob = new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
