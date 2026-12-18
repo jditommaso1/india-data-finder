@@ -1,8 +1,9 @@
 /* India Data Finder: Compare.
    Pick a table (data/compare/index.json), pick up to 8 states or items, and see them as lines.
    Values, % change or an index; a range of years or months; a CSV of what is shown.
-   Tables are written by pipeline/rbi_tables.py (yearly) and pipeline/mospi.py (monthly, with
-   periods such as "2026-11"). No libraries: the chart is plain SVG.
+   Tables are written by pipeline/rbi_tables.py (yearly), pipeline/mospi.py (monthly, with
+   periods such as "2026-11") and pipeline/district_income.py (kind "districts": rows named
+   "Patna (Bihar)", with notes and sources for each state). No libraries: the chart is plain SVG.
    The address bar keeps the choices: ?t=<table>&s=<name>|<name>&x=value|change|index&from=&to= */
 (function () {
   "use strict";
@@ -22,6 +23,8 @@
     "Nagaland", "Odisha", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura", "Uttar Pradesh", "Uttarakhand",
     "West Bengal", "Andaman and Nicobar Islands", "Chandigarh", "Delhi", "Jammu and Kashmir", "Ladakh", "Lakshadweep", "Puducherry"];
   let wantedPlace = null;   // a place named in the table search, picked when the table opens
+  let typed = new Set();    // the words last searched for, so "patna income" opens with Patna picked
+  let shownState = "";      // district tables: the state whose districts are offered
   const $ = (id) => document.getElementById(id);
   const el = {
     tq: $("tq"), list: $("table-list"), form: $("table-form"),
@@ -30,6 +33,7 @@
     intro: $("cmp-intro"), counts: $("cmp-counts"), block: $("chart-block"), empty: $("cmp-empty"),
     title: $("chart-title"), sub: $("chart-sub"), legend: $("legend"), wrap: $("chart-wrap"), svg: $("chart"), tip: $("tip"),
     chartNote: $("chart-note"), csv: $("csv"), copy: $("copy-link"), copied: $("copied"), numbers: $("numbers"), source: $("source"),
+    stateBox: $("state-box"), state: $("district-state"), allCsv: $("all-csv"), cover: $("coverage"), coverTable: $("coverage-table"), coverMissing: $("coverage-missing"),
     foot: $("footnotes"), footTitle: $("footnotes-title"), footList: $("footnote-list"), footMore: $("footnote-more"),
   };
 
@@ -55,7 +59,12 @@
   const when = (p, t) => ((t || table).freq === "month" ? `${MONTHS[p.slice(5) - 1]} ${p.slice(0, 4)}` : p);
   const perYear = () => (table.freq === "month" ? 12 : 1);
   // What the publisher calls the table: the RBI numbers its tables, MoSPI does not.
-  const ref = (t) => (t.freq === "month" ? "Monthly" : `Table ${t.number}`);
+  const ref = (t) => (t.freq === "month" ? "Monthly" : t.kind === "districts" ? `${t.states.length} state${t.states.length === 1 ? "" : "s and UTs"}` : `Table ${t.number}`);
+  const byDistrict = () => table.kind === "districts";
+  // "Patna (Bihar)" is shown as "Patna" while everything on the chart is in Bihar.
+  const short = (name) => name.replace(/ \([^()]*\)$/, "");
+  const chosenStates = () => [...new Set(chosen.map((n) => table.byName.get(n).state))];
+  const shown = (name) => (byDistrict() && chosenStates().length === 1 && !table.byName.get(name).total ? short(name) : name);
   const changeWords = () => (table.freq === "month" ? "% change from a year earlier" : "% change from the year before");
   const words = (s) => s.toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, " ").split(/\s+/).filter(Boolean);
   function text(tag, cls, content) {
@@ -76,18 +85,21 @@
   function matches(q) {
     let text = " " + words(q).join(" ") + " ";
     wantedPlace = null;
+    typed = new Set(words(q));
     for (const place of PLACES) {
       const key = " " + words(place).join(" ") + " ";
       if (text.includes(key)) { wantedPlace = place; text = text.replace(key, " "); break; }
     }
     const qs = text.split(" ").filter(Boolean);
     const books = index.books;
+    // District tables come after the rest unless districts are asked for: "bihar" means the state first.
+    const last = (t) => (t.kind === "districts" && !qs.some((w) => /^distr|ddp$/.test(w)) ? 1 : 0);
     return index.tables
       .map((t) => {
-        if (wantedPlace && t.kind !== "states") return [t, -1];
+        if (wantedPlace && t.kind !== "states" && !(t.states || []).includes(wantedPlace)) return [t, -1];
         const title = words(t.title);
         const alias = words(t.alias || "");
-        const hay = words(`${t.title} ${books[t.book].short} ${t.freq === "month" ? "monthly" : `table ${t.number} yearly annual`} ${t.unit} ${t.kind === "states" ? "state states statewise" : "india national all india"} ${t.words || ""}`);
+        const hay = words(`${t.title} ${books[t.book].short} ${t.freq === "month" ? "monthly" : `table ${t.number} yearly annual`} ${t.unit} ${t.kind === "states" ? "state states statewise" : t.kind === "districts" ? "district districts districtwise" : "india national all india"} ${t.words || ""}`);
         let score = 0;
         for (const w of qs) {
           if (alias.includes(w)) score += 5;                     // the title spells out a short form (GDP)
@@ -100,7 +112,7 @@
         return [t, score];
       })
       .filter(([, sc]) => sc >= 0)
-      .sort((a, b) => b[1] - a[1] || a[0].book.localeCompare(b[0].book) || a[0].number - b[0].number)
+      .sort((a, b) => last(a[0]) - last(b[0]) || b[1] - a[1] || a[0].book.localeCompare(b[0].book) || a[0].number - b[0].number)
       .map(([t]) => t);
   }
 
@@ -205,6 +217,12 @@
     chosen = [];
     const names = table.rows.map((r) => r.name);
     const wanted = (state && state.s || []).filter((n) => table.byName.has(n)).slice(0, MAX);
+    if (byDistrict()) {
+      const named = state ? [] : table.rows.filter((row) => !row.total && words(short(row.name)).every((w) => typed.has(w)) && (!wantedPlace || row.state === wantedPlace));
+      const first = wanted.length ? table.byName.get(wanted[0]) : named[0];
+      shownState = first ? first.state : table.coverage.some((c) => c.state === wantedPlace) ? wantedPlace : fullest();
+      if (!wanted.length && named.length) wanted.push(...named.slice(0, MAX).map((row) => row.name));
+    }
     (wanted.length ? wanted : defaults()).forEach(add);
     if (!wanted.length && wantedPlace && table.byName.has(wantedPlace) && !chosen.includes(wantedPlace)) {
       if (chosen.length >= MAX) remove(chosen[chosen.length - 1]);
@@ -224,6 +242,15 @@
   // Start with something worth looking at: for a state table, All India and the states with the
   // highest and lowest latest value; otherwise the first row.
   function defaults() {
+    if (byDistrict()) {
+      // The state's latest year: its highest and lowest district, with the whole state between them
+      // where the figures are per person.
+      const rows = table.rows.filter((row) => row.state === shownState);
+      const last = Math.max(...rows.map((row) => row.values.findLastIndex((v) => v != null)));
+      const ds = rows.filter((row) => !row.total && row.values[last] != null).sort((a, b) => b.values[last] - a.values[last]);
+      const whole = rows.find((row) => row.total);
+      return [ds[0], /^Per Capita/.test(table.title) ? whole : null, ds[ds.length - 1]].filter(Boolean).map((row) => row.name);
+    }
     if (table.kind !== "states") return [table.rows[0].name];
     const latest = (row) => { for (let i = row.values.length - 1; i >= 0; i--) if (row.values[i] != null) return [i, row.values[i]]; return null; };
     const last = Math.max(...table.rows.map((r) => (latest(r) || [-1])[0]));
@@ -234,6 +261,12 @@
     if (states.length) out.push(states[0].name);
     if (states.length > 1) out.push(states[states.length - 1].name);
     return out;
+  }
+
+  // The state with the most years of figures, to open a district table on.
+  function fullest() {
+    const years = (st) => { const row = table.rows.find((x) => x.state === st); return row.values.filter((v) => v != null).length; };
+    return table.coverage.map((c) => c.state).sort((a, b) => years(b) - years(a))[0];
   }
 
   function add(name) {
@@ -253,17 +286,30 @@
   // ---------- controls ----------
   function buildControls() {
     el.pick.hidden = el.filters.hidden = false;
-    el.label.textContent = table.kind === "states" ? "States and UTs" : "Series";
-    el.chips.replaceChildren();
-    for (const row of table.rows) {
-      const b = text("button", "chip pick", row.name);
-      b.type = "button";
-      b.dataset.name = row.name;
-      el.chips.append(b);
+    el.label.textContent = table.kind === "states" ? "States and UTs" : byDistrict() ? "Districts of" : "Series";
+    el.stateBox.hidden = !byDistrict();
+    if (byDistrict()) {
+      el.state.replaceChildren(...table.coverage.map((c) => new Option(c.state, c.state)));
+      el.state.value = shownState;
     }
+    buildChips();
     el.from.replaceChildren(...table.x.map((p, i) => new Option(when(p), i)));
     el.to.replaceChildren(...table.x.map((p, i) => new Option(when(p), i)));
   }
+
+  // One chip a row. A district table has hundreds, so it offers one state's at a time, after any
+  // picked from other states.
+  function buildChips() {
+    const rows = !byDistrict() ? table.rows
+      : [...table.rows.filter((row) => chosen.includes(row.name) && row.state !== shownState), ...table.rows.filter((row) => row.state === shownState)];
+    el.chips.replaceChildren(...rows.map((row) => {
+      const b = text("button", "chip pick", byDistrict() && row.state === shownState ? (row.total ? "Whole state" : short(row.name)) : row.name);
+      b.type = "button";
+      b.dataset.name = row.name;
+      return b;
+    }));
+  }
+  el.state.addEventListener("change", () => { shownState = el.state.value; buildChips(); syncControls(); });
 
   function syncControls() {
     for (const b of el.chips.children) {
@@ -272,7 +318,7 @@
       b.style.setProperty("--dot", on ? COLORS[colorOf.get(b.dataset.name)] : "transparent");
       b.disabled = !on && chosen.length >= MAX;
     }
-    el.note.textContent = chosen.length >= MAX ? `Up to ${MAX} at once: remove one to add another.` : `Pick up to ${MAX}.`;
+    el.note.textContent = chosen.length >= MAX ? `Up to ${MAX} at once: remove one to add another.` : byDistrict() ? `Pick up to ${MAX}, from any states.` : `Pick up to ${MAX}.`;
     for (const b of el.filters.querySelectorAll(".seg button")) b.setAttribute("aria-pressed", b.dataset.x === mode ? "true" : "false");
     el.from.value = range[0];
     el.to.value = range[1];
@@ -296,6 +342,14 @@
   // ---------- the numbers behind the chart ----------
   // Each chosen row becomes one or more segments (one per base year), each a list of points
   // [xIndex, value]. % change and the index never reach across a change of base.
+  // States' district figures cover different years, so their index starts at the first year shown
+  // that every chosen line has (or the first shown, when there is none).
+  function indexYear() {
+    if (byDistrict() && chosen.length) {
+      for (let xi = range[0]; xi <= range[1]; xi++) if (chosen.every((n) => table.byName.get(n).values[xi] != null)) return xi;
+    }
+    return range[0];
+  }
   function series() {
     const bases = table.bases || table.periods.map(() => "");
     const lo = range[0], hi = range[1];
@@ -317,7 +371,7 @@
             return [xi, v != null && prev != null && prev !== 0 ? (v / prev - 1) * 100 : null];
           });
         } else if (mode === "index") {
-          const first = pts.find(([xi, v]) => xi >= lo && v != null && v !== 0);
+          const first = pts.find(([xi, v]) => xi >= indexYear() && v != null && v !== 0) || pts.find(([xi, v]) => xi >= lo && v != null && v !== 0);
           shown = pts.map(([xi, v]) => [xi, first && v != null ? (v / first[1]) * 100 : null]);
         } else shown = pts;
         out.push({ base, pts: shown.filter(([xi]) => xi >= lo && xi <= hi) });
@@ -348,8 +402,10 @@
     el.block.hidden = false;
     const src = index.books[table.book];
     el.title.textContent = table.title;
-    const what = mode === "change" ? changeWords() : mode === "index" ? `Index, ${when(table.x[range[0]])} = 100` : (table.unit || "Value");
-    el.sub.textContent = `${what} · ${src.short}${table.number && !table.freq ? `, Table ${table.number}` : ""}`;
+    const what = mode === "change" ? changeWords() : mode === "index" ? `Index, ${when(table.x[indexYear()])} = 100` : (table.unit || "Value");
+    const states = byDistrict() ? chosenStates() : [];
+    el.sub.textContent = byDistrict() ? `${what}${states.length ? ` · ${states.join(", ")}` : ""} · ${src.short}`
+      : `${what} · ${src.short}${table.number && !table.freq ? `, Table ${table.number}` : ""}`;
     const data = series();
     drawLegend(data);
     drawChart(data);
@@ -361,9 +417,37 @@
     const marks = (table.marks || []).map((m, i) => (m ? `${table.periods[i]} ${m}` : "")).filter(Boolean);
     if (marks.length) notes.push(`Marked by the RBI: ${marks.join(", ")} (e.g. P = provisional, RE = revised estimate, BE = budget estimate).`);
     if (table.notes) notes.push("Rows of the RBI's table that are not single years (such as months, quarters or averages) are not shown.");
+    if (byDistrict()) {
+      const rows = chosen.map((n) => table.byName.get(n).values.slice(range[0], range[1] + 1));
+      if (rows.some((v) => v.slice(Math.max(0, v.findIndex((x) => x != null)), v.findLastIndex((x) => x != null) + 1).includes(null))) notes.push("A gap in a line is a year for which no figure was found.");
+      if (mode === "index" && rows.some((v) => v[indexYear() - range[0]] == null)) notes.push("These lines share no year, so a line that starts later is set to 100 in its own first year.");
+    }
     el.chartNote.textContent = notes.join(" ");
+    drawCoverage();
     drawFootnotes(src);
     const link = (label, href) => Object.assign(text("a", null, label), { href, target: "_blank", rel: "noopener" });
+    if (byDistrict()) {
+      el.source.replaceChildren(document.createTextNode(states.length ? "Sources: " : ""));
+      // A yearly report is one entry with a link for each year; any other file is its own entry.
+      const reports = new Map();
+      for (const f of states.flatMap((st) => table.sources[st])) {
+        const name = f.title.replace(/, \d{4}-\d{2}( \(revised\))?(?=,)/, "");
+        if (!reports.has(name)) reports.set(name, []);
+        reports.get(name).push(f);
+      }
+      const pages = (f) => (f.pages ? `, PDF page${f.pages.length > 1 ? "s" : ""} ${f.pages.join(", ")}` : "");
+      [...reports].forEach(([name, files], i) => {
+        if (i) el.source.append(document.createTextNode("; "));
+        if (files.length === 1) {
+          el.source.append(link(files[0].title, files[0].url), document.createTextNode(` (${files[0].years}${pages(files[0])})`));
+          return;
+        }
+        el.source.append(document.createTextNode(`${name}: `));
+        files.forEach((f, j) => el.source.append(document.createTextNode(j ? ", " : ""), link(f.years, f.url)));
+      });
+      if (states.length) el.source.append(document.createTextNode("."));
+      return;
+    }
     el.source.replaceChildren(
       document.createTextNode(`Source: ${src.publisher}, `),
       link(table.freq ? src.title : `${src.title}, Table ${table.number}`, table.source.table),
@@ -379,8 +463,9 @@
   // The notes printed under the RBI's table, in its own words: they say what changed in a series
   // (a state split, a merged bank) and how to read it.
   function drawFootnotes(src) {
-    const notes = table.footnotes || [];
-    el.footTitle.textContent = table.freq ? "Notes on this table" : "The RBI’s notes on this table";   // MoSPI's are this site's words
+    const own = byDistrict() ? chosenStates().flatMap((st) => table.stateNotes[st].map((n) => `${st}: ${n}`)) : [];
+    const notes = [...own, ...(table.footnotes || [])];
+    el.footTitle.textContent = byDistrict() ? "Notes on these figures" : table.freq ? "Notes on this table" : "The RBI’s notes on this table";   // MoSPI's are this site's words
     el.footList.replaceChildren(...notes.map((n) => text("li", null, n)));
     el.footMore.replaceChildren();
     if (table.backNotes) {
@@ -391,6 +476,22 @@
       );
     }
     el.foot.hidden = !notes.length && !table.backNotes;
+  }
+
+  // District tables: which states are in, for which years, and how their totals compare with the RBI's.
+  function drawCoverage() {
+    el.cover.hidden = el.allCsv.hidden = !byDistrict();
+    if (!byDistrict()) return;
+    const head = document.createElement("tr");
+    head.append(...["State", "Years", "Districts", "State total against the RBI’s figure"].map((h) => text("th", null, h)));
+    el.coverTable.replaceChildren(document.createElement("thead"), document.createElement("tbody"));
+    el.coverTable.tHead.append(head);
+    for (const c of table.coverage) {
+      const tr = document.createElement("tr");
+      tr.append(text("th", null, c.state), text("td", null, c.years), text("td", null, String(c.districts)), text("td", null, c.rbi));
+      el.coverTable.tBodies[0].append(tr);
+    }
+    el.coverMissing.textContent = Object.entries(table.missing || {}).map(([why, list]) => `${why}: ${list.join(", ")}.`).join(" ");
   }
 
   function baseBreaks() {
@@ -409,7 +510,7 @@
       const item = text("span", "key");
       const sw = text("span", "key-line");
       sw.style.background = d.color;
-      item.append(sw, document.createTextNode(d.name));
+      item.append(sw, document.createTextNode(shown(d.name)));
       el.legend.append(item);
     }
   }
@@ -439,8 +540,8 @@
     const labelW = Math.max(...ticks.map((t) => fmt(t).length)) * 7 + 10;
     const direct = data.length <= 4 && W >= 560;
     const LABEL_MAX = 24;
-    const short = (name) => (name.length > LABEL_MAX ? name.slice(0, LABEL_MAX - 1) + "…" : name);
-    const m = { l: labelW, r: direct ? Math.min(200, 30 + 7 * Math.max(...data.map((d) => short(d.name).length))) : 14, t: 12, b: 30 };
+    const cut = (name) => { const n = shown(name); return n.length > LABEL_MAX ? n.slice(0, LABEL_MAX - 1) + "…" : n; };
+    const m = { l: labelW, r: direct ? Math.min(200, 30 + 7 * Math.max(...data.map((d) => cut(d.name).length))) : 14, t: 12, b: 30 };
     const iw = W - m.l - m.r, ih = H - m.t - m.b;
     const X = (xi) => m.l + (n === 1 ? iw / 2 : ((xi - range[0]) / (n - 1)) * iw);
     const Y = (v) => m.t + ih - ((v - y0) / (y1 - y0)) * ih;
@@ -513,7 +614,7 @@
         for (const e of ends) {
           const g = s("g", { class: "end-label" });
           g.append(s("line", { x1: W - m.r + 6, x2: W - m.r + 18, y1: e.y, y2: e.y, stroke: e.d.color }));
-          g.append(s("text", { x: W - m.r + 22, y: e.y + 4 }, short(e.d.name)));
+          g.append(s("text", { x: W - m.r + 22, y: e.y + 4 }, cut(e.d.name)));
           svg.append(g);
         }
         el.legend.hidden = true;
@@ -548,7 +649,7 @@
       const line = text("div", "tip-row");
       const k = text("span", "key-line");
       k.style.background = r.d.color;
-      line.append(k, text("strong", null, fmt(r.v)), text("span", "muted", r.d.name + (r.base && table.bases && new Set(table.bases).size > 1 ? ` (base ${r.base})` : "")));
+      line.append(k, text("strong", null, fmt(r.v)), text("span", "muted", shown(r.d.name) + (r.base && table.bases && new Set(table.bases).size > 1 ? ` (base ${r.base})` : "")));
       el.tip.append(line);
     }
     el.tip.hidden = false;
@@ -604,7 +705,7 @@
     const cols = columns();
     const thead = document.createElement("thead");
     const hr = document.createElement("tr");
-    hr.append(text("th", null, table.kind === "states" ? "State / UT" : "Series"), ...cols.map((c) => text("th", null, c.label)));
+    hr.append(text("th", null, table.kind === "states" ? "State / UT" : byDistrict() ? "District" : "Series"), ...cols.map((c) => text("th", null, c.label)));
     thead.append(hr);
     const tbody = document.createElement("tbody");
     for (const d of data) {
@@ -620,16 +721,17 @@
     const cols = columns();
     const src = index.books[table.book];
     const q = (v) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
-    const what = mode === "change" ? changeWords() : mode === "index" ? `index (${when(table.x[range[0]])} = 100)` : table.unit;
+    const what = mode === "change" ? changeWords() : mode === "index" ? `index (${when(table.x[indexYear()])} = 100)` : table.unit;
     const lines = [
-      [table.kind === "states" ? "State/UT" : "Series", ...cols.map((c) => c.label)].map(q).join(","),
+      [table.kind === "states" ? "State/UT" : byDistrict() ? "District" : "Series", ...cols.map((c) => c.label)].map(q).join(","),
       ...data.map((d) => [d.name, ...cols.map((c) => { const v = valueAt(d, c); return v == null || !isFinite(v) ? "" : String(+v.toFixed(4)); })].map(q).join(",")),
       "",
       q(`${table.title}; ${what}`),
-      q(`Source: ${src.publisher}, ${src.title}${table.freq ? `, downloaded ${day(table.fetched)}` : `, Table ${table.number}`}: ${table.source.table}`),
+      ...(byDistrict() ? chosenStates().flatMap((st) => [...table.sources[st].map((f) => q(`Source (${st}, ${f.years}): ${f.title}: ${f.url}`)), ...table.stateNotes[st].map((n) => q(`Note (${st}): ${n}`))])
+        : [q(`Source: ${src.publisher}, ${src.title}${table.freq ? `, downloaded ${day(table.fetched)}` : `, Table ${table.number}`}: ${table.source.table}`)]),
       ...(table.original ? [q(`Where the RBI got it: ${table.original}`)] : []),
-      ...(table.footnotes || []).map((n) => q(`${table.freq ? "Note" : "RBI note"}: ${n}`)),
-      q(`${table.freq ? "Downloaded from MoSPI's data service" : "Read from the RBI's PDF"} by India Data Finder (${location.origin}${location.pathname}); check against the original before citing.`),
+      ...(table.footnotes || []).map((n) => q(`${table.freq || byDistrict() ? "Note" : "RBI note"}: ${n}`)),
+      q(`${table.freq ? "Downloaded from MoSPI's data service" : byDistrict() ? "Read from the states' own files" : "Read from the RBI's PDF"} by India Data Finder (${location.origin}${location.pathname}); check against the original before citing.`),
     ];
     const blob = new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
     const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: `${table.id}-${mode}.csv` });
@@ -675,7 +777,7 @@
     .then((data) => {
       index = data;
       const count = (book) => index.tables.filter((t) => t.book === book).length;
-      el.counts.textContent = `${index.tables.length} tables so far: ${count("states")} from the RBI's Handbook of Statistics on Indian States, ${count("economy")} from its Handbook of Statistics on the Indian Economy and ${count("mospi")} monthly price tables from the statistics ministry (MoSPI).`;
+      el.counts.textContent = `${index.tables.length} tables so far: ${count("states")} from the RBI's Handbook of Statistics on Indian States, ${count("economy")} from its Handbook of Statistics on the Indian Economy, ${count("mospi")} monthly price tables from the statistics ministry (MoSPI) and ${count("districts")} on district income, merged from the publications of ${index.books.districts.states} states and Puducherry.`;
       const p = new URLSearchParams(location.search);
       const t = p.get("t");
       if (t && index.tables.some((x) => x.id === t)) {

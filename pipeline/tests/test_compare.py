@@ -104,6 +104,8 @@ def test_every_table_is_well_formed():
             assert set(names) <= site, f"{t['id']}: {set(names) - site}"
         if t["bases"]:
             assert len(t["bases"]) == n
+        if t["kind"] == "districts":
+            continue                                       # its sources are tested in test_districts.py
         assert t["source"]["table"].startswith("https://www.mospi.gov.in/" if t["book"] == "mospi" else "https://rbidocs.rbi.org.in/"), t["id"]
 
 

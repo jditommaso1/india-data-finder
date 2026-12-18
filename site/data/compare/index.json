@@ -1,5 +1,17 @@
 {
  "books": {
+  "districts": {
+   "title": "District income, merged from the states’ own publications",
+   "short": "District income",
+   "page": "",
+   "catalogue": null,
+   "notes": null,
+   "who": "the state",
+   "publisher": "State governments’ statistics departments",
+   "states": 15,
+   "districts": 452,
+   "figures": 21202
+  },
   "economy": {
    "title": "Handbook of Statistics on the Indian Economy",
    "short": "RBI Indian Economy handbook",
@@ -29,6 +41,265 @@
   }
  },
  "tables": [
+  {
+   "id": "ddp-pc-current",
+   "book": "districts",
+   "number": 1,
+   "title": "Per Capita District Income (Current Prices)",
+   "unit": "₹",
+   "kind": "districts",
+   "from": "2011-12",
+   "to": "2024-25",
+   "rows": 380,
+   "states": [
+    "Arunachal Pradesh",
+    "Bihar",
+    "Himachal Pradesh",
+    "Karnataka",
+    "Kerala",
+    "Madhya Pradesh",
+    "Maharashtra",
+    "Punjab",
+    "Rajasthan",
+    "Telangana",
+    "Uttar Pradesh",
+    "Uttarakhand"
+   ],
+   "alias": "income gdp",
+   "words": "districts Changlang Dibang Valley & Lower Dibang Valley East Kameng East Siang Lohit, Anjaw & Namsai Lower Subansiri, Kurung Kumey & Kra Daadi Papum Pare Tawang Tirap & Longding Upper Siang Upper Subansiri West Kameng West Siang Araria Arwal Aurangabad Banka Begusarai Bhagalpur Bhojpur Buxar Darbhanga E. Champaran Gaya Gopalganj Jamui Jehanabad Kaimur Katihar Khagaria Kishanganj Lakhisarai Madhepura Madhubani Munger Muzaffarpur Nalanda Nawada Patna Purnea Rohtas Saharsa Samastipur Saran Sheikhpura Sheohar Sitamarhi Siwan Supaul Vaishali W. Champaran Bilaspur Chamba Hamirpur Kangra Kinnaur Kullu Lahaul & Spiti Mandi Shimla Sirmaur Solan Una Bagalkote Ballari Bangalore Rural Bangalore Urban Belagavi Bidar Chamarajanagar Chikkaballapur Chikkamagaluru Chitradurga Dakshina Kannada Davanagere Dharwad Gadag Hassan Haveri Kalaburagi Kodagu Kolar Koppal Mandya Mysuru Raichur Ramanagara Shivamogga Tumakuru Udupi Uttara Kannada Vijayapura Yadagiri Alappuzha Ernakulam Idukki Kannur Kasaragod Kollam Kottayam Kozhikode Malappuram Palakkad Pathanamthitta Thiruvananthapuram Thrissur Wayanad Alirajpur Anuppur Ashoknagar Balaghat Barwani Betul Bhind Bhopal Burhanpur Chhatarpur Chhindwara Damoh Datia Dewas Dhar Dindori Guna Gwalior Harda Hoshangabad Indore Jabalpur Jhabua Katni Khandwa Khargone Mandla Mandsaur Morena Narsinghpur Neemuch Panna Raisen Rajgarh Ratlam Rewa Sagar Satna Sehore Seoni Shahdol Shajapur Sheopur Shivpuri Sidhi Singrauli Tikamgarh Ujjain Umaria Vidisha Ahilyanagar Akola Amravati Beed Bhandara Buldhana Chandrapur Chhatrapati Sambhajinagar Dharashiv Dhule Gadchiroli Gondia Hingoli Jalgaon Jalna Kolhapur Latur Mumbai (City and Suburban) Nagpur Nanded Nandurbar Nashik Parbhani Pune Raigad Ratnagiri Sangli Satara Sindhudurg Solapur Thane (with Palghar) Wardha Washim Yavatmal Amritsar Barnala Bathinda Faridkot Fatehgarh Sahib Fazilka Ferozepur Gurdaspur Hoshiarpur Jalandhar Kapurthala Ludhiana Mansa Moga Muktsar Pathankot Patiala Roopnagar SAS Nagar SBS Nagar Sangrur Taran Tarn Ajmer Alwar Banswara Baran Barmer Bharatpur Bhilwara Bikaner Bundi Chittorgarh Churu Dausa Dholpur Dungarpur Ganganagar Hanumangarh Jaipur Jaisalmer Jalore Jhalawar Jhunjhunu Jodhpur Karauli Kota Nagaur Pali Pratapgarh Rajsamand Sawai Madhopur Sikar Sirohi Tonk Udaipur Adilabad Bhadradri Kothagudem Hanumakonda Hyderabad Jagtial Jangaon Jayashankar Jogulamba Gadwal Kamareddy Karimnagar Khammam Kumuram Bheem Mahabubabad Mahabubnagar Mancherial Medak Medchal-Malkajgiri Mulugu Nagarkurnool Nalgonda Narayanpet Nirmal Nizamabad Peddapalli Rajanna Sircilla Rangareddy Sangareddy Siddipet Suryapet Vikarabad Wanaparthy Warangal Warangal Rural Warangal Urban Yadadri Bhuvanagiri Agra Aligarh Ambedkar Nagar Amethi Amroha Auraiyya Ayodhya Azamgarh Badaun Baghpat Bahraich Ballia Balrampur Banda Barabanki Bareilly Basti Bhadohi Bijnor Buland Shahar Chandauli Chitrakoot Deoria Etah Etawah Farrukhabad Fatehpur Firozabad Gautambudh Nagar Ghaziabad Ghazipur Gonda Gorakhpur Hapur Hardoi Hathras Jalaun Jaunpur Jhansi Kannauj Kanpur Dehat Kanpur Nagar Kasganj Kaushambi Kheri Kushi Nagar Lalitpur Lucknow Maharajganj Mahoba Mainpuri Mathura Mau Meerut Mirzapur Moradabad Muzaffar Nagar Pilibhit Prayagraj Raebareilly Rampur Saharanpur Sambhal Sant Kabeer Nagar Shahjahanpur Shamli Shravasti Siddharth Nagar Sitapur Sonbhadra Sultanpur Unnao Varanasi Almora Bageshwar Chamoli Champawat Dehradun Haridwar Nainital Pauri Garhwal Pithoragarh Rudraprayag Tehri Garhwal U S Nagar Uttarkashi"
+  },
+  {
+   "id": "ddp-pc-constant",
+   "book": "districts",
+   "number": 2,
+   "title": "Per Capita District Income (Constant Prices)",
+   "unit": "₹",
+   "kind": "districts",
+   "from": "2011-12",
+   "to": "2023-24",
+   "rows": 354,
+   "states": [
+    "Arunachal Pradesh",
+    "Bihar",
+    "Karnataka",
+    "Kerala",
+    "Madhya Pradesh",
+    "Maharashtra",
+    "Punjab",
+    "Rajasthan",
+    "Telangana",
+    "Uttar Pradesh"
+   ],
+   "alias": "income gdp",
+   "words": "districts Changlang Dibang Valley & Lower Dibang Valley East Kameng East Siang Lohit, Anjaw & Namsai Lower Subansiri, Kurung Kumey & Kra Daadi Papum Pare Tawang Tirap & Longding Upper Siang Upper Subansiri West Kameng West Siang Araria Arwal Aurangabad Banka Begusarai Bhagalpur Bhojpur Buxar Darbhanga E. Champaran Gaya Gopalganj Jamui Jehanabad Kaimur Katihar Khagaria Kishanganj Lakhisarai Madhepura Madhubani Munger Muzaffarpur Nalanda Nawada Patna Purnea Rohtas Saharsa Samastipur Saran Sheikhpura Sheohar Sitamarhi Siwan Supaul Vaishali W. Champaran Bagalkote Ballari Bangalore Rural Bangalore Urban Belagavi Bidar Chamarajanagar Chikkaballapur Chikkamagaluru Chitradurga Dakshina Kannada Davanagere Dharwad Gadag Hassan Haveri Kalaburagi Kodagu Kolar Koppal Mandya Mysuru Raichur Ramanagara Shivamogga Tumakuru Udupi Uttara Kannada Vijayapura Yadagiri Alappuzha Ernakulam Idukki Kannur Kasaragod Kollam Kottayam Kozhikode Malappuram Palakkad Pathanamthitta Thiruvananthapuram Thrissur Wayanad Alirajpur Anuppur Ashoknagar Balaghat Barwani Betul Bhind Bhopal Burhanpur Chhatarpur Chhindwara Damoh Datia Dewas Dhar Dindori Guna Gwalior Harda Hoshangabad Indore Jabalpur Jhabua Katni Khandwa Khargone Mandla Mandsaur Morena Narsinghpur Neemuch Panna Raisen Rajgarh Ratlam Rewa Sagar Satna Sehore Seoni Shahdol Shajapur Sheopur Shivpuri Sidhi Singrauli Tikamgarh Ujjain Umaria Vidisha Ahilyanagar Akola Amravati Beed Bhandara Buldhana Chandrapur Chhatrapati Sambhajinagar Dharashiv Dhule Gadchiroli Gondia Hingoli Jalgaon Jalna Kolhapur Latur Mumbai (City and Suburban) Nagpur Nanded Nandurbar Nashik Parbhani Pune Raigad Ratnagiri Sangli Satara Sindhudurg Solapur Thane (with Palghar) Wardha Washim Yavatmal Amritsar Barnala Bathinda Faridkot Fatehgarh Sahib Fazilka Ferozepur Gurdaspur Hoshiarpur Jalandhar Kapurthala Ludhiana Mansa Moga Muktsar Pathankot Patiala Roopnagar SAS Nagar SBS Nagar Sangrur Taran Tarn Ajmer Alwar Banswara Baran Barmer Bharatpur Bhilwara Bikaner Bundi Chittorgarh Churu Dausa Dholpur Dungarpur Ganganagar Hanumangarh Jaipur Jaisalmer Jalore Jhalawar Jhunjhunu Jodhpur Karauli Kota Nagaur Pali Pratapgarh Rajsamand Sawai Madhopur Sikar Sirohi Tonk Udaipur Adilabad Bhadradri Kothagudem Hanumakonda Hyderabad Jagtial Jangaon Jayashankar Jogulamba Gadwal Kamareddy Karimnagar Khammam Kumuram Bheem Mahabubabad Mahabubnagar Mancherial Medak Medchal-Malkajgiri Mulugu Nagarkurnool Nalgonda Narayanpet Nirmal Nizamabad Peddapalli Rajanna Sircilla Rangareddy Sangareddy Siddipet Suryapet Vikarabad Wanaparthy Warangal Warangal Rural Warangal Urban Yadadri Bhuvanagiri Agra Aligarh Ambedkar Nagar Amethi Amroha Auraiyya Ayodhya Azamgarh Badaun Baghpat Bahraich Ballia Balrampur Banda Barabanki Bareilly Basti Bhadohi Bijnor Buland Shahar Chandauli Chitrakoot Deoria Etah Etawah Farrukhabad Fatehpur Firozabad Gautambudh Nagar Ghaziabad Ghazipur Gonda Gorakhpur Hamirpur Hapur Hardoi Hathras Jalaun Jaunpur Jhansi Kannauj Kanpur Dehat Kanpur Nagar Kasganj Kaushambi Kheri Kushi Nagar Lalitpur Lucknow Maharajganj Mahoba Mainpuri Mathura Mau Meerut Mirzapur Moradabad Muzaffar Nagar Pilibhit Prayagraj Raebareilly Rampur Saharanpur Sambhal Sant Kabeer Nagar Shahjahanpur Shamli Shravasti Siddharth Nagar Sitapur Sonbhadra Sultanpur Unnao Varanasi"
+  },
+  {
+   "id": "ddp-gddp-current",
+   "book": "districts",
+   "number": 3,
+   "title": "Gross District Domestic Product (Current Prices)",
+   "unit": "₹ Crore",
+   "kind": "districts",
+   "from": "2011-12",
+   "to": "2024-25",
+   "rows": 384,
+   "states": [
+    "Arunachal Pradesh",
+    "Bihar",
+    "Himachal Pradesh",
+    "Karnataka",
+    "Kerala",
+    "Madhya Pradesh",
+    "Maharashtra",
+    "Puducherry",
+    "Punjab",
+    "Rajasthan",
+    "Telangana",
+    "Uttar Pradesh",
+    "Uttarakhand"
+   ],
+   "alias": "gdp ddp gddp income",
+   "words": "districts Changlang Dibang Valley & Lower Dibang Valley East Kameng East Siang Lohit, Anjaw & Namsai Lower Subansiri, Kurung Kumey & Kra Daadi Papum Pare Tawang Tirap & Longding Upper Siang Upper Subansiri West Kameng West Siang Araria Arwal Aurangabad Banka Begusarai Bhagalpur Bhojpur Buxar Darbhanga E. Champaran Gaya Gopalganj Jamui Jehanabad Kaimur Katihar Khagaria Kishanganj Lakhisarai Madhepura Madhubani Munger Muzaffarpur Nalanda Nawada Patna Purnea Rohtas Saharsa Samastipur Saran Sheikhpura Sheohar Sitamarhi Siwan Supaul Vaishali W. Champaran Bilaspur Chamba Hamirpur Kangra Kinnaur Kullu Lahaul & Spiti Mandi Shimla Sirmaur Solan Una Bagalkote Ballari Bangalore Rural Bangalore Urban Belagavi Bidar Chamarajanagar Chikkaballapur Chikkamagaluru Chitradurga Dakshina Kannada Davanagere Dharwad Gadag Hassan Haveri Kalaburagi Kodagu Kolar Koppal Mandya Mysuru Raichur Ramanagara Shivamogga Tumakuru Udupi Uttara Kannada Vijayapura Yadagiri Alappuzha Ernakulam Idukki Kannur Kasaragod Kollam Kottayam Kozhikode Malappuram Palakkad Pathanamthitta Thiruvananthapuram Thrissur Wayanad Alirajpur Anuppur Ashoknagar Balaghat Barwani Betul Bhind Bhopal Burhanpur Chhatarpur Chhindwara Damoh Datia Dewas Dhar Dindori Guna Gwalior Harda Hoshangabad Indore Jabalpur Jhabua Katni Khandwa Khargone Mandla Mandsaur Morena Narsinghpur Neemuch Panna Raisen Rajgarh Ratlam Rewa Sagar Satna Sehore Seoni Shahdol Shajapur Sheopur Shivpuri Sidhi Singrauli Tikamgarh Ujjain Umaria Vidisha Ahilyanagar Akola Amravati Beed Bhandara Buldhana Chandrapur Chhatrapati Sambhajinagar Dharashiv Dhule Gadchiroli Gondia Hingoli Jalgaon Jalna Kolhapur Latur Mumbai (City and Suburban) Nagpur Nanded Nandurbar Nashik Parbhani Pune Raigad Ratnagiri Sangli Satara Sindhudurg Solapur Thane (with Palghar) Wardha Washim Yavatmal Karaikal Puducherry (with Mahe and Yanam) Amritsar Barnala Bathinda Faridkot Fatehgarh Sahib Fazilka Ferozepur Gurdaspur Hoshiarpur Jalandhar Kapurthala Ludhiana Mansa Moga Muktsar Pathankot Patiala Roopnagar SAS Nagar SBS Nagar Sangrur Taran Tarn Ajmer Alwar Banswara Baran Barmer Bharatpur Bhilwara Bikaner Bundi Chittorgarh Churu Dausa Dholpur Dungarpur Ganganagar Hanumangarh Jaipur Jaisalmer Jalore Jhalawar Jhunjhunu Jodhpur Karauli Kota Nagaur Pali Pratapgarh Rajsamand Sawai Madhopur Sikar Sirohi Tonk Udaipur Adilabad Bhadradri Kothagudem Hanumakonda Hyderabad Jagtial Jangaon Jayashankar Jogulamba Gadwal Kamareddy Karimnagar Khammam Kumuram Bheem Mahabubabad Mahabubnagar Mancherial Medak Medchal-Malkajgiri Mulugu Nagarkurnool Nalgonda Narayanpet Nirmal Nizamabad Peddapalli Rajanna Sircilla Rangareddy Sangareddy Siddipet Suryapet Vikarabad Wanaparthy Warangal Warangal Rural Warangal Urban Yadadri Bhuvanagiri Agra Aligarh Ambedkar Nagar Amethi Amroha Auraiyya Ayodhya Azamgarh Badaun Baghpat Bahraich Ballia Balrampur Banda Barabanki Bareilly Basti Bhadohi Bijnor Buland Shahar Chandauli Chitrakoot Deoria Etah Etawah Farrukhabad Fatehpur Firozabad Gautambudh Nagar Ghaziabad Ghazipur Gonda Gorakhpur Hapur Hardoi Hathras Jalaun Jaunpur Jhansi Kannauj Kanpur Dehat Kanpur Nagar Kasganj Kaushambi Kheri Kushi Nagar Lalitpur Lucknow Maharajganj Mahoba Mainpuri Mathura Mau Meerut Mirzapur Moradabad Muzaffar Nagar Pilibhit Prayagraj Raebareilly Rampur Saharanpur Sambhal Sant Kabeer Nagar Shahjahanpur Shamli Shravasti Siddharth Nagar Sitapur Sonbhadra Sultanpur Unnao Varanasi Almora Bageshwar Chamoli Champawat Dehradun Haridwar Nainital Pauri Garhwal Pithoragarh Rudraprayag Tehri Garhwal U S Nagar Uttarkashi"
+  },
+  {
+   "id": "ddp-gddp-constant",
+   "book": "districts",
+   "number": 4,
+   "title": "Gross District Domestic Product (Constant Prices)",
+   "unit": "₹ Crore",
+   "kind": "districts",
+   "from": "2011-12",
+   "to": "2024-25",
+   "rows": 368,
+   "states": [
+    "Arunachal Pradesh",
+    "Bihar",
+    "Karnataka",
+    "Kerala",
+    "Madhya Pradesh",
+    "Maharashtra",
+    "Punjab",
+    "Rajasthan",
+    "Telangana",
+    "Uttar Pradesh",
+    "Uttarakhand"
+   ],
+   "alias": "gdp ddp gddp income",
+   "words": "districts Changlang Dibang Valley & Lower Dibang Valley East Kameng East Siang Lohit, Anjaw & Namsai Lower Subansiri, Kurung Kumey & Kra Daadi Papum Pare Tawang Tirap & Longding Upper Siang Upper Subansiri West Kameng West Siang Araria Arwal Aurangabad Banka Begusarai Bhagalpur Bhojpur Buxar Darbhanga E. Champaran Gaya Gopalganj Jamui Jehanabad Kaimur Katihar Khagaria Kishanganj Lakhisarai Madhepura Madhubani Munger Muzaffarpur Nalanda Nawada Patna Purnea Rohtas Saharsa Samastipur Saran Sheikhpura Sheohar Sitamarhi Siwan Supaul Vaishali W. Champaran Bagalkote Ballari Bangalore Rural Bangalore Urban Belagavi Bidar Chamarajanagar Chikkaballapur Chikkamagaluru Chitradurga Dakshina Kannada Davanagere Dharwad Gadag Hassan Haveri Kalaburagi Kodagu Kolar Koppal Mandya Mysuru Raichur Ramanagara Shivamogga Tumakuru Udupi Uttara Kannada Vijayapura Yadagiri Alappuzha Ernakulam Idukki Kannur Kasaragod Kollam Kottayam Kozhikode Malappuram Palakkad Pathanamthitta Thiruvananthapuram Thrissur Wayanad Alirajpur Anuppur Ashoknagar Balaghat Barwani Betul Bhind Bhopal Burhanpur Chhatarpur Chhindwara Damoh Datia Dewas Dhar Dindori Guna Gwalior Harda Hoshangabad Indore Jabalpur Jhabua Katni Khandwa Khargone Mandla Mandsaur Morena Narsinghpur Neemuch Panna Raisen Rajgarh Ratlam Rewa Sagar Satna Sehore Seoni Shahdol Shajapur Sheopur Shivpuri Sidhi Singrauli Tikamgarh Ujjain Umaria Vidisha Ahilyanagar Akola Amravati Beed Bhandara Buldhana Chandrapur Chhatrapati Sambhajinagar Dharashiv Dhule Gadchiroli Gondia Hingoli Jalgaon Jalna Kolhapur Latur Mumbai (City and Suburban) Nagpur Nanded Nandurbar Nashik Parbhani Pune Raigad Ratnagiri Sangli Satara Sindhudurg Solapur Thane (with Palghar) Wardha Washim Yavatmal Amritsar Barnala Bathinda Faridkot Fatehgarh Sahib Fazilka Ferozepur Gurdaspur Hoshiarpur Jalandhar Kapurthala Ludhiana Mansa Moga Muktsar Pathankot Patiala Roopnagar SAS Nagar SBS Nagar Sangrur Taran Tarn Ajmer Alwar Banswara Baran Barmer Bharatpur Bhilwara Bikaner Bundi Chittorgarh Churu Dausa Dholpur Dungarpur Ganganagar Hanumangarh Jaipur Jaisalmer Jalore Jhalawar Jhunjhunu Jodhpur Karauli Kota Nagaur Pali Pratapgarh Rajsamand Sawai Madhopur Sikar Sirohi Tonk Udaipur Adilabad Bhadradri Kothagudem Hanumakonda Hyderabad Jagtial Jangaon Jayashankar Jogulamba Gadwal Kamareddy Karimnagar Khammam Kumuram Bheem Mahabubabad Mahabubnagar Mancherial Medak Medchal-Malkajgiri Mulugu Nagarkurnool Nalgonda Narayanpet Nirmal Nizamabad Peddapalli Rajanna Sircilla Rangareddy Sangareddy Siddipet Suryapet Vikarabad Wanaparthy Warangal Warangal Rural Warangal Urban Yadadri Bhuvanagiri Agra Aligarh Ambedkar Nagar Amethi Amroha Auraiyya Ayodhya Azamgarh Badaun Baghpat Bahraich Ballia Balrampur Banda Barabanki Bareilly Basti Bhadohi Bijnor Buland Shahar Chandauli Chitrakoot Deoria Etah Etawah Farrukhabad Fatehpur Firozabad Gautambudh Nagar Ghaziabad Ghazipur Gonda Gorakhpur Hamirpur Hapur Hardoi Hathras Jalaun Jaunpur Jhansi Kannauj Kanpur Dehat Kanpur Nagar Kasganj Kaushambi Kheri Kushi Nagar Lalitpur Lucknow Maharajganj Mahoba Mainpuri Mathura Mau Meerut Mirzapur Moradabad Muzaffar Nagar Pilibhit Prayagraj Raebareilly Rampur Saharanpur Sambhal Sant Kabeer Nagar Shahjahanpur Shamli Shravasti Siddharth Nagar Sitapur Sonbhadra Sultanpur Unnao Varanasi Almora Bageshwar Chamoli Champawat Dehradun Haridwar Nainital Pauri Garhwal Pithoragarh Rudraprayag Tehri Garhwal U S Nagar Uttarkashi"
+  },
+  {
+   "id": "ddp-nddp-current",
+   "book": "districts",
+   "number": 5,
+   "title": "Net District Domestic Product (Current Prices)",
+   "unit": "₹ Crore",
+   "kind": "districts",
+   "from": "2011-12",
+   "to": "2023-24",
+   "rows": 378,
+   "states": [
+    "Arunachal Pradesh",
+    "Bihar",
+    "Himachal Pradesh",
+    "Karnataka",
+    "Kerala",
+    "Madhya Pradesh",
+    "Maharashtra",
+    "Punjab",
+    "Rajasthan",
+    "Tamil Nadu",
+    "Uttar Pradesh",
+    "Uttarakhand"
+   ],
+   "alias": "ddp nddp income",
+   "words": "districts Changlang Dibang Valley & Lower Dibang Valley East Kameng East Siang Lohit, Anjaw & Namsai Lower Subansiri, Kurung Kumey & Kra Daadi Papum Pare Tawang Tirap & Longding Upper Siang Upper Subansiri West Kameng West Siang Araria Arwal Aurangabad Banka Begusarai Bhagalpur Bhojpur Buxar Darbhanga E. Champaran Gaya Gopalganj Jamui Jehanabad Kaimur Katihar Khagaria Kishanganj Lakhisarai Madhepura Madhubani Munger Muzaffarpur Nalanda Nawada Patna Purnea Rohtas Saharsa Samastipur Saran Sheikhpura Sheohar Sitamarhi Siwan Supaul Vaishali W. Champaran Bilaspur Chamba Hamirpur Kangra Kinnaur Kullu Lahaul & Spiti Mandi Shimla Sirmaur Solan Una Bagalkote Ballari Bangalore Rural Bangalore Urban Belagavi Bidar Chamarajanagar Chikkaballapur Chikkamagaluru Chitradurga Dakshina Kannada Davanagere Dharwad Gadag Hassan Haveri Kalaburagi Kodagu Kolar Koppal Mandya Mysuru Raichur Ramanagara Shivamogga Tumakuru Udupi Uttara Kannada Vijayapura Yadagiri Alappuzha Ernakulam Idukki Kannur Kasaragod Kollam Kottayam Kozhikode Malappuram Palakkad Pathanamthitta Thiruvananthapuram Thrissur Wayanad Alirajpur Anuppur Ashoknagar Balaghat Barwani Betul Bhind Bhopal Burhanpur Chhatarpur Chhindwara Damoh Datia Dewas Dhar Dindori Guna Gwalior Harda Hoshangabad Indore Jabalpur Jhabua Katni Khandwa Khargone Mandla Mandsaur Morena Narsinghpur Neemuch Panna Raisen Rajgarh Ratlam Rewa Sagar Satna Sehore Seoni Shahdol Shajapur Sheopur Shivpuri Sidhi Singrauli Tikamgarh Ujjain Umaria Vidisha Ahilyanagar Akola Amravati Beed Bhandara Buldhana Chandrapur Chhatrapati Sambhajinagar Dharashiv Dhule Gadchiroli Gondia Hingoli Jalgaon Jalna Kolhapur Latur Mumbai (City and Suburban) Nagpur Nanded Nandurbar Nashik Parbhani Pune Raigad Ratnagiri Sangli Satara Sindhudurg Solapur Thane (with Palghar) Wardha Washim Yavatmal Amritsar Barnala Bathinda Faridkot Fatehgarh Sahib Fazilka Ferozepur Gurdaspur Hoshiarpur Jalandhar Kapurthala Ludhiana Mansa Moga Muktsar Pathankot Patiala Roopnagar SAS Nagar SBS Nagar Sangrur Taran Tarn Ajmer Alwar Banswara Baran Barmer Bharatpur Bhilwara Bikaner Bundi Chittorgarh Churu Dausa Dholpur Dungarpur Ganganagar Hanumangarh Jaipur Jaisalmer Jalore Jhalawar Jhunjhunu Jodhpur Karauli Kota Nagaur Pali Pratapgarh Rajsamand Sawai Madhopur Sikar Sirohi Tonk Udaipur Ariyalur Chennai Coimbatore Cuddalore Dharmapuri Dindigul Erode Kancheepuram Kanniyakumari Karur Krishnagiri Madurai Nagapattinam Namakkal Perambalur Pudukkottai Ramanathapuram Salem Sivagangai Thanjavur The Nilgiris Theni Thiruppur Thiruvallur Thiruvarur Thoothukudi Tiruchirappalli Tirunelveli Tiruvannamalai Vellore Viluppuram Virudhunagar Agra Aligarh Ambedkar Nagar Amethi Amroha Auraiyya Ayodhya Azamgarh Badaun Baghpat Bahraich Ballia Balrampur Banda Barabanki Bareilly Basti Bhadohi Bijnor Buland Shahar Chandauli Chitrakoot Deoria Etah Etawah Farrukhabad Fatehpur Firozabad Gautambudh Nagar Ghaziabad Ghazipur Gonda Gorakhpur Hapur Hardoi Hathras Jalaun Jaunpur Jhansi Kannauj Kanpur Dehat Kanpur Nagar Kasganj Kaushambi Kheri Kushi Nagar Lalitpur Lucknow Maharajganj Mahoba Mainpuri Mathura Mau Meerut Mirzapur Moradabad Muzaffar Nagar Pilibhit Prayagraj Raebareilly Rampur Saharanpur Sambhal Sant Kabeer Nagar Shahjahanpur Shamli Shravasti Siddharth Nagar Sitapur Sonbhadra Sultanpur Unnao Varanasi Almora Bageshwar Chamoli Champawat Dehradun Haridwar Nainital Pauri Garhwal Pithoragarh Rudraprayag Tehri Garhwal U S Nagar Uttarkashi"
+  },
+  {
+   "id": "ddp-nddp-constant",
+   "book": "districts",
+   "number": 6,
+   "title": "Net District Domestic Product (Constant Prices)",
+   "unit": "₹ Crore",
+   "kind": "districts",
+   "from": "2011-12",
+   "to": "2023-24",
+   "rows": 365,
+   "states": [
+    "Arunachal Pradesh",
+    "Bihar",
+    "Karnataka",
+    "Kerala",
+    "Madhya Pradesh",
+    "Maharashtra",
+    "Punjab",
+    "Rajasthan",
+    "Tamil Nadu",
+    "Uttar Pradesh",
+    "Uttarakhand"
+   ],
+   "alias": "ddp nddp income",
+   "words": "districts Changlang Dibang Valley & Lower Dibang Valley East Kameng East Siang Lohit, Anjaw & Namsai Lower Subansiri, Kurung Kumey & Kra Daadi Papum Pare Tawang Tirap & Longding Upper Siang Upper Subansiri West Kameng West Siang Araria Arwal Aurangabad Banka Begusarai Bhagalpur Bhojpur Buxar Darbhanga E. Champaran Gaya Gopalganj Jamui Jehanabad Kaimur Katihar Khagaria Kishanganj Lakhisarai Madhepura Madhubani Munger Muzaffarpur Nalanda Nawada Patna Purnea Rohtas Saharsa Samastipur Saran Sheikhpura Sheohar Sitamarhi Siwan Supaul Vaishali W. Champaran Bagalkote Ballari Bangalore Rural Bangalore Urban Belagavi Bidar Chamarajanagar Chikkaballapur Chikkamagaluru Chitradurga Dakshina Kannada Davanagere Dharwad Gadag Hassan Haveri Kalaburagi Kodagu Kolar Koppal Mandya Mysuru Raichur Ramanagara Shivamogga Tumakuru Udupi Uttara Kannada Vijayapura Yadagiri Alappuzha Ernakulam Idukki Kannur Kasaragod Kollam Kottayam Kozhikode Malappuram Palakkad Pathanamthitta Thiruvananthapuram Thrissur Wayanad Alirajpur Anuppur Ashoknagar Balaghat Barwani Betul Bhind Bhopal Burhanpur Chhatarpur Chhindwara Damoh Datia Dewas Dhar Dindori Guna Gwalior Harda Hoshangabad Indore Jabalpur Jhabua Katni Khandwa Khargone Mandla Mandsaur Morena Narsinghpur Neemuch Panna Raisen Rajgarh Ratlam Rewa Sagar Satna Sehore Seoni Shahdol Shajapur Sheopur Shivpuri Sidhi Singrauli Tikamgarh Ujjain Umaria Vidisha Ahilyanagar Akola Amravati Beed Bhandara Buldhana Chandrapur Chhatrapati Sambhajinagar Dharashiv Dhule Gadchiroli Gondia Hingoli Jalgaon Jalna Kolhapur Latur Mumbai (City and Suburban) Nagpur Nanded Nandurbar Nashik Parbhani Pune Raigad Ratnagiri Sangli Satara Sindhudurg Solapur Thane (with Palghar) Wardha Washim Yavatmal Amritsar Barnala Bathinda Faridkot Fatehgarh Sahib Fazilka Ferozepur Gurdaspur Hoshiarpur Jalandhar Kapurthala Ludhiana Mansa Moga Muktsar Pathankot Patiala Roopnagar SAS Nagar SBS Nagar Sangrur Taran Tarn Ajmer Alwar Banswara Baran Barmer Bharatpur Bhilwara Bikaner Bundi Chittorgarh Churu Dausa Dholpur Dungarpur Ganganagar Hanumangarh Jaipur Jaisalmer Jalore Jhalawar Jhunjhunu Jodhpur Karauli Kota Nagaur Pali Pratapgarh Rajsamand Sawai Madhopur Sikar Sirohi Tonk Udaipur Ariyalur Chennai Coimbatore Cuddalore Dharmapuri Dindigul Erode Kancheepuram Kanniyakumari Karur Krishnagiri Madurai Nagapattinam Namakkal Perambalur Pudukkottai Ramanathapuram Salem Sivagangai Thanjavur The Nilgiris Theni Thiruppur Thiruvallur Thiruvarur Thoothukudi Tiruchirappalli Tirunelveli Tiruvannamalai Vellore Viluppuram Virudhunagar Agra Aligarh Ambedkar Nagar Amethi Amroha Auraiyya Ayodhya Azamgarh Badaun Baghpat Bahraich Ballia Balrampur Banda Barabanki Bareilly Basti Bhadohi Bijnor Buland Shahar Chandauli Chitrakoot Deoria Etah Etawah Farrukhabad Fatehpur Firozabad Gautambudh Nagar Ghaziabad Ghazipur Gonda Gorakhpur Hamirpur Hapur Hardoi Hathras Jalaun Jaunpur Jhansi Kannauj Kanpur Dehat Kanpur Nagar Kasganj Kaushambi Kheri Kushi Nagar Lalitpur Lucknow Maharajganj Mahoba Mainpuri Mathura Mau Meerut Mirzapur Moradabad Muzaffar Nagar Pilibhit Prayagraj Raebareilly Rampur Saharanpur Sambhal Sant Kabeer Nagar Shahjahanpur Shamli Shravasti Siddharth Nagar Sitapur Sonbhadra Sultanpur Unnao Varanasi Almora Bageshwar Chamoli Champawat Dehradun Haridwar Nainital Pauri Garhwal Pithoragarh Rudraprayag Tehri Garhwal U S Nagar Uttarkashi"
+  },
+  {
+   "id": "ddp-pc-current-2004",
+   "book": "districts",
+   "number": 7,
+   "title": "Per Capita District Income (Current Prices): older series for Odisha",
+   "unit": "₹",
+   "kind": "districts",
+   "from": "2004-05",
+   "to": "2011-12",
+   "rows": 31,
+   "states": [
+    "Odisha"
+   ],
+   "alias": "income gdp",
+   "words": "districts Anugul Balangir Baleshwar Bargarh Baudh Bhadrak Cuttack Debagarh Dhenkanal Gajapati Ganjam Jagatsinghapur Jajapur Jharsuguda Kalahandi Kandhamal Kendrapara Kendujhar Khordha Koraput Malkangiri Mayurbhanj Nabarangapur Nayagarh Nuapada Puri Rayagada Sambalpur Sonapur Sundargarh"
+  },
+  {
+   "id": "ddp-pc-constant-2004",
+   "book": "districts",
+   "number": 8,
+   "title": "Per Capita District Income (Constant Prices): older series for Odisha",
+   "unit": "₹",
+   "kind": "districts",
+   "from": "2004-05",
+   "to": "2011-12",
+   "rows": 31,
+   "states": [
+    "Odisha"
+   ],
+   "alias": "income gdp",
+   "words": "districts Anugul Balangir Baleshwar Bargarh Baudh Bhadrak Cuttack Debagarh Dhenkanal Gajapati Ganjam Jagatsinghapur Jajapur Jharsuguda Kalahandi Kandhamal Kendrapara Kendujhar Khordha Koraput Malkangiri Mayurbhanj Nabarangapur Nayagarh Nuapada Puri Rayagada Sambalpur Sonapur Sundargarh"
+  },
+  {
+   "id": "ddp-gddp-current-2004",
+   "book": "districts",
+   "number": 9,
+   "title": "Gross District Domestic Product (Current Prices): older series for Odisha and West Bengal",
+   "unit": "₹ Crore",
+   "kind": "districts",
+   "from": "2004-05",
+   "to": "2013-14",
+   "rows": 51,
+   "states": [
+    "Odisha",
+    "West Bengal"
+   ],
+   "alias": "gdp ddp gddp income",
+   "words": "districts Anugul Balangir Baleshwar Bargarh Baudh Bhadrak Cuttack Debagarh Dhenkanal Gajapati Ganjam Jagatsinghapur Jajapur Jharsuguda Kalahandi Kandhamal Kendrapara Kendujhar Khordha Koraput Malkangiri Mayurbhanj Nabarangapur Nayagarh Nuapada Puri Rayagada Sambalpur Sonapur Sundargarh 24-Parganas (N) 24-Parganas (S) Bankura Birbhum Burdwan Cooch Behar Dakshin Dinajpur Darjeeling Hooghly Howrah Jalpaiguri Kolkata Malda Midnapore East Midnapore West Murshidabad Nadia Purulia Uttar Dinajpur"
+  },
+  {
+   "id": "ddp-gddp-constant-2004",
+   "book": "districts",
+   "number": 10,
+   "title": "Gross District Domestic Product (Constant Prices): older series for Odisha and West Bengal",
+   "unit": "₹ Crore",
+   "kind": "districts",
+   "from": "2004-05",
+   "to": "2013-14",
+   "rows": 51,
+   "states": [
+    "Odisha",
+    "West Bengal"
+   ],
+   "alias": "gdp ddp gddp income",
+   "words": "districts Anugul Balangir Baleshwar Bargarh Baudh Bhadrak Cuttack Debagarh Dhenkanal Gajapati Ganjam Jagatsinghapur Jajapur Jharsuguda Kalahandi Kandhamal Kendrapara Kendujhar Khordha Koraput Malkangiri Mayurbhanj Nabarangapur Nayagarh Nuapada Puri Rayagada Sambalpur Sonapur Sundargarh 24-Parganas (N) 24-Parganas (S) Bankura Birbhum Burdwan Cooch Behar Dakshin Dinajpur Darjeeling Hooghly Howrah Jalpaiguri Kolkata Malda Midnapore East Midnapore West Murshidabad Nadia Purulia Uttar Dinajpur"
+  },
+  {
+   "id": "ddp-nddp-current-2004",
+   "book": "districts",
+   "number": 11,
+   "title": "Net District Domestic Product (Current Prices): older series for Odisha and West Bengal",
+   "unit": "₹ Crore",
+   "kind": "districts",
+   "from": "2004-05",
+   "to": "2013-14",
+   "rows": 51,
+   "states": [
+    "Odisha",
+    "West Bengal"
+   ],
+   "alias": "ddp nddp income",
+   "words": "districts Anugul Balangir Baleshwar Bargarh Baudh Bhadrak Cuttack Debagarh Dhenkanal Gajapati Ganjam Jagatsinghapur Jajapur Jharsuguda Kalahandi Kandhamal Kendrapara Kendujhar Khordha Koraput Malkangiri Mayurbhanj Nabarangapur Nayagarh Nuapada Puri Rayagada Sambalpur Sonapur Sundargarh 24-Parganas (N) 24-Parganas (S) Bankura Birbhum Burdwan Cooch Behar Dakshin Dinajpur Darjeeling Hooghly Howrah Jalpaiguri Kolkata Malda Midnapore East Midnapore West Murshidabad Nadia Purulia Uttar Dinajpur"
+  },
+  {
+   "id": "ddp-nddp-constant-2004",
+   "book": "districts",
+   "number": 12,
+   "title": "Net District Domestic Product (Constant Prices): older series for Odisha and West Bengal",
+   "unit": "₹ Crore",
+   "kind": "districts",
+   "from": "2004-05",
+   "to": "2013-14",
+   "rows": 51,
+   "states": [
+    "Odisha",
+    "West Bengal"
+   ],
+   "alias": "ddp nddp income",
+   "words": "districts Anugul Balangir Baleshwar Bargarh Baudh Bhadrak Cuttack Debagarh Dhenkanal Gajapati Ganjam Jagatsinghapur Jajapur Jharsuguda Kalahandi Kandhamal Kendrapara Kendujhar Khordha Koraput Malkangiri Mayurbhanj Nabarangapur Nayagarh Nuapada Puri Rayagada Sambalpur Sonapur Sundargarh 24-Parganas (N) 24-Parganas (S) Bankura Birbhum Burdwan Cooch Behar Dakshin Dinajpur Darjeeling Hooghly Howrah Jalpaiguri Kolkata Malda Midnapore East Midnapore West Murshidabad Nadia Purulia Uttar Dinajpur"
+  },
   {
    "id": "hsie-t001",
    "book": "economy",

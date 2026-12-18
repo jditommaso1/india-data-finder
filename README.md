@@ -101,6 +101,23 @@ stamp. It stops, and changes nothing, if a published figure has vanished, if mor
 changed, or if the newest month is incomplete; after looking into it, run the script by hand with
 `--accept`. Run `git pull` before working on the site, because GitHub may have added a commit.
 
+### District income
+
+`pipeline/district_income.py` merges the district income (district domestic product) figures that
+15 states and Puducherry publish separately, as PDFs and spreadsheets, into one set:
+`site/data/compare/district-income.csv`, and the tables the Compare page draws.
+
+1. Each state's file goes in `raw/ddp/` (not committed). `pipeline/district_sources.py` has the
+   address of every file, the notes on each state, and the states still missing.
+2. `uv run python pipeline/district_income.py` reads them (`--check` reads and checks only), then
+   `uv run python pipeline/stamp.py`.
+
+`pipeline/district_readers.py` has one reader per state. It stops if a row has the wrong number
+of figures, a district is missing or a heading is not the expected one. Nothing is written unless
+every table's districts add up to the total the state prints. The state totals are also compared
+with the RBI's, and the page shows the differences. Odd figures are kept as printed, and noted.
+Odisha and West Bengal only publish an older series (base 2004-05), so they are in separate tables.
+
 
 A static site: `site/index.html`, `site/style.css` and `site/app.js`, no libraries. The search
 runs in the browser: a query is matched to topics (through the words in `topics.yaml`), to
