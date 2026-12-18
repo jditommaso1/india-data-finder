@@ -75,9 +75,10 @@ The tables are read from the handbooks' PDFs by `pipeline/rbi_tables.py`:
 
 A table is published only if every number in it reads cleanly: a row or column of years,
 numbers (or a "no data" mark) in every cell, state names it recognises, and no figure that
-appears twice with two values. Everything else is listed with the reason in
+appears twice with two values. Every other table on the RBI's list is given with the reason in
 `data/rbi-tables-report.md`. Where the base year changes, both bases are kept and the chart
-marks the break rather than joining them. `pipeline/tests/test_compare.py` also checks a
+marks the break rather than joining them. Numbers printed in brackets are
+refused, because the handbooks use brackets for small samples and alternative definitions. `pipeline/tests/test_compare.py` also checks a
 handful of figures typed in by hand from the printed pages.
 
 

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -10,8 +11,8 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from build import STATES, UNION_TERRITORIES  # noqa: E402
-from common import SITE_DATA  # noqa: E402
-from rbi_tables import STATE_NAMES, Table, check, number, period, read_page, state_key  # noqa: E402
+from common import ROOT, SITE_DATA  # noqa: E402
+from rbi_tables import BOOKS, STATE_NAMES, Table, check, number, period, read_page, state_key  # noqa: E402
 
 COMPARE = SITE_DATA / "compare"
 
@@ -35,7 +36,6 @@ def test_periods_are_read_strictly():
 def test_numbers_and_no_data_marks():
     assert number("1,23,456") == 123456
     assert number("-370307") == -370307
-    assert number("(12.5)") == -12.5
     assert number("17.4*") == 17.4
     for mark in [".", "-", "–", "NA", ""]:
         assert number(mark) is None
@@ -88,8 +88,11 @@ def test_every_table_is_well_formed():
     for t in data:
         n = len(t["periods"])
         assert n >= 2, t["id"]
-        starts = [int(p[:4]) for p in t["periods"]]
-        assert starts == sorted(starts), t["id"]
+        # In order on each base, and overall; a few years can be on both the old base and the new.
+        keys = list(zip(t["periods"], t["bases"] or [""] * n))
+        assert len(keys) == len(set(keys)), f"{t['id']}: a year appears twice on one base"
+        for years in [list(dict.fromkeys(t["periods"]))] + [[p for p, b in keys if b == base] for _, base in keys]:
+            assert years == sorted(years), t["id"]
         names = [r["name"] for r in t["rows"]]
         assert len(names) == len(set(names)), f"{t['id']}: a row name appears twice"
         for r in t["rows"]:
@@ -125,6 +128,23 @@ SPOT = [
     ("economy", 5, "Andhra Pradesh", "1999-00", "1993-94", 112966),  # NSDP, both bases of 1999-00
     ("economy", 5, "Andhra Pradesh", "1999-00", "1999-00", 116360),
     ("economy", 5, "Bihar", "2004-05", "2004-05", 70167),
+    ("states", 18, "Bihar", "2019-20", "", 8477),                  # pages without cell borders
+    ("states", 18, "Telangana", "2012-13", "", None),
+    ("states", 104, "Rajasthan", "2022", "", 26),
+    ("states", 105, "Jharkhand", "2022-23", "", -147),
+    ("states", 105, "Kerala", "2025-26", "", 51030.0),
+    ("states", 134, "Daman and Diu", "2021-22", "", 5522.4),
+    ("states", 134, "Daman and Diu", "2022-23", "", None),
+    ("economy", 26, "Electricity", "2012-13", "2004-05", 155.2),   # headings change partway down
+    ("economy", 26, "Electricity", "2012-13", "2011-12", 104.0),
+    ("economy", 26, "Water Supply, Sewerage & Waste Management", "2025-26", "2022-23", 140.2),
+    ("economy", 29, "Finished Steel", "2004-05", "1993-94", 263.5),
+    ("economy", 29, "Steel", "2005-06", "2004-05", 107.0),
+    ("economy", 29, "Fertilisers", "2025-26", "2011-12", 133.4),
+    ("economy", 181, "Jul", "2022-23", "", 4989),                  # three tables on one page
+    ("economy", 182, "Apr", "2018-19", "", 10472.93),
+    ("economy", 185, "Total", "2024-25", "", 28127848),
+    ("economy", 229, "Consumer Non-Durables", "2024-25", "2011-12", -1.5),
     ("economy", 16, "Cereals: Rice", "1968-69", "", 397.6),        # foodgrains, lakh tonnes
     ("economy", 16, "Total Foodgrains (5+6)", "2025-26", "", 3765.6),
 ]
@@ -140,3 +160,18 @@ def test_figures_match_the_printed_page(book, number, name, year, base, value):
     bases = t["bases"] or [""] * len(t["periods"])
     i = next(i for i, (p, b) in enumerate(zip(t["periods"], bases)) if p == year and b == base)
     assert row["values"][i] == value
+
+
+def test_every_table_on_the_rbi_list_is_published_or_explained():
+    index, _ = tables()
+    report = (ROOT / "data" / "rbi-tables-report.md").read_text(encoding="utf-8")
+    for book, total in (("states", 178), ("economy", 245)):
+        part = report.split(f"## {BOOKS[book]['title']}\n")[1].split("\n## ")[0]
+        refused = [int(n) for n in re.findall(r"^\| (\d+) \|", part, re.M)]
+        published = [t["number"] for t in index["tables"] if t["book"] == book]
+        assert sorted(refused + published) == list(range(1, total + 1))
+
+
+def test_bracketed_figures_are_refused():
+    assert number("(53.7)") == "(53.7)"        # a small survey sample, not minus 53.7
+    assert number("-53.7") == -53.7

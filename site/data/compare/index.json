@@ -90,7 +90,7 @@
    "to": "2023-24",
    "rows": 15,
    "alias": "",
-   "words": "Currency Bank Deposits Non- Banking Deposits Life Insurance Fund Provident and Pension Fund Claims on Government Shares & Debentures Units of UTI Trade Debt (Net) Changes in Financial Assets (2 To 10) Bank Advances Loans & Advances from Other Financial Institutions Loans & Advances from Government Loans & Advances from Co-Operative Non-Credit Societies Changes in Financial Liabilities (12 To 15)"
+   "words": "Currency Bank Deposits Non-Banking Deposits Life Insurance Fund Provident and Pension Fund Claims on Government Shares & Debentures Units of UTI Trade Debt (Net) Changes in Financial Assets (2 To 10) Bank Advances Loans & Advances from Other Financial Institutions Loans & Advances from Government Loans & Advances from Co-Operative Non-Credit Societies Changes in Financial Liabilities (12 To 15)"
   },
   {
    "id": "hsie-t016",
@@ -223,6 +223,32 @@
    "words": "Procurement: Rice Procurement: Wheat Procurement: Total Off-take: Rice Off-take: Wheat Off-take: Total Stocks: Rice Stocks: Wheat Stocks: Total"
   },
   {
+   "id": "hsie-t026",
+   "book": "economy",
+   "number": 26,
+   "title": "Index Numbers of Industrial Production",
+   "unit": "",
+   "kind": "items",
+   "from": "1994-95",
+   "to": "2025-26",
+   "rows": 6,
+   "alias": "iip industry",
+   "words": "Mining & Quarrying Manufacturing Electricity General Electricity & Gas Supply Water Supply, Sewerage & Waste Management"
+  },
+  {
+   "id": "hsie-t029",
+   "book": "economy",
+   "number": 29,
+   "title": "Index Numbers of Infrastructure Industries",
+   "unit": "",
+   "kind": "items",
+   "from": "1999-00",
+   "to": "2025-26",
+   "rows": 12,
+   "alias": "",
+   "words": "Overall Index Electricity Coal Finished Steel Cement Crude Petroleum Petroleum Refinery Products Steel Crude Oil Refinery Products Natural Gas Fertilisers"
+  },
+  {
    "id": "hsie-t031",
    "book": "economy",
    "number": 31,
@@ -285,7 +311,7 @@
    "to": "2025-26",
    "rows": 15,
    "alias": "",
-   "words": "forex Net RBI Credit to Central Government Net RBI Credit to State Governments Other Banks’ Investments in Government Securities Net Bank Credit to Government (2+3+4) RBI Credit to Commercial Sector Other Banks’ Credit to Commercial Sector Bank Credit to Commercial Sector (6+7) Net Foreign Exchange Assets of the RBI Net Foreign Exchange Assets of Other Banks Net Foreign Exchange Assets of the Banking Sector (9+10) Government’s Currency Liabilities to Public Net Non- Monetary Liabilities of RBI Net Non- Monetary Liabilities of Other Banks Net Non- Monetary Liabilities of Banking Sector (13+14) RBI’s "
+   "words": "forex Net RBI Credit to Central Government Net RBI Credit to State Governments Other Banks’ Investments in Government Securities Net Bank Credit to Government (2+3+4) RBI Credit to Commercial Sector Other Banks’ Credit to Commercial Sector Bank Credit to Commercial Sector (6+7) Net Foreign Exchange Assets of the RBI Net Foreign Exchange Assets of Other Banks Net Foreign Exchange Assets of the Banking Sector (9+10) Government’s Currency Liabilities to Public Net Non-Monetary Liabilities of RBI Net Non-Monetary Liabilities of Other Banks Net Non-Monetary Liabilities of Banking Sector (13+14) RBI’s Net"
   },
   {
    "id": "hsie-t038",
@@ -389,7 +415,7 @@
    "to": "2024-25",
    "rows": 7,
    "alias": "",
-   "words": "PACS: Advanced: No. of Borrowers PACS: Amount PACS: Amount outstanding SCARDBs: Advanced: Amount SCARDBs: Amount outstanding PCARDBs: Advanced: Amount PCARDBs: Amount outstanding"
+   "words": "Primary Agricultural Credit Societies: Advanced: No. of Borrowers Primary Agricultural Credit Societies: Amount Primary Agricultural Credit Societies: Amount outstanding SCARDBs: Advanced: Amount SCARDBs: Amount outstanding PCARDBs: Advanced: Amount PCARDBs: Amount outstanding"
   },
   {
    "id": "hsie-t056",
@@ -402,7 +428,7 @@
    "to": "2024-25",
    "rows": 6,
    "alias": "npa",
-   "words": "Urban Cooperative Banks (UCBs) Rural Co-operative Banks: Short-Term Structure: StCBs Rural Co-operative Banks: DCCBs Rural Co-operative Banks: PACS Rural Co-operative Banks: Long-Term Structure: SCARDBs Rural Co-operative Banks: PCARDBs"
+   "words": "Urban Cooperative Banks (UCBs) Rural Co-operative Banks: Short-Term Structure: StCBs Rural Co-operative Banks: DCCBs Rural Co-operative Banks: Primary Agricultural Credit Societies Rural Co-operative Banks: Long-Term Structure: SCARDBs Rural Co-operative Banks: PCARDBs"
   },
   {
    "id": "hsie-t057",
@@ -584,7 +610,7 @@
    "to": "2026-27",
    "rows": 5,
    "alias": "",
-   "words": "Developmental Expenditure Economic Services Social Services Non- Developmental Expenditure Total Expenditure (2+5)"
+   "words": "Developmental Expenditure Economic Services Social Services Non-Developmental Expenditure Total Expenditure (2+5)"
   },
   {
    "id": "hsie-t091",
@@ -649,7 +675,7 @@
    "to": "2025-26",
    "rows": 12,
    "alias": "",
-   "words": "Revenue Expenditure Capital Expenditure Capital Outlay Loans & Advances by State Governments Total Expenditure (2+3) Developmental Expenditure Economic Services Social Services Non- Developmental Expenditure Interest Payments Admn. Services Pension and Misc. General Services"
+   "words": "Revenue Expenditure Capital Expenditure Capital Outlay Loans & Advances by State Governments Total Expenditure (2+3) Developmental Expenditure Economic Services Social Services Non-Developmental Expenditure Interest Payments Admn. Services Pension and Misc. General Services"
   },
   {
    "id": "hsie-t097",
@@ -714,7 +740,7 @@
    "to": "2025-26",
    "rows": 11,
    "alias": "",
-   "words": "Centre: Developmental Expenditure Centre: Non- Developmental Expenditure Centre: Total (2+3) States: Developmental Expenditure States: Non- Developmental Expenditure States: Others States: Total (5+6+7) Centre and States Combined: Developmental Expenditure Centre and States Combined: Non- Developmental Expenditure Centre and States Combined: Others Centre and States Combined: Total (9+10 +11)"
+   "words": "Centre: Developmental Expenditure Centre: Non-Developmental Expenditure Centre: Total (2+3) States: Developmental Expenditure States: Non-Developmental Expenditure States: Others States: Total (5+6+7) Centre and States Combined: Developmental Expenditure Centre and States Combined: Non-Developmental Expenditure Centre and States Combined: Others Centre and States Combined: Total (9+10 +11)"
   },
   {
    "id": "hsie-t102",
@@ -873,6 +899,19 @@
    "words": "Cotton Raw & Waste Vegetable Oil Pulses Fruits & vegetables Pulp and Waste paper Textile yarn Fabric, made-up articles Fertilisers, Crude & manufactured Sulphur & Unroasted Iron Pyrites Metaliferrous ores & other minerals Coal, Coke & Briquettes, etc. Petroleum, Crude & products Wood & Wood products Leather & leather products Organic & Inorganic Chemicals Dyeing/tanning/colouring mtrls. Artificial resins, plastic materials, etc. Chemical material & products Newsprint Pearls, precious & Semi-precious stones Iron & Steel Non-ferrous metals Machine tools Machinery, electrical & non-electrical Tra"
   },
   {
+   "id": "hsie-t121",
+   "book": "economy",
+   "number": 121,
+   "title": "Index Numbers and Terms of Foreign Trade",
+   "unit": "",
+   "kind": "items",
+   "from": "1994-95",
+   "to": "2025-26",
+   "rows": 7,
+   "alias": "",
+   "words": "Unit Value Index: Exports Unit Value Index: Imports Quantum Index: Exports Quantum Index: Imports Terms of Trade: Gross Terms of Trade: Net Terms of Trade: Income"
+  },
+  {
    "id": "hsie-t128",
    "book": "economy",
    "number": 128,
@@ -897,6 +936,19 @@
    "rows": 17,
    "alias": "bop",
    "words": "Exports, f.o.b. Imports, c.i.f. Trade balance (A-B) Invisibles, net Current account (I+II) Capital account (A to F) Foreign Investment External assistance, net Commercial borrowings, net Rupee debt service NRI deposits, net Other capital Overall balance (III+IV) Monetary movements (VII+VIII+IX) Reserves (increase -/ decrease +) IMF, net SDR allocation"
+  },
+  {
+   "id": "hsie-t132",
+   "book": "economy",
+   "number": 132,
+   "title": "Exchange Rate of the Indian Rupee vis-à-vis the SDR, US Dollar, Pound Sterling, D.M./Euro and Japanese Yen (Calendar Year - Annual Average)",
+   "unit": "₹ per unit of foreign currency",
+   "kind": "items",
+   "from": "1987",
+   "to": "2025",
+   "rows": 5,
+   "alias": "rupee dollar forex",
+   "words": "SDR US Dollar Pound Sterling Japanese Yen Deutsche Mark/Euro"
   },
   {
    "id": "hsie-t133",
@@ -1014,6 +1066,175 @@
    "rows": 14,
    "alias": "",
    "words": "₹ 0.50 Paise ₹ 1 Notes ₹ 2 Notes ₹ 5 Notes ₹ 10 Notes ₹ 20 Notes ₹ 50 Notes ₹ 100 Notes ₹ 200 Notes ₹ 500 Notes ₹ 2000 Notes Total e₹- Retail e₹- Wholesale Total e₹"
+  },
+  {
+   "id": "hsie-t153",
+   "book": "economy",
+   "number": 153,
+   "title": "Currency Chests and Small Coin Depots - All India",
+   "unit": "",
+   "kind": "items",
+   "from": "1991-92",
+   "to": "2025-26",
+   "rows": 3,
+   "alias": "",
+   "words": "Total No. of Currency Chests Total Repositories Total Small Coin Depots/Sub-depots"
+  },
+  {
+   "id": "hsie-t181",
+   "book": "economy",
+   "number": 181,
+   "title": "Net Investment by FPIs in the Indian Capital Market",
+   "unit": "₹ Crore",
+   "kind": "items",
+   "from": "2021-22",
+   "to": "2026-27",
+   "rows": 13,
+   "alias": "",
+   "words": "Apr May Jun Jul Aug Sep Oct Nov Dec Jan Feb Mar Total"
+  },
+  {
+   "id": "hsie-t182",
+   "book": "economy",
+   "number": 182,
+   "title": "Monthly and Annual Averages of Nifty 50 (Base November 3, 1995 = 1000)",
+   "unit": "",
+   "kind": "items",
+   "from": "2018-19",
+   "to": "2026-27",
+   "rows": 13,
+   "alias": "",
+   "words": "Apr May Jun Jul Aug Sep Oct Nov Dec Jan Feb Mar Annual"
+  },
+  {
+   "id": "hsie-t183",
+   "book": "economy",
+   "number": 183,
+   "title": "Monthly and Annual Averages of BSE SENSEX (Base : 1978-79 = 100)",
+   "unit": "",
+   "kind": "items",
+   "from": "2021-22",
+   "to": "2026-27",
+   "rows": 13,
+   "alias": "",
+   "words": "Apr May Jun Jul Aug Sep Oct Nov Dec Jan Feb Mar Annual"
+  },
+  {
+   "id": "hsie-t184",
+   "book": "economy",
+   "number": 184,
+   "title": "Monthly Turnover at BSE",
+   "unit": "₹ Crore",
+   "kind": "items",
+   "from": "2021-22",
+   "to": "2026-27",
+   "rows": 13,
+   "alias": "",
+   "words": "Apr May Jun Jul Aug Sep Oct Nov Dec Jan Feb Mar Annual"
+  },
+  {
+   "id": "hsie-t185",
+   "book": "economy",
+   "number": 185,
+   "title": "Monthly Turnover at NSE",
+   "unit": "₹ Crore",
+   "kind": "items",
+   "from": "2021-22",
+   "to": "2026-27",
+   "rows": 13,
+   "alias": "",
+   "words": "Apr May Jun Jul Aug Sep Oct Nov Dec Jan Feb Mar Total"
+  },
+  {
+   "id": "hsie-t186",
+   "book": "economy",
+   "number": 186,
+   "title": "Market Capitalisation - BSE",
+   "unit": "₹ Crore · end-period",
+   "kind": "items",
+   "from": "2021-22",
+   "to": "2026-27",
+   "rows": 12,
+   "alias": "",
+   "words": "Apr May Jun Jul Aug Sep Oct Nov Dec Jan Feb Mar"
+  },
+  {
+   "id": "hsie-t187",
+   "book": "economy",
+   "number": 187,
+   "title": "Market Capitalisation - NSE",
+   "unit": "₹ Crore · end-period",
+   "kind": "items",
+   "from": "2021-22",
+   "to": "2026-27",
+   "rows": 12,
+   "alias": "",
+   "words": "Apr May Jun Jul Aug Sep Oct Nov Dec Jan Feb Mar"
+  },
+  {
+   "id": "hsie-t189",
+   "book": "economy",
+   "number": 189,
+   "title": "Month-Wise Gross Fiscal Deficit of the Central Government",
+   "unit": "₹ Crore",
+   "kind": "items",
+   "from": "2021-22",
+   "to": "2026-27",
+   "rows": 12,
+   "alias": "gfd deficit",
+   "words": "April May June July August September October November December January February March"
+  },
+  {
+   "id": "hsie-t226",
+   "book": "economy",
+   "number": 226,
+   "title": "Select Macro-Economic Aggregates - Growth Rates, Saving and Investment Rates (At Current Prices)",
+   "unit": "Per cent",
+   "kind": "items",
+   "from": "2019-20",
+   "to": "2025-26",
+   "rows": 9,
+   "alias": "",
+   "words": "gdp income GVA at Basic Prices Gross Domestic Product Gross National Income Net National Income Per Capita NNI Gross savings Net savings Gross Capital Formation Net Capital Formation"
+  },
+  {
+   "id": "hsie-t227",
+   "book": "economy",
+   "number": 227,
+   "title": "Select Macro-Economic Aggregates - Growth and Investment Rates (At Constant Prices)",
+   "unit": "Per cent",
+   "kind": "items",
+   "from": "2019-20",
+   "to": "2025-26",
+   "rows": 7,
+   "alias": "",
+   "words": "gdp income GVA at Basic Prices Gross Domestic Product Gross National Income Net National Income Per Capita NNI Gross Capital Formation Net Capital Formation"
+  },
+  {
+   "id": "hsie-t228",
+   "book": "economy",
+   "number": 228,
+   "title": "Index Numbers of Industrial Production - Growth Rates",
+   "unit": "Per cent",
+   "kind": "items",
+   "from": "2020-21",
+   "to": "2025-26",
+   "rows": 6,
+   "alias": "iip industry",
+   "words": "Mining & Quarrying Manufacturing Electricity General Electricity & Gas Supply Water Supply, Sewerage & Waste Management"
+  },
+  {
+   "id": "hsie-t229",
+   "book": "economy",
+   "number": 229,
+   "title": "Use-Based Classification of Index Numbers of Industrial Production - Growth Rates",
+   "unit": "Per cent",
+   "kind": "items",
+   "from": "2020-21",
+   "to": "2025-26",
+   "rows": 6,
+   "alias": "iip industry",
+   "words": "Primary Goods Capital Goods Intermediate Goods Infrastructure/ Construction Goods Consumer Durables Consumer Non-Durables"
   },
   {
    "id": "hsie-t230",
@@ -1146,6 +1367,32 @@
    "words": "Trade: Exports/ GDP Trade: Imports/ GDP Invisibles: Receipts/ GDP Invisibles: Payments/ GDP Invisibles: Net/ GDP Current Account: Current Receipts/ GDP Current Account: Current Receipts/ Current Payments Current Account: CAD/ GDP Capital Account: Net Foreign Investment/ Exports Capital Account: Net Foreign Investment/ GDP Import Cover of Reserves (in months)"
   },
   {
+   "id": "hsie-t244",
+   "book": "economy",
+   "number": 244,
+   "title": "Average Price/Earning Ratio of BSE SENSEX",
+   "unit": "",
+   "kind": "items",
+   "from": "2021-22",
+   "to": "2026-27",
+   "rows": 13,
+   "alias": "",
+   "words": "Apr May Jun Jul Aug Sep Oct Nov Dec Jan Feb Mar Annual"
+  },
+  {
+   "id": "hsie-t245",
+   "book": "economy",
+   "number": 245,
+   "title": "Average Price/Book Value Ratio of BSE SENSEX",
+   "unit": "",
+   "kind": "items",
+   "from": "2021-22",
+   "to": "2026-27",
+   "rows": 13,
+   "alias": "",
+   "words": "Apr May Jun Jul Aug Sep Oct Nov Dec Jan Feb Mar Annual"
+  },
+  {
    "id": "hsis-t002",
    "book": "states",
    "number": 2,
@@ -1207,6 +1454,19 @@
    "from": "2013",
    "to": "2025",
    "rows": 37,
+   "alias": "",
+   "words": ""
+  },
+  {
+   "id": "hsis-t018",
+   "book": "states",
+   "number": 18,
+   "title": "State-wise Public Expenditure on Health",
+   "unit": "₹ Crore",
+   "kind": "states",
+   "from": "2012-13",
+   "to": "2019-20",
+   "rows": 36,
    "alias": "",
    "words": ""
   },
@@ -1918,12 +2178,12 @@
    "number": 79,
    "title": "State-wise Area of Non-Foodgrains - Raw Jute & Mesta",
    "unit": "Thousand Hectares",
-   "kind": "items",
+   "kind": "states",
    "from": "2004-05",
    "to": "2025-26",
    "rows": 19,
    "alias": "food grains",
-   "words": "Andhra Pradesh Arunachal Pradesh Assam Bihar Chhattisgarh Jharkhand Karnataka Madhya Pradesh Maharashtra Meghalaya Nagaland Odisha Rajasthan Tamil Nadu Telangana Tripura Uttar Pradesh West Bengal ALL INDIA"
+   "words": ""
   },
   {
    "id": "hsis-t080",
@@ -2035,12 +2295,12 @@
    "number": 88,
    "title": "State-wise Estimates of Yield - Raw Jute & Mesta",
    "unit": "Kg. Per Hectare",
-   "kind": "items",
+   "kind": "states",
    "from": "2004-05",
    "to": "2025-26",
    "rows": 16,
    "alias": "",
-   "words": "Andhra Pradesh Assam Bihar Chhattisgarh Jharkhand Karnataka Madhya Pradesh Maharashtra Meghalaya Nagaland Odisha Tamil Nadu Telangana Tripura West Bengal ALL INDIA"
+   "words": ""
   },
   {
    "id": "hsis-t089",
@@ -2121,6 +2381,19 @@
    "words": ""
   },
   {
+   "id": "hsis-t098",
+   "book": "states",
+   "number": 98,
+   "title": "State-wise Cold Storage Capacity",
+   "unit": "Metric Tonnes",
+   "kind": "states",
+   "from": "2015",
+   "to": "2024",
+   "rows": 35,
+   "alias": "",
+   "words": ""
+  },
+  {
    "id": "hsis-t099",
    "book": "states",
    "number": 99,
@@ -2171,6 +2444,58 @@
    "rows": 36,
    "alias": "",
    "words": "Andaman & Nicobar Islands Arunachal Pradesh Assam & Meghalaya Naga Mani Mizo Tripura Himalayan West Bengal & Sikkim Gangetic West Bengal Odisha Jharkhand Bihar East Uttar Pradesh West Uttar Pradesh Uttarakhand Haryana, Delhi & Chandigarh Punjab Himachal Pradesh Jammu & Kashmir West Rajasthan East Rajasthan West Madhya Pradesh East Madhya Pradesh Gujarat Region Saurashtra & Kutch Konkan & Goa Madhya Maharashtra Marathwada Vidarbha Chhattisgarh Coastal Andhra Pradesh Telangana Rayalseema Tamil Nadu Coastal Karnataka North Interior Karnataka South Interior Karnataka Kerala Lakshadweep"
+  },
+  {
+   "id": "hsis-t103",
+   "book": "states",
+   "number": 103,
+   "title": "State-wise Average Number of Cold Wave Days",
+   "unit": "Days",
+   "kind": "states",
+   "from": "2012",
+   "to": "2024",
+   "rows": 23,
+   "alias": "",
+   "words": ""
+  },
+  {
+   "id": "hsis-t104",
+   "book": "states",
+   "number": 104,
+   "title": "State-wise Average Number of Heat Wave Days",
+   "unit": "Days",
+   "kind": "states",
+   "from": "2012",
+   "to": "2024",
+   "rows": 19,
+   "alias": "",
+   "words": ""
+  },
+  {
+   "id": "hsis-t105",
+   "book": "states",
+   "number": 105,
+   "title": "State-wise Expenditure on Relief on Natural Calamities",
+   "unit": "₹ Lakh",
+   "kind": "states",
+   "from": "2011-12",
+   "to": "2025-26",
+   "rows": 32,
+   "alias": "",
+   "words": ""
+  },
+  {
+   "id": "hsis-t106",
+   "book": "states",
+   "number": 106,
+   "title": "State-wise Sustainable Development Goals (SDGs) Score",
+   "unit": "",
+   "kind": "states",
+   "from": "2018",
+   "to": "2023",
+   "rows": 38,
+   "alias": "",
+   "words": ""
   },
   {
    "id": "hsis-t108",
@@ -2311,6 +2636,58 @@
    "kind": "states",
    "from": "2004-05",
    "to": "2024-25",
+   "rows": 37,
+   "alias": "",
+   "words": ""
+  },
+  {
+   "id": "hsis-t134",
+   "book": "states",
+   "number": 134,
+   "title": "State-wise Per Capita Availability of Power",
+   "unit": "Kilowatt-Hour",
+   "kind": "states",
+   "from": "2004-05",
+   "to": "2025-26",
+   "rows": 37,
+   "alias": "income",
+   "words": ""
+  },
+  {
+   "id": "hsis-t135",
+   "book": "states",
+   "number": 135,
+   "title": "State-wise Availability of Power",
+   "unit": "Crore Units",
+   "kind": "states",
+   "from": "2004-05",
+   "to": "2025-26",
+   "rows": 37,
+   "alias": "",
+   "words": ""
+  },
+  {
+   "id": "hsis-t136",
+   "book": "states",
+   "number": 136,
+   "title": "State-wise Installed Capacity of Power",
+   "unit": "Megawatt",
+   "kind": "states",
+   "from": "2004-05",
+   "to": "2025-26",
+   "rows": 37,
+   "alias": "",
+   "words": ""
+  },
+  {
+   "id": "hsis-t137",
+   "book": "states",
+   "number": 137,
+   "title": "State-wise Power Requirement",
+   "unit": "Crore Units",
+   "kind": "states",
+   "from": "2004-05",
+   "to": "2025-26",
    "rows": 37,
    "alias": "",
    "words": ""

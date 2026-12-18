@@ -346,7 +346,7 @@
     drawTable(data);
     const breaks = baseBreaks();
     const notes = [];
-    if (breaks.length) notes.push(`The base year changes at ${breaks.map((b) => b.label).join(", ")} (dashed line); the RBI gives that year on both bases, and the two are not joined.`);
+    if (breaks.length) notes.push(`The base year changes at ${breaks.map((b) => b.label).join(", ")} (dashed line); years the RBI gives on both bases are shown on both, and the two are not joined.`);
     if (mode === "index" && breaks.length) notes.push("The index restarts at 100 on each base.");
     const marks = (table.marks || []).map((m, i) => (m ? `${table.periods[i]} ${m}` : "")).filter(Boolean);
     if (marks.length) notes.push(`Marked by the RBI: ${marks.join(", ")} (e.g. P = provisional, RE = revised estimate, BE = budget estimate).`);
@@ -365,7 +365,7 @@
     if (!table.bases) return [];
     const out = [];
     for (let i = 1; i < table.periods.length; i++) {
-      if (table.bases[i] !== table.bases[i - 1]) out.push({ x: table.x.indexOf(table.periods[i]), label: `${table.periods[i]} (base ${table.bases[i - 1] || "earlier"} → ${table.bases[i]})` });
+      if (table.bases[i] !== table.bases[i - 1]) out.push({ x: table.x.indexOf(table.periods[i]), base: table.bases[i], label: `${table.periods[i]} (base ${table.bases[i - 1] || "earlier"} → ${table.bases[i]})` });
     }
     return out.filter((b) => b.x >= range[0] && b.x <= range[1]);
   }
@@ -437,7 +437,7 @@
       step = x - lastX < 120 ? step + 1 : 0;
       lastX = x;
       svg.append(s("line", { x1: x, x2: x, y1: m.t, y2: m.t + ih, class: "ref" }));
-      svg.append(s("text", { x: x + 4, y: m.t + 12 + step * 15, class: "axis-label ref-label" }, `New base ${b.label.split(" ")[0]}`));
+      svg.append(s("text", { x: x + 4, y: m.t + 12 + step * 15, class: "axis-label ref-label" }, `Base ${b.base}`));
     }
 
     // Lines, broken where a value is missing or the base changes.

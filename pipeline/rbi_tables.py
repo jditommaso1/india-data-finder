@@ -13,7 +13,8 @@ person downloads them in a browser and saves them into raw/rbi/ (ignored by git)
 Each table is read page by page and its pages joined. A table is published only if every check
 passes (see `check`): a header row of years, numbers in every cell (or a known "no data" mark),
 and, for state tables, only state and union territory names we recognise. Everything else is
-listed with the reason in data/rbi-tables-report.md, so nothing is dropped silently.
+listed with the reason in data/rbi-tables-report.md, and so is any table on the RBI's own list
+that was not found in the PDF, so nothing is dropped silently.
 
 Writes site/data/compare/index.json (the list of tables) and site/data/compare/<id>.json.
 """
@@ -79,6 +80,7 @@ STATE_NAMES = {
 GROUP_ROW = re.compile(r"\b(region|zone|sub[- ]?total|total|north[- ]east(ern)?[- ]?(i+|states)?|special category|general category|union territories|states)\b", re.I)
 MISSING = {"", ".", "..", "-", "–", "—", "na", "n.a.", "n.a", "@", "*", "#"}
 TITLE = re.compile(r"^\s*TABLE\s*(\d+)\s*[:.\-]?\s*(.*)$", re.I)
+TITLE_LINE = re.compile(r"^\s*TABLE\s*(\d+)\s*[:.]\s*(\S.*)$", re.I)   # a title, not 'Table 5 shows'
 CONT = re.compile(r"\((?:contd|concld|continued|concluded)\.?\)\s*$", re.I)
 # 2004 | 2004-05 | 2004-2005, optionally followed by a mark such as (P), RE, BE or *.
 PERIOD = re.compile(r"^((?:19|20)\d\d)(?:\s*[-–]\s*((?:19|20)?\d\d))?\s*(\(?[A-Za-z*#@]{1,4}\)?\s*)?$")
@@ -90,8 +92,10 @@ def clean(cell) -> str:
 
 
 def label(name: str) -> str:
-    """Join words the PDF broke across lines ('Chhattis- garh' -> 'Chhattisgarh')."""
-    return re.sub(r"(?<=[a-z])- (?=[a-z])", "", clean(name)).replace("`", "₹")
+    """Join words the PDF broke across lines ('Chhattis- garh' -> 'Chhattisgarh', 'Non- Durables' ->
+    'Non-Durables'), and print months alike ('Jun.' and '. Jun' -> 'Jun')."""
+    name = re.sub(r"(?<=[a-z])- (?=[a-z])", "", clean(name)).replace("`", "₹").replace("Non- ", "Non-")
+    return re.sub(r"^(?:\. )?(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.?$", r"\1", name)
 
 
 def state_key(name: str) -> str:
@@ -121,8 +125,8 @@ def number(cell: str) -> float | None | str:
     s = re.sub(r"(?<=\d)\s*[*#@^]+$", "", s)          # footnote marks after a number
     if s.lower() in MISSING:
         return None
-    if re.fullmatch(r"\(-?\d+(\.\d+)?\)", s):         # (12.3) is used for negatives
-        s = "-" + s.strip("()").lstrip("-")
+    # (12.3) stays text, so the table is refused: the handbooks use brackets for small survey
+    # samples and for figures on another definition, and print negatives with a minus sign.
     try:
         return float(s)
     except ValueError:
@@ -243,7 +247,7 @@ def read_down(rows: list[list[str]], at: int, table: Table, page_no: int, raw: l
     bases = None
     for r, rr in zip(head, raw[:at]):
         text = " ".join(c for c in r if c)
-        if TITLE.match(text) or is_numbering(r):
+        if TITLE.match(text) or is_numbering(r) or r[0].lower() == "weight":
             continue
         if base_of(r) and not any(c and not BASE.search(c) for c in r):
             bases = base_of(r)
@@ -279,12 +283,14 @@ def read_down(rows: list[list[str]], at: int, table: Table, page_no: int, raw: l
         if b and not period(first):
             base = next((x for x in b if x), base)
             continue
-        if is_numbering(r):
+        if is_numbering(r) or first.lower() == "weight":
             continue
         cells = r[1:]
         found = period(first) if first else None
         if not found:
-            if any(number(c) not in (None,) and not isinstance(number(c), str) for c in cells):
+            if sum(isinstance(number(c), str) and not c.startswith("(") for c in cells) >= 2:
+                table.problems.append(f"page {page_no}: the headings change partway down the page ('{' | '.join(c for c in cells if c)[:60]}')")
+            if any(isinstance(number(c.strip("()")), float) for c in cells):
                 left_out.add(first or "(no label)")
             if re.match(r"^(notes?|source|also see)\b", first, re.I):
                 break
@@ -325,17 +331,25 @@ def drop_empty_columns(t: Table) -> None:
     t.columns = [c for c in t.columns if any(r.get(c) is not None for r in t.rows.values())]
 
 
+def is_states(t: Table) -> bool:
+    """A table with a row per state. Some cover only part of the country (heat waves: 19 states)."""
+    known = sum(state_key(n) in STATE_NAMES for n in t.order)
+    return known >= 20 or (known >= 10 and known >= 0.9 * len(t.order))
+
+
 def check(t: Table) -> list[str]:
     """Why the table can't be published (empty if it can)."""
     out = list(dict.fromkeys(t.problems))
     if not t.rows:
         out.append("no rows of data")
     if t.columns:
-        starts = [int(p[:4]) for p, _ in t.columns]
-        if starts != sorted(starts):
+        # Each base in order, and each new base carrying on from the last (some years may be on both).
+        runs = [[int(p[:4]) for p, b in t.columns if b == base] for base in dict.fromkeys(b for _, b in t.columns)]
+        runs.append([int(p[:4]) for p in dict.fromkeys(p for p, _ in t.columns)])
+        if any(r != sorted(r) for r in runs):
             out.append("the years are not in order")
     known = [state_key(n) in STATE_NAMES for n in t.order]
-    if sum(known) >= 20:
+    if is_states(t):
         odd = [n for n, k in zip(t.order, known) if not k and not GROUP_ROW.search(n)]
         if odd:
             out.append("unrecognised state names: " + ", ".join(odd[:5]))
@@ -344,7 +358,8 @@ def check(t: Table) -> list[str]:
         if twice:
             out.append("a state appears twice: " + ", ".join(twice[:3]))
     else:
-        short = [n for n in t.order if re.fullmatch(r"[A-Z&]{1,4}", n) and n not in t.abbreviations]
+        short = [n for n in t.order if any(re.fullmatch(r"[A-Z&]{1,4}", part) and part not in t.abbreviations
+                                           and part not in KNOWN_SHORT and f"({part})" not in t.title for part in n.split(": "))]
         if short:
             out.append("column names are abbreviations the page doesn't explain: " + ", ".join(short[:5]))
         if any(len(n) > 90 for n in t.order):
@@ -356,29 +371,31 @@ def check(t: Table) -> list[str]:
             out.append("a heading is used both on its own and over other columns: " + ", ".join(parents[:3]))
     if not any(v is not None for r in t.rows.values() for v in r.values()):
         out.append("no numbers at all")
+    elif not any(v for r in t.rows.values() for v in r.values()):
+        out.append("every figure is zero")
     return out
 
 
 def to_json(t: Table, links: dict) -> dict:
-    is_states = sum(state_key(n) in STATE_NAMES for n in t.order) >= 20
+    by_state = is_states(t)
     book = BOOKS[t.book]
     rows = []
     for name in t.order:
-        if is_states and state_key(name) not in STATE_NAMES:
+        if by_state and state_key(name) not in STATE_NAMES:
             continue                                  # a region or sub-total (see GROUP_ROW)
-        shown = STATE_NAMES[state_key(name)] if is_states else t.abbreviations.get(name, name)
+        shown = STATE_NAMES[state_key(name)] if by_state else ": ".join(t.abbreviations.get(part, part) for part in name.split(": "))
         rows.append({"name": shown, "values": [t.rows[name].get(c) for c in t.columns]})
-    if not is_states:
+    if not by_state:
         tidy = [re.sub(r":\s*\d+(\.\d+)?$", "", re.sub(r"^(?:(?:[A-Z]\d?|\d{1,2}|[IVX]{1,4})[.)]|\d{1,2})\s+(?=\S)", "", r["name"])) for r in rows]
         if len(set(tidy)) == len(tidy) and all(tidy):
             for r, n in zip(rows, tidy):
                 r["name"] = n
-    if is_states:                                     # states alphabetically, All India first
+    if by_state:                                     # states alphabetically, All India first
         totals = ["All India", "All States and UTs", "All States"]
         rows.sort(key=lambda r: (totals.index(r["name"]) if r["name"] in totals else len(totals), r["name"]))
     return {
         "id": t.id, "book": t.book, "number": t.number, "title": t.title, "unit": t.unit,
-        "kind": "states" if is_states else "items",
+        "kind": "states" if by_state else "items",
         "periods": [p for p, _ in t.columns],
         "bases": [b for _, b in t.columns] if any(b for _, b in t.columns) else None,
         "marks": [t.marks.get(c, "") for c in t.columns] if t.marks else None,
@@ -425,13 +442,24 @@ def book_of(pdf_path: Path, first_text: str) -> str:
     raise SystemExit(f"{pdf_path.name}: can't tell which handbook this is")
 
 
+def lines_of(words: list[dict]) -> list[list[dict]]:
+    """Words grouped into printed lines, top to bottom, each line left to right."""
+    lines: list[list[dict]] = []
+    for w in sorted(words, key=lambda w: (w["top"], w["x0"])):
+        if lines and abs(w["top"] - lines[-1][0]["top"]) <= 3:
+            lines[-1].append(w)
+        else:
+            lines.append([w])
+    return [sorted(line, key=lambda w: w["x0"]) for line in lines]
+
+
 def pages_of(path: Path) -> list[dict]:
-    """Each page's first lines and its grids of cells. Reading a 450-page book takes several
-    minutes, so the result is kept next to the PDF (raw/rbi/<name>.pages.json) and reused while
-    the PDF is unchanged."""
+    """Each page's text, its grids of cells and its words with their positions. Reading a
+    450-page book takes several minutes, so the result is kept next to the PDF
+    (raw/rbi/<name>.pages3.json) and reused while the PDF is unchanged."""
     import pdfplumber
 
-    cache = path.with_suffix(".pages2.json")
+    cache = path.with_suffix(".pages3.json")
     stamp = f"{path.stat().st_size}:{int(path.stat().st_mtime)}"
     if cache.exists():
         data = json.loads(cache.read_text(encoding="utf-8"))
@@ -440,12 +468,135 @@ def pages_of(path: Path) -> list[dict]:
     pages = []
     with pdfplumber.open(path) as pdf:
         for page in pdf.pages:
-            text = page.extract_text() or ""
-            # None marks a cell merged into the one on its left; '' is a cell that is really empty.
-            grids = [[[None if c is None else clean(c) for c in row] for row in g] for g in page.extract_tables() if g and len(g) > 2]
-            pages.append({"head": text.splitlines()[:8], "text": text, "grids": grids})
+            grids, tops = [], []
+            for found in page.find_tables():
+                g = found.extract()
+                if g and len(g) > 2:
+                    # None marks a cell merged into the one on its left; '' is a cell that is really empty.
+                    grids.append([[None if c is None else clean(c) for c in row] for row in g])
+                    tops.append(round(found.bbox[1], 1))
+            words = [{"text": w["text"], "x0": round(w["x0"], 1), "x1": round(w["x1"], 1), "top": round(w["top"], 1)}
+                     for w in page.extract_words()]
+            pages.append({"text": page.extract_text() or "", "grids": grids, "tops": tops, "words": words})
+            page.close()
     cache.write_text(json.dumps({"stamp": stamp, "pages": pages}, ensure_ascii=False), encoding="utf-8")
     return pages
+
+
+NUMERIC = re.compile(r"^(?:\(?-?[\d,]*\.?\d+\)?[*#@^]*|-|–|—|\.\.?|n\.?a\.?)$", re.I)
+
+
+def phrases(line: list[dict]) -> list[dict]:
+    """Neighbouring words joined when only a space apart ('Finished Steel')."""
+    out: list[dict] = []
+    for w in line:
+        if out and w["x0"] - out[-1]["x1"] <= 4:
+            out[-1] = {**out[-1], "text": out[-1]["text"] + " " + w["text"], "x1": w["x1"]}
+        else:
+            out.append(dict(w))
+    return out
+
+
+def grids_from_words(lines: list[list[dict]]) -> list[list[list[str]]]:
+    """One grid, or several where the headings are printed again partway down (a new base year
+    often brings new columns): each row of column numbers starts a section, whose headings are the
+    lines above it back to the last row of figures."""
+    texts = [[w["text"] for w in line] for line in lines]
+    numbered = [i for i, t in enumerate(texts) if len(t) >= 3 and t == [str(k) for k in range(1, len(t) + 1)]]
+    starts = [0]
+    for i in numbered[1:]:
+        while i > 0 and (BASE.search(" ".join(texts[i - 1])) or not NUMERIC.match(texts[i - 1][-1])):
+            i -= 1
+        starts.append(i)
+    grids = [grid_from_words(lines[a:b]) for a, b in zip(starts, starts[1:] + [len(lines)])]
+    return grids if all(grids) else []
+
+
+def grid_from_words(lines: list[list[dict]]) -> list[list[str]] | None:
+    """A grid for a table printed without the vertical rules pdfplumber needs, built from where the
+    words sit on the page. Only plain layouts are attempted: one heading per column, taken from a
+    row of years or from the row of column numbers. None if there is neither."""
+    joined = [" ".join(w["text"] for w in line) for line in lines]
+    top = anchors = None
+    for i, line in enumerate(lines):
+        years = [w for w in line if period(w["text"])]
+        if len(years) >= 2 and all(period(w["text"]) for w in line[line.index(years[0]):]) and line[0] is not years[0]:
+            name = " ".join(w["text"] for w in line[:line.index(years[0])])
+            if i and all(period(w["text"]) for w in lines[i - 1]):      # some years set slightly higher
+                years = sorted(years + lines[i - 1], key=lambda w: w["x0"])
+            marks = lines[i + 1] if i + 1 < len(lines) and all(re.fullmatch(r"\([A-Z]{1,3}\)", w["text"]) for w in lines[i + 1]) else []
+            cells = [" ".join([y["text"]] + [w["text"] for w in marks if y["x0"] - 5 <= (w["x0"] + w["x1"]) / 2 <= y["x1"] + 5]) for y in years]
+            top, anchors, head = i + bool(marks), years, [[name] + cells]
+            break
+        if len(line) >= 3 and [w["text"] for w in line] == [str(k) for k in range(1, len(line) + 1)]:
+            top, anchors, head = i, line[1:], []
+            break
+    if anchors is None:
+        return None
+    centre = lambda w: (w["x0"] + w["x1"]) / 2
+    gap = min(b["x1"] - a["x1"] for a, b in zip(anchors, anchors[1:])) if len(anchors) > 1 else 60
+
+    def column(w: dict) -> int | None:
+        """The column a word sits under: by its right edge or its middle, whichever is closer."""
+        far = [min(abs(w["x1"] - a["x1"]), abs(centre(w) - centre(a))) for a in anchors]
+        best = min(range(len(far)), key=far.__getitem__)
+        return best if far[best] < gap / 2 else None
+
+    if not head:                                     # names printed above the column numbers
+        for line, text in zip(lines[:top], joined[:top]):
+            if text.startswith("(") and text.endswith(")") or BASE.search(text):
+                head.append([text] + [""] * len(anchors))
+                continue
+            row = [""] * (len(anchors) + 1)
+            for ph in phrases(line):
+                j = column(ph)
+                if j is None and not row[0] and ph["x1"] < anchors[0]["x0"]:
+                    row[0] = ph["text"]
+                elif j is None or row[j + 1]:
+                    return None                       # a heading over several columns
+                else:
+                    row[j + 1] = ph["text"]
+            if not any(not BASE.search(r[0]) and not r[0].startswith("(") for r in head) and not all(row[1:]):
+                return None                           # the first heading line must name every column
+            head.append(row)
+        names = [r for r in head if any(r[1:])]
+        head = [r for r in head if not any(r[1:])]
+        if not names:
+            return None
+        head.append([" ".join(filter(None, column)) for column in zip(*names)])
+    grid = head
+    pending = ""
+    for line, text in zip(lines[top + 1:], joined[top + 1:]):
+        if re.match(r"^(notes?|source|also see|\(?(contd|concld|continued|concluded))\b", text, re.I):
+            break
+        if BASE.search(text):
+            grid.append([text] + [""] * len(anchors))
+            continue
+        k = len(line)
+        while k and NUMERIC.match(line[k - 1]["text"]):
+            k -= 1
+        if line and k == 0 and period(line[0]["text"]):
+            k = 1                                     # '2004-05' or '1997' is the row's label
+        name, cells = " ".join(w["text"] for w in line[:k]), line[k:]
+        if not cells:
+            # A name that runs over two lines: the rest of it is on the next line or the last one.
+            if grid and state_key(grid[-1][0]) not in STATE_NAMES and state_key(grid[-1][0] + " " + name) in STATE_NAMES:
+                grid[-1][0] += " " + name
+            else:
+                pending = name
+            continue
+        if pending and state_key(pending + " " + name) in STATE_NAMES:
+            name = (pending + " " + name).strip()
+        pending = ""
+        row = [name] + [""] * len(anchors)
+        spots = [column(w) for w in cells]
+        if None in spots or len(set(spots)) != len(spots) or spots != sorted(spots):
+            row[1:] = ["(unclear)"] * len(anchors)    # refused later as 'not a number'
+        else:
+            for j, w in zip(spots, cells):
+                row[j + 1] = w["text"]
+        grid.append(row)
+    return grid
 
 
 ABBR = re.compile(r"(?:^|[;,]\s*|\s{2,}|:\s+)([A-Z][A-Za-z&]{0,4})\s*[:=]\s*([A-Z][A-Za-z ,&'()/-]{2,70}?)(?=\s*(?:[;.]|$|,?\s+[A-Z][A-Za-z&]{0,4}\s*[:=]))", re.M)
@@ -462,7 +613,10 @@ def abbreviations(text: str) -> dict[str, str]:
     return out
 
 
-UNIT_WORDS = re.compile(r"₹|`|\$|crore|lakh|million|billion|thousand|tonne|hectare|per |per cent|percent|%|number|kms?\b|kg|kilometre|millimet|bales|nos\.?|index|ratio|days|years|metre|kwh|mw\b|gw\b", re.I)
+# Short forms left as they are: economics terms a reader will know, and institutions known by them.
+KNOWN_SHORT = {"IDBI", "IFCI", "IIBI", "SFCs", "SIDCs", "LIC", "GIC", "UTI", "EXIM", "IVCF", "TFCI", "NHB",
+               "GDP", "GNP", "GNI", "GVA", "NNI", "NDP", "SDR", "SDRs", "USD", "IMF", "CRR", "SLR", "RBI", "SBI", "BSE", "NSE"}
+UNIT_WORDS = re.compile(r"₹|`|\$|crore|lakh|million|billion|thousand|tonne|hectare|per |per cent|percent|%|number|kilowatt|megawatt|kms?\b|kg|kilometre|millimet|bales|nos\.?|index|ratio|days|years|metre|kwh|mw\b|gw\b", re.I)
 QUALIFIER = re.compile(r"prices|as at|outstanding|end-|base", re.I)
 
 
@@ -480,29 +634,44 @@ def unit_from(head: list[str]) -> str:
     return " · ".join([u for u in [unit] + extra if u])
 
 
+def tables_on(page: dict) -> list[tuple[int, str, list[str], list[list[list]]]]:
+    """The tables printed on a page: (number, title, its lines of text, its grids). Short tables
+    share a page, so each grid goes to the title printed above it."""
+    lines = lines_of(page["words"])
+    texts = [" ".join(w["text"] for w in line) for line in lines]
+    starts = [k for k, t in enumerate(texts) if TITLE_LINE.match(t)]
+    out = []
+    for k, end in zip(starts, starts[1:] + [len(lines)]):
+        m = TITLE_LINE.match(texts[k])
+        above, below = lines[k][0]["top"], lines[end][0]["top"] if end < len(lines) else float("inf")
+        # A grid may begin just above its own title, when the title is printed inside it.
+        grids = [g for g, top in zip(page["grids"], page["tops"]) if above - 12 <= top < below - 12]
+        if not grids:
+            grids = grids_from_words(lines[k + 1:end])
+        out.append((int(m.group(1)), m.group(2), texts[k:end], grids))
+    return out
+
+
 def read_pdf(path: Path) -> list[Table]:
     pages = pages_of(path)
-    book = book_of(path, " ".join(" ".join(p["head"]) for p in pages[:3]))
+    book = book_of(path, " ".join(p["text"][:400] for p in pages[:3]))
     tables: dict[int, Table] = {}
-    current: Table | None = None
     for i, page in enumerate(pages, start=1):
-        m = next((TITLE.match(line) for line in page["head"][:6] if TITLE.match(line)), None)
-        if not page["grids"]:
-            continue
-        if m:
-            n = int(m.group(1))
-            current = tables.setdefault(n, Table(book, n))
-            title = CONT.sub("", m.group(2)).strip(" :")
-            if title and not current.title:
-                current.title = title
-            if not current.pages:
-                current.unit = unit_from(page["head"])
-        if current is None:
-            continue
-        current.pages.append(i)
-        for g in page["grids"]:
-            read_page(g, current, i)
-        current.abbreviations.update(abbreviations(page.get("text", "")))
+        # Every page of a table repeats its title; a page without one is a divider or front matter.
+        for n, title, texts, grids in tables_on(page):
+            if n in tables and tables[n].pages[-1] < i - 1:
+                continue                              # the notes at the back, which go by table number
+            t = tables.setdefault(n, Table(book, n))
+            if not t.pages:
+                t.title = CONT.sub("", title).strip(" :")
+                t.unit = unit_from(texts[:8])
+            if i not in t.pages:
+                t.pages.append(i)
+            if not grids:
+                t.problems.append(f"page {i}: headings over several columns, or no row of years (no cell borders to read it by)")
+            for g in grids:
+                read_page(g, t, i)
+            t.abbreviations.update(abbreviations("\n".join(texts)))
     return list(tables.values())
 
 
@@ -533,9 +702,12 @@ def main(paths: list[Path]) -> None:
     published, rejected = [], []
     links = {}
     for path in paths:
-        for t in read_pdf(path):
-            if t.book not in links:
-                links[t.book] = listing(t.book)
+        found = read_pdf(path)
+        book = found[0].book
+        links[book] = listing(book)
+        for n in sorted(set(links[book]) - {t.number for t in found}):
+            found.append(Table(book, n, problems=["on the RBI's list, but no page with this title was found in the PDF"]))
+        for t in found:
             info = links[t.book].get(t.number)
             if info:
                 t.title = info["title"]

@@ -4,7 +4,7 @@ Written by `pipeline/rbi_tables.py`. A table is published only if every check pa
 
 ## Handbook of Statistics on Indian States
 
-119 tables published, 42 not published.
+129 tables published, 49 not published.
 
 | Table | Title | Why not |
 |---|---|---|
@@ -16,13 +16,20 @@ Written by `pipeline/rbi_tables.py`. A table is published only if every check pa
 | 10 | State-wise Poverty Estimates - Multi-dimensional Poverty Index | page 42: neither a row nor a column of years (a layout the reader doesn't handle); no rows of data |
 | 11 | State-wise Natural Population Growth Rate | page 43: a row of numbers without a name; page 43: a number under a column without a year |
 | 12 | State-wise Gender Parity Index of Gross Enrolment Ratio by Level of School Education | page 47: neither a row nor a column of years (a layout the reader doesn't handle); page 48: neither a row nor a column of years (a layout the reader doesn't handle) |
+| 14 | State-wise Children Aged 6-59 Months who are Anaemic | page 57: headings over several columns, or no row of years (no cell borders to read it by); no rows of data |
+| 15 | State-wise Pregnant Women Aged 15-49 Years who are Anaemic | page 58: headings over several columns, or no row of years (no cell borders to read it by); no rows of data |
+| 16 | State-wise Health Infrastructure - Doctors and Specialists | page 59: headings over several columns, or no row of years (no cell borders to read it by); page 60: headings over several columns, or no row of years (no cell borders to read it by) |
+| 17 | State-wise Number of Government Hospitals and Beds | page 73: headings over several columns, or no row of years (no cell borders to read it by); no rows of data |
 | 66 | State-wise Production of Non-Foodgrains - Raw Jute & Mesta | a state appears twice: Jammu and Kashmir |
 | 67 | State-wise Area of Foodgrains - Rice | a state appears twice: Jammu and Kashmir |
 | 68 | State-wise Area of Foodgrains - Wheat | a state appears twice: Jammu and Kashmir |
 | 69 | State-wise Area of Foodgrains - Coarse Cereals | a state appears twice: Jammu and Kashmir |
 | 70 | State-wise Area of Foodgrains - Pulses | a state appears twice: Jammu and Kashmir |
 | 71 | State-wise Area of Total Foodgrains | a state appears twice: Jammu and Kashmir |
+| 95 | State-wise RIDF Sanction and Disbursements | page 231: headings over several columns, or no row of years (no cell borders to read it by); page 232: headings over several columns, or no row of years (no cell borders to read it by) |
 | 96 | State-wise Storage Capacity of Foodgrains | unrecognised state names: A&N Islands, D&N Haveli |
+| 97 | Storage Capacity for Foodgrains and Utilisation under FCI | page 237: headings over several columns, or no row of years (no cell borders to read it by); page 238: headings over several columns, or no row of years (no cell borders to read it by) |
+| 107 | State-wise Status of Ground Water Extraction in India | page 259: headings over several columns, or no row of years (no cell borders to read it by); page 260: headings over several columns, or no row of years (no cell borders to read it by) |
 | 116 | State-wise Number of Factories | page 275: '12 15,602 205 6,056 3,426 215 5,749 2,597' in 'Andaman & Nicobar Islands' is not a number; page 276: '7,497 26 5,332 27,379 249 201 204 189' in 'Kerala' is not a number |
 | 117 | State-wise Fixed Capital | page 277: '1,635 2,77,06,663 59,646 76,66,575 40,72,993 1,55,076 1,35,52,281 45,58,551' in 'Andaman & Nicobar Islands' is not a number; page 278: '67,37,533 7,372 2,05,98,417 6,26,55,543 21,148 5,86,475 4,404 15,019' in 'Kerala' is not a number |
 | 118 | State-wise Working Capital | page 279: '1,142 90,72,505 42,495 8,88,764 3,97,962 85,909 33,99,388 39,07,003' in 'Andaman & Nicobar Islands' is not a number; page 280: '23,23,884 3,846 41,78,318 3,15,07,481 11,558 1,60,760 2,517 15,231' in 'Kerala' is not a number |
@@ -53,7 +60,7 @@ Written by `pipeline/rbi_tables.py`. A table is published only if every check pa
 
 ## Handbook of Statistics on the Indian Economy
 
-87 tables published, 146 not published.
+106 tables published, 139 not published.
 
 Published, with parts left out:
 
@@ -70,20 +77,22 @@ Published, with parts left out:
 | 8 | Net State Value Added by Economic Activity (At Constant Prices) (Base: 2011-2012) | page 41: 'Agriculture, Livestock, Forestry and Fishing' has two different figures for 2020-21 (it appears twice); page 41: 'Mining and Quarrying' has two different figures for 2020-21 (it appears twice) |
 | 9 | Per Capita Net State Domestic Product - State-wise (At Current Prices) | unrecognised state names: All- India per capita NNI |
 | 10 | Per Capita Net State Domestic Product - State-wise (At Constant Prices) | unrecognised state names: All- India per capita NNI |
-| 13 | Institutional Sector-Wise Gross Capital Formation (At Current Prices) (Base Year: 2011-12) | page 58: neither a row nor a column of years (a layout the reader doesn't handle); no rows of data |
+| 13 | Institutional Sector-Wise Gross Capital Formation (At Current Prices) (Base Year: 2011-12) | page 58: a row of numbers without a name |
 | 14 | Index Numbers of Area, Production and Yield of Foodgrains, Non-Foodgrains and All Crops in India | page 61: 'Foodgrains: A: 50.63' has two different figures for 2007-08 (it appears twice); page 61: 'Foodgrains: Pr: 50.63' has two different figures for 2007-08 (it appears twice) |
 | 15 | Index Numbers of Agricultural Production - Major Crops | page 62: 'All Crops: 100.0' has two different figures for 2007-08 (it appears twice); page 62: 'Foodgrains: 50.63' has two different figures for 2007-08 (it appears twice) |
-| 28 | Index Numbers of Industrial Production – Use-Based Classification | the years are not in order |
+| 27 | Index Numbers of Twenty-Three Major Industry Groups of Manufacturing Sector (Base : 2022-23 = 100) | page 75: a row of numbers without a name; page 75: '(unclear)' in '1. Manufacture of food products' is not a number |
+| 28 | Index Numbers of Industrial Production – Use-Based Classification | page 76: the headings change partway down the page ('Primary Goods | Capital Goods | Intermediate Goods | Infrast') |
 | 30 | Annual Production Indices of Select Items (Base: 2011-12 = 100) | a series name runs together several headings |
 | 32 | Production and Imports of Crude Oil and Petroleum Products | page 81: neither a row nor a column of years (a layout the reader doesn't handle); page 81: a column of numbers without a name |
-| 33 | Wholesale Price Index - Annual Average | the years are not in order; column names are abbreviations the page doesn't explain: PA, FA, NF, F&P |
+| 33 | Wholesale Price Index - Annual Average | column names are abbreviations the page doesn't explain: PA, FA, NF, F&P |
 | 39 | Reserve Bank of India - Liabilities and Assets | a heading is used both on its own and over other columns: Banking Department |
 | 40 | Major Monetary Policy Rates and Reserve Requirements - Bank Rate, LAF (Repo, Reverse Repo, SDF and MSF) Rates, CRR & SLR | page 94: neither a row nor a column of years (a layout the reader doesn't handle); page 95: neither a row nor a column of years (a layout the reader doesn't handle) |
 | 43 | Industry-Wise Deployment of Gross Bank Credit | no rows of data; no numbers at all |
 | 44 | Savings Deposits with Commercial Banks | the page prints the table twice side by side (a column of years is read as a series) |
-| 45 | Scheduled Commercial Banks - Maturity Pattern of Term Deposits | page 101: 'Up to 90 Days: No. of Accounts' has two different figures for 2002 (it appears twice); page 101: 'Up to 90 Days: Amount' has two different figures for 2002 (it appears twice) |
-| 47 | Deposits and Credit of Scheduled Commercial Banks - According to Population Group | page 104: 'Credit: Amount Outstanding' has two different figures for 1997 (it appears twice); page 104: 'Credit: Amount Outstanding' has two different figures for 1998 (it appears twice) |
-| 49 | Consolidated Balance Sheet of Scheduled Commercial Banks (Excluding Regional Rural Banks) | page 106: 'Liabilities: Capital' has two different figures for 2005-06 (it appears twice); page 106: 'Liabilities' has two different figures for 2005-06 (it appears twice) |
+| 45 | Scheduled Commercial Banks - Maturity Pattern of Term Deposits | page 101: the headings change partway down the page ('2 Years and above but less than 3 Years | 1 Year and above b'); page 101: the headings change partway down the page ('No. of Accounts | Amount | No. of Accounts | Amount | No. of') |
+| 46 | Bank Group-Wise Distribution of Employees of Scheduled Commercial Banks | page 102: headings over several columns, or no row of years (no cell borders to read it by); no rows of data |
+| 47 | Deposits and Credit of Scheduled Commercial Banks - According to Population Group | page 103: headings over several columns, or no row of years (no cell borders to read it by); page 104: 'Credit: Amount Outstanding' has two different figures for 1997 (it appears twice) |
+| 49 | Consolidated Balance Sheet of Scheduled Commercial Banks (Excluding Regional Rural Banks) | page 106: the headings change partway down the page ('Assets | Total Liabilities/ Assets'); page 106: the headings change partway down the page ('Cash and Balances with RBI | Balances with Banks and Money a') |
 | 50 | Gross and Net NPAs of Scheduled Commercial Banks – Bank Group-Wise | page 107: 'Non-Performing Assets (NPAs): As Percentage of Total Assets' has two different figures for 2013-14 (it appears twice); page 107: 'Non-Performing Assets (NPAs): As Percentage of Total Assets' has two different figures for 2014-15 (it appears twice) |
 | 51 | Distribution of Scheduled Commercial Banks by CRAR | page 108: 'Below 9 per cent' in 'CRAR' is not a number |
 | 58 | Payment System Indicators | page 115: a row of numbers without a name; page 115: a number under a column without a year |
@@ -114,7 +123,6 @@ Published, with parts left out:
 | 118 | Exports of Select Commodities to Principal Countries - Rupees | page 193: 'Germany' has two different figures for 2021-22 (it appears twice); page 193: 'Germany' has two different figures for 2022-23 (it appears twice) |
 | 119 | Direction of Foreign Trade - US Dollar | page 197: a row of numbers without a name; page 197: a number under a column without a year |
 | 120 | Direction of Foreign Trade - Rupees | page 198: a row of numbers without a name; page 198: a number under a column without a year |
-| 121 | Index Numbers and Terms of Foreign Trade | the years are not in order |
 | 122 | Index Numbers of Exports - Quantum and Unit Value (Base: 2012-2013 =100) | page 200: a row of numbers without a name; page 200: a number under a column without a year |
 | 123 | Index Numbers of Imports - Quantum and Unit Value (Base: 2012-2013 = 100) | page 208: a row of numbers without a name; page 208: a number under a column without a year |
 | 124 | India’s Overall Balance of Payments - US Dollar | page 216: a row of numbers without a name; page 216: a number under a column without a year |
@@ -123,7 +131,6 @@ Published, with parts left out:
 | 127 | Standard Presentation of India’s Balance of Payments as per BPM6 Rupees | page 222: a row of numbers without a name; page 222: a number under a column without a year |
 | 130 | Invisibles by Category of Transactions - US Dollar | page 226: 'Receipts' has two different figures for 2006-07 (it appears twice); page 226: 'Receipts' has two different figures for 2007-08 (it appears twice) |
 | 131 | Invisibles by Category of Transactions - Rupees | page 227: 'Receipts' has two different figures for 2006-07 (it appears twice); page 227: 'Receipts' has two different figures for 2007-08 (it appears twice) |
-| 132 | Exchange Rate of the Indian Rupee vis-à-vis the SDR, US Dollar, Pound Sterling, D.M./Euro and Japanese Yen (Calendar Year - Annual Average) | column names are abbreviations the page doesn't explain: SDR |
 | 138 | External Assistance - US Dollar | page 235: 'Authorisation: Loans' has two different figures for 1997-98 (it appears twice); page 235: 'Authorisation: Grants' has two different figures for 1997-98 (it appears twice) |
 | 139 | Non-Resident Deposits Outstanding - US Dollar | column names are abbreviations the page doesn't explain: NRO |
 | 140 | Non-Resident Deposits Outstanding - Rupees | column names are abbreviations the page doesn't explain: NRO |
@@ -135,17 +142,16 @@ Published, with parts left out:
 | 149 | International Investment Position of India as per BPM6 – as on end-March – US Dollar | page 256: neither a row nor a column of years (a layout the reader doesn't handle); page 257: neither a row nor a column of years (a layout the reader doesn't handle) |
 | 150 | International Investment Position of India as per BPM6 – as on end-March – Rupees | page 264: neither a row nor a column of years (a layout the reader doesn't handle); page 265: neither a row nor a column of years (a layout the reader doesn't handle) |
 | 151 | Notes and Coins in Circulation | page 275: 'Small Coins' has two different figures for 1987-88 (it appears twice); page 275: 'Small Coins' has two different figures for 1988-89 (it appears twice) |
-| 153 | Currency Chests and Small Coin Depots - All India | page 279: neither a row nor a column of years (a layout the reader doesn't handle) |
-| 154 | Employment Situation in India - Per 1000 Distribution of Usually Employed by Broad Groups of Industry for Various Rounds | page 281: neither a row nor a column of years (a layout the reader doesn't handle); page 285: neither a row nor a column of years (a layout the reader doesn't handle) |
+| 154 | Employment Situation in India - Per 1000 Distribution of Usually Employed by Broad Groups of Industry for Various Rounds | page 281: neither a row nor a column of years (a layout the reader doesn't handle); no rows of data |
 | 155 | Quarterly Estimates of Gross Value Added At Basic Price (At Current Prices) New Series (Base : 2022-23) | page 287: a row of numbers without a name; page 287: a number under a column without a year |
 | 156 | Quarterly Estimates of Gross Domestic Product (At Current Prices) New Series (Base : 2022-23) | page 288: a row of numbers without a name; page 288: a number under a column without a year |
 | 157 | Quarterly Estimates of Gross Value Added At Basic Price (At Constant Prices) New Series (Base : 2022-23) | page 289: a row of numbers without a name; page 289: a number under a column without a year |
 | 158 | Quarterly Estimates of Gross Domestic Product (At Constant Prices) New Series (Base : 2022-23) | page 290: a row of numbers without a name; page 290: a number under a column without a year |
-| 159 | Sector-Wise Index Numbers of Industrial Production (Base : 2022-23 = 100) | page 291: 'Apr.' has two different figures for 2023-24 (it appears twice); page 291: 'May' has two different figures for 2023-24 (it appears twice) |
+| 159 | Sector-Wise Index Numbers of Industrial Production (Base : 2022-23 = 100) | page 291: 'Apr' has two different figures for 2023-24 (it appears twice); page 291: 'May' has two different figures for 2023-24 (it appears twice) |
 | 160 | Index Numbers of Twenty Three Major Industry Groups of the Manufacturing Sector (Base: 2022-23 = 100) | page 292: neither a row nor a column of years (a layout the reader doesn't handle); page 293: neither a row nor a column of years (a layout the reader doesn't handle) |
 | 161 | Use-Based Classification of Index Numbers of Industrial Production (Base : 2022-23 = 100) | page 295: neither a row nor a column of years (a layout the reader doesn't handle); no rows of data |
-| 162 | Wholesale Price Index - Monthly | page 296: 'Apr.' has two different figures for 2023-24 (it appears twice); page 296: 'May' has two different figures for 2023-24 (it appears twice) |
-| 163 | Consumer Price Index - Monthly | page 297: 'Jan.' has two different figures for 2024-25 (it appears twice); page 297: 'Mar.' has two different figures for 2024-25 (it appears twice) |
+| 162 | Wholesale Price Index - Monthly | page 296: 'Apr' has two different figures for 2023-24 (it appears twice); page 296: 'May' has two different figures for 2023-24 (it appears twice) |
+| 163 | Consumer Price Index - Monthly | page 297: 'Jan' has two different figures for 2024-25 (it appears twice); page 297: 'Mar' has two different figures for 2024-25 (it appears twice) |
 | 164 | Monthly Average Price of Gold and Silver in Domestic and Foreign Markets | a heading is used both on its own and over other columns: Gold, Silver; no numbers at all |
 | 165 | Components of Money Stock | no numbers at all |
 | 166 | Sources of Money Stock | no numbers at all |
@@ -155,18 +161,15 @@ Published, with parts left out:
 | 170 | Reserve Bank of India Survey | page 309: neither a row nor a column of years (a layout the reader doesn't handle); page 310: neither a row nor a column of years (a layout the reader doesn't handle) |
 | 171 | Monetary Survey | page 311: neither a row nor a column of years (a layout the reader doesn't handle); page 312: neither a row nor a column of years (a layout the reader doesn't handle) |
 | 172 | Commercial Bank Survey | page 314: neither a row nor a column of years (a layout the reader doesn't handle); page 315: neither a row nor a column of years (a layout the reader doesn't handle) |
-| 173 | Liquidity Aggregates | page 319: neither a row nor a column of years (a layout the reader doesn't handle); no numbers at all |
+| 173 | Liquidity Aggregates | no numbers at all |
 | 174 | Weighted Average Call Money Rates | no numbers at all |
 | 175 | Monthly Open Market Operations of the Reserve Bank of India | the page prints the table twice side by side (a column of years is read as a series); no numbers at all |
 | 176 | Secondary Market Transactions in Government Securities | no numbers at all |
 | 177 | Yield of SGL Transactions in Treasury Bills for Residual Maturities | no numbers at all |
 | 178 | Month-end Yield of SGL Transactions in Government Dated Securities for Various Maturities | no numbers at all |
 | 179 | New Capital Issues by Non-Government Public Limited Companies | page 328: neither a row nor a column of years (a layout the reader doesn't handle); page 329: neither a row nor a column of years (a layout the reader doesn't handle) |
-| 180 | Number and Quantum of Euro Issues | page 331: 'Apr.' has two different figures for 2021-22 (it appears twice); page 331: 'May' has two different figures for 2021-22 (it appears twice) |
-| 183 | Monthly and Annual Averages of BSE SENSEX (Base : 1978-79 = 100) | page 332: 'Apr.' has two different figures for 2021-22 (it appears twice); page 332: 'May' has two different figures for 2021-22 (it appears twice) |
-| 186 | Market Capitalisation - BSE | page 333: 'Apr.' has two different figures for 2021-22 (it appears twice); page 333: 'May' has two different figures for 2021-22 (it appears twice) |
+| 180 | Number and Quantum of Euro Issues | every figure is zero |
 | 188 | Turnover in Equity Derivatives Market | no numbers at all |
-| 189 | Month-Wise Gross Fiscal Deficit of the Central Government | page 337: neither a row nor a column of years (a layout the reader doesn't handle) |
 | 190 | India’s International Trade in Services | page 339: neither a row nor a column of years (a layout the reader doesn't handle); no rows of data |
 | 191 | India’s Foreign Trade - US Dollar | page 340: a row of numbers without a name; page 340: a number under a column without a year |
 | 192 | India’s Foreign Trade - Rupees | page 341: a row of numbers without a name; page 341: a number under a column without a year |
@@ -184,17 +187,17 @@ Published, with parts left out:
 | 204 | International Investment Position of India as per BPM6 – Quarterly – Rupees | page 376: neither a row nor a column of years (a layout the reader doesn't handle); page 377: neither a row nor a column of years (a layout the reader doesn't handle) |
 | 205 | Exchange Rate of the Indian Rupee vis-à-vis the SDR, US Dollar, Pound Sterling, Euro and Japanese Yen (Monthly Average and end-Month Rates) | no numbers at all |
 | 206 | Exchange Rate of the Indian Rupee vis-à-vis the SDR, US Dollar, Pound Sterling, Euro and Japanese Yen (High and Low During the Month) | no numbers at all |
-| 207 | Indices of Nominal Effective Exchange Rate (NEER) and Real Effective Exchange Rate (REER) of the Indian Rupee (40-Currency Basket) (Monthly Average) | page 386: '(Base : 2015-16=100)' in 'Trade-Weighted: NEER' is not a number; column names are abbreviations the page doesn't explain: REER |
+| 207 | Indices of Nominal Effective Exchange Rate (NEER) and Real Effective Exchange Rate (REER) of the Indian Rupee (40-Currency Basket) (Monthly Average) | page 386: '(Base : 2015-16=100)' in 'Trade-Weighted: NEER' is not a number; the page prints the table twice side by side (a column of years is read as a series) |
 | 208 | Turnover in Foreign Exchange Market | no numbers at all |
 | 209 | Forward Premia (Inter-Bank) (Monthly Average) | page 388: 'Oct' in 'Year / Month' is not a number; page 388: '1-month' has two different figures for 2022 (it appears twice) |
 | 210 | Foreign Exchange Reserves | no numbers at all |
 | 211 | Sales and Purchases of US Dollar by the Reserve Bank of India | page 390: 'Jan' in 'Month / Year' is not a number; page 390: 'Foreign Currency Purchase' has two different figures for 2023 (it appears twice) |
 | 212 | Scheduled Commercial Banks - Select Aggregates | no numbers at all |
-| 213 | Commercial Paper | page 395: '2024-25' in 'Fortnight Ended' is not a number; page 395: 'November 30' in 'Fortnight Ended' is not a number |
-| 214 | Issue of Certificates of Deposit by Scheduled Commercial Banks | page 396: '2024-25' in 'Fortnight Ended' is not a number; page 396: 'January 31' in 'Fortnight Ended' is not a number |
+| 213 | Commercial Paper | page 395: '2024-25' in 'Fortnight Ended' is not a number; page 395: the headings change partway down the page ('391421 | 6.73 - 13.84 | December 15 | 463801 | 7.00 - 11.89') |
+| 214 | Issue of Certificates of Deposit by Scheduled Commercial Banks | page 396: '2024-25' in 'Fortnight Ended' is not a number; page 396: the headings change partway down the page ('301403 | 6.99 - 7.92 | February 07 | 519277 | 7.03 - 7.83') |
 | 215 | Foreign Exchange Reserves - Weekly | no numbers at all |
 | 216 | Secondary Market Outright Transactions in Government Securities (Face Value) | page 399: neither a row nor a column of years (a layout the reader doesn't handle); page 400: neither a row nor a column of years (a layout the reader doesn't handle) |
-| 217 | Turnover in Government Securities Market (Face Value) | column names are abbreviations the page doesn't explain: RBI; a heading is used both on its own and over other columns: Outright Transactions |
+| 217 | Turnover in Government Securities Market (Face Value) | a heading is used both on its own and over other columns: Outright Transactions; no numbers at all |
 | 218 | Auctions of 91-Day Government of India Treasury Bills | no numbers at all |
 | 219 | Auctions of 182-Day Government of India Treasury Bills | a heading is used both on its own and over other columns: Bids Accepted; no numbers at all |
 | 220 | Auctions of 364-Day Government of India Treasury Bills | no numbers at all |
@@ -202,11 +205,8 @@ Published, with parts left out:
 | 222 | Secondary Market Repo Transactions in Government Securities (Face Value) | page 409: neither a row nor a column of years (a layout the reader doesn't handle); no rows of data |
 | 223 | Daily Exchange Rate of the Indian Rupee | page 410: '2026-27' in 'Date' is not a number; no numbers at all |
 | 224 | Daily Forward Premia (Inter-Bank) | page 411: neither a row nor a column of years (a layout the reader doesn't handle); no rows of data |
-| 225 | Daily Weighted Average Call/Notice Money Rates | page 412: '2026-27' in 'As on' is not a number; page 412: '24-Jun-26' in 'As on' is not a number |
-| 226 | Select Macro-Economic Aggregates - Growth Rates, Saving and Investment Rates (At Current Prices) | page 415: 'GVA at Basic Prices' has two different figures for 2019-20 (it appears twice); page 415: 'GVA at Basic Prices' has two different figures for 2020-21 (it appears twice) |
-| 228 | Index Numbers of Industrial Production - Growth Rates | the years are not in order |
-| 235 | Wholesale Price Index - Annual Variation | the years are not in order |
+| 225 | Daily Weighted Average Call/Notice Money Rates | page 412: '2026-27' in 'As on' is not a number; page 412: the headings change partway down the page ('14388 | 4.25-5.30 | 5.20 | 14388 | 4.25-5.30 | 5.20 | 28776 ') |
+| 235 | Wholesale Price Index - Annual Variation | column names are abbreviations the page doesn't explain: Percentage variation: PA, Percentage variation: FA, Percentage variation: NF, Percentage variation: F&P |
 | 236 | Consumer Price Index (Average of Months) - Annual Variation | a heading is used both on its own and over other columns: Percentage Variation |
-| 242 | Wholesale Price Index Monthly - Annual Variation | page 431: 'Apr.' has two different figures for 2023-24 (it appears twice); page 431: 'May' has two different figures for 2023-24 (it appears twice) |
-| 243 | Consumer Price Index - Annual Variation | page 432: 'Feb.' has two different figures for 2025-26 (it appears twice); page 432: 'Mar.' has two different figures for 2025-26 (it appears twice) |
-| 244 | Average Price/Earning Ratio of BSE SENSEX | page 433: 'Apr.' has two different figures for 2021-22 (it appears twice); page 433: 'May' has two different figures for 2021-22 (it appears twice) |
+| 242 | Wholesale Price Index Monthly - Annual Variation | page 431: 'Apr' has two different figures for 2023-24 (it appears twice); page 431: 'May' has two different figures for 2023-24 (it appears twice) |
+| 243 | Consumer Price Index - Annual Variation | page 432: 'Feb' has two different figures for 2025-26 (it appears twice); page 432: 'Mar' has two different figures for 2025-26 (it appears twice) |
