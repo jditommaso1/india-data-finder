@@ -9,7 +9,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from common import COMPARE  # noqa: E402
-from mospi import check, months_between, tidy  # noqa: E402
+from mospi import check, compare, months_between, tidy  # noqa: E402
 
 
 def load(name: str) -> dict:
@@ -65,6 +65,24 @@ def test_records_are_put_in_one_shape():
     assert record(index="0.0")["index"] is None       # a blank, not a price
     with pytest.raises(KeyError):
         record(state="Atlantis")
+
+
+def test_lost_or_widely_changed_figures_stop_an_update():
+    t = load("mospi-cpi-index-combined")
+    edited = lambda f: {**t, "rows": [{**r, "values": [f(i, v) for i, v in enumerate(r["values"])]} for r in t["rows"]]}
+    last = len(t["periods"]) - 1
+    assert compare(t, t) == ([], 0, 0)
+    problems, revised, added = compare(t, edited(lambda i, v: v + 1 if v and i == last else v))
+    assert not problems and revised > 30 and added == 0              # the latest month revised: fine
+    assert compare(t, edited(lambda i, v: None if i == last else v))[0]
+    assert compare(t, edited(lambda i, v: v and v + 1))[0]
+    assert compare(edited(lambda i, v: None if i == last else v), t)[2] > 30
+
+
+def test_a_month_still_being_loaded_is_caught():
+    rows = [record("2026-01"), record("2026-01", sector="Urban"), record("2026-02")]
+    assert any("2026-02 lacks" in p for p in check(rows))
+    assert not any("lacks" in p for p in check(rows + [record("2026-02", sector="Urban")]))
 
 
 def test_bad_records_are_caught():

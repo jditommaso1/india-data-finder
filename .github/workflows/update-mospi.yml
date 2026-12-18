@@ -1,0 +1,59 @@
+# Downloads the statistics ministry's (MoSPI) monthly consumer prices and publishes them if every
+# check passes. MoSPI releases a month at 4 pm India time (10:30 UTC) on the 12th, or the next
+# working day, so this looks on several days; when nothing is new it changes nothing.
+# It can also be run by hand from the Actions tab.
+name: Update MoSPI prices
+
+on:
+  schedule:
+    - cron: "47 12 12-16,24 * *"
+  workflow_dispatch:
+    inputs:
+      touch:
+        description: "Publish even if no figure changed (only the download date is updated)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write     # to commit the new figures
+  actions: write      # to start the deploy, which a commit made here does not do by itself
+
+concurrency:
+  group: update-mospi
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install --quiet uv
+
+      - name: Download and check the figures
+        run: |
+          uv run python pipeline/mospi.py ${{ inputs.touch && '--touch' || '' }}
+          uv run python pipeline/stamp.py
+
+      - name: Run the tests
+        run: uv run pytest -q
+
+      - name: Publish if something changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add site/data/compare/mospi-cpi-*.json site/data/compare/index.json site/index.html site/compare.html
+          if ! git diff --quiet; then
+            echo "::error::Files outside the price tables changed"; git diff --stat; exit 1
+          fi
+          if git diff --cached --quiet; then
+            echo "Nothing new."; exit 0
+          fi
+          latest=$(python -c "import json; print(max(json.load(open('site/data/compare/mospi-cpi-india.json', encoding='utf-8'))['periods']))")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Update MoSPI consumer prices (latest month $latest)"
+          git push
+          gh workflow run pages.yml --ref main

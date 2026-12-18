@@ -6,8 +6,10 @@ monthly tables next to the RBI's: site/data/compare/mospi-cpi-*.json and their i
     uv run python pipeline/mospi.py            # download, check, write (about 3 minutes)
     uv run python pipeline/mospi.py --check    # download and check only, write nothing
     uv run python pipeline/mospi.py --saved    # rebuild from the last download
+    uv run python pipeline/mospi.py --touch    # also record today's download date if no figure changed
 
-Run pipeline/stamp.py afterwards. Nothing is written unless every check passes.
+Run pipeline/stamp.py afterwards. Nothing is written unless every check passes. GitHub runs this
+every month and publishes the result (.github/workflows/update-mospi.yml).
 """
 from __future__ import annotations
 
@@ -127,6 +129,10 @@ def check(rows: list[dict]) -> list[str]:
             continue
         if len({r["state"] for r in mine}) < 36:
             problems.append(f"base {base}: fewer states than expected")
+        # A month still being loaded at MoSPI's end has some states but not others.
+        last = [{(r["state"], r["sector"]) for r in mine if r["month"] == m and r["index"] is not None} for m in months[-2:]]
+        if len(last) == 2 and last[0] - last[1]:
+            problems.append(f"base {base}: {months[-1]} lacks figures {months[-2]} has, such as {sorted(last[0] - last[1])[0]}")
     for k, r in at.items():
         if r["index"] is not None and not 50 < r["index"] < 500:
             problems.append(f"{k}: index {r['index']} is out of range")
@@ -141,6 +147,21 @@ def check(rows: list[dict]) -> list[str]:
             if abs(change - r["inflation"]) > rounding + 0.0051:
                 problems.append(f"{k}: inflation {r['inflation']} but the index rose {change:.2f}%")
     return problems
+
+
+def compare(old: dict, new: dict) -> tuple[list[str], int, int]:
+    """What changed from the published table: figures that vanished, how many were revised, how
+    many are new. MoSPI revises the latest months; a wide change means something else is wrong."""
+    def figures(t: dict) -> dict:
+        bases = t["bases"] or [""] * len(t["periods"])
+        return {(r["name"], p, b): v for r in t["rows"] for p, b, v in zip(t["periods"], bases, r["values"]) if v is not None}
+    was, now = figures(old), figures(new)
+    gone = sorted(k for k in was if k not in now)
+    revised = sum(1 for k, v in was.items() if k in now and now[k] != v)
+    problems = [f"{new['id']}: {len(gone)} published figures are gone, such as {gone[0]}"] if gone else []
+    if revised > len(was) * 0.05:
+        problems.append(f"{new['id']}: {revised} of {len(was)} published figures changed")
+    return problems, revised, len(now) - len(was) + len(gone)
 
 
 def months_between(first: str, last: str) -> list[str]:
@@ -214,13 +235,22 @@ def main(args: list[str]) -> None:
     print(f"{len(data['rows'])} records, latest month {latest}, all checks passed, {time.time() - started:.0f} seconds")
     if "--check" in args:
         return
-    entries = []
-    for t in build(data):
+    tables, entries, problems = build(data), [], []
+    for i, t in enumerate(tables):
         path = COMPARE / f"{t['id']}.json"
-        if path.exists():                             # keep the old date if no figure changed
-            old = json.loads(path.read_text(encoding="utf-8"))
-            if {**old, "fetched": ""} == {**t, "fetched": ""}:
-                t = old
+        if not path.exists():
+            continue
+        old = json.loads(path.read_text(encoding="utf-8"))
+        found, revised, added = compare(old, t)
+        problems += found
+        if revised or added:
+            print(f"{t['id']}: {added} new figures, {revised} revised")
+        if {**old, "fetched": ""} == {**t, "fetched": ""} and "--touch" not in args:
+            tables[i] = old                           # nothing changed: keep the old date
+    if problems and "--accept" not in args:
+        raise SystemExit("Nothing written (run with --accept if these changes are right):\n  " + "\n  ".join(problems))
+    for t in tables:
+        path = COMPARE / f"{t['id']}.json"
         path.write_text(json.dumps(t, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         entries.append({"id": t["id"], "book": "mospi", "number": t["number"], "title": t["title"], "unit": t["unit"],
                         "kind": t["kind"], "freq": "month", "from": t["periods"][0], "to": max(t["periods"]),

@@ -92,8 +92,14 @@ account needed) through `pipeline/mospi.py`:
 MoSPI publishes a new month around the 12th. Nothing is written unless every check passes: no
 missing or repeated records, no missing month, and MoSPI's inflation rates equal to the change in its own
 index. The tests also work out 216 of the RBI's yearly state inflation figures again from MoSPI's
-monthly index. The "Check MoSPI download" action on GitHub does the download there, by hand, to
-show whether GitHub's servers can reach the service; it changes nothing.
+monthly index.
+
+GitHub does this by itself (`.github/workflows/update-mospi.yml`): it looks for new figures on the
+12th to the 16th and the 24th of each month, runs the checks and the tests, and publishes only if
+they all pass and a figure changed. It can commit nothing but the price tables and the version
+stamp. It stops, and changes nothing, if a published figure has vanished, if more than 5% of them
+changed, or if the newest month is incomplete; after looking into it, run the script by hand with
+`--accept`. Run `git pull` before working on the site, because GitHub may have added a commit.
 
 
 A static site: `site/index.html`, `site/style.css` and `site/app.js`, no libraries. The search
