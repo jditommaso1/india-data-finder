@@ -95,11 +95,21 @@
       .map(([t]) => t);
   }
 
+  // The box holds the open table's title until something is typed; then the list is every table,
+  // not just the ones that match that title.
+  const browsing = () => Boolean(table) && el.tq.value === table.title;
+
   function showList(open) {
-    const found = matches(el.tq.value).slice(0, 60);
+    const found = matches(open && browsing() ? "" : el.tq.value);
     el.list.replaceChildren();
     if (!open) { el.list.hidden = true; el.tq.setAttribute("aria-expanded", "false"); return; }
     let lastBook = null;
+    if (found.length) {
+      const all = index.tables.length;
+      const count = text("li", "list-count", found.length === all ? `All ${all} tables. Type to narrow the list.` : `${found.length} of ${all} tables`);
+      count.setAttribute("role", "presentation");
+      el.list.append(count);
+    }
     found.forEach((t, i) => {
       if (t.book !== lastBook) {
         el.list.append(text("li", "list-group", index.books[t.book].short));
@@ -129,7 +139,17 @@
   }
 
   el.tq.addEventListener("input", () => { active = 0; showList(true); });
-  el.tq.addEventListener("focus", () => showList(true));
+  let justFocused = false;
+  function openList() {
+    if (browsing()) active = Math.max(0, matches("").findIndex((t) => t.id === table.id));   // start at the open table
+    showList(true);
+  }
+  el.tq.addEventListener("focus", () => { justFocused = true; openList(); if (browsing()) el.tq.select(); });
+  el.tq.addEventListener("click", () => {
+    if (el.list.hidden) openList();
+    if (justFocused && browsing()) el.tq.select();   // so typing replaces the title
+    justFocused = false;
+  });
   el.tq.addEventListener("keydown", (e) => {
     const n = options().length;
     if (e.key === "ArrowDown") { e.preventDefault(); if (el.list.hidden) showList(true); active = Math.min(n - 1, active + 1); markActive(); }
