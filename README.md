@@ -64,9 +64,10 @@ then open http://127.0.0.1:8010/.
 2025-26 editions): find a table, pick up to 8 states or series, and switch between the values,
 the % change from the year before and an index. The chart can be downloaded as CSV and shared
 as a link. Every chart links to the RBI's own table and shows the notes printed under it, in the
-RBI's words; the CSV carries them too.
+RBI's words; the CSV carries them too. Monthly consumer prices from the statistics ministry
+(MoSPI) are there as well.
 
-The tables are read from the handbooks' PDFs by `pipeline/rbi_tables.py`:
+The RBI's tables are read from the handbooks' PDFs by `pipeline/rbi_tables.py`:
 
 1. Download the two whole-book PDFs from the RBI's publication pages in a browser (the RBI's
    server answers scripts with a bot check, so this step is by hand) and save them in `raw/rbi/`
@@ -81,6 +82,18 @@ appears twice with two values. Every other table on the RBI's list is given with
 marks the break rather than joining them. Numbers printed in brackets are
 refused, because the handbooks use brackets for small samples and alternative definitions. `pipeline/tests/test_compare.py` also checks a
 handful of figures typed in by hand from the printed pages.
+
+The monthly consumer prices come from MoSPI's open data service (`https://mcp.mospi.gov.in`, no
+account needed) through `pipeline/mospi.py`:
+
+    uv run python pipeline/mospi.py      # about 3 minutes
+    uv run python pipeline/stamp.py
+
+MoSPI publishes a new month around the 12th. Nothing is written unless every check passes: no
+missing or repeated records, no missing month, and MoSPI's inflation rates equal to the change in its own
+index. The tests also work out 216 of the RBI's yearly state inflation figures again from MoSPI's
+monthly index. The "Check MoSPI download" action on GitHub does the download there, by hand, to
+show whether GitHub's servers can reach the service; it changes nothing.
 
 
 A static site: `site/index.html`, `site/style.css` and `site/app.js`, no libraries. The search

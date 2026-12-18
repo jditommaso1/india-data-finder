@@ -26,7 +26,7 @@ import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from common import ROOT, SITE_DATA
+from common import ROOT, SITE_DATA, update_index
 
 RAW = ROOT / "raw" / "rbi"
 OUT = SITE_DATA / "compare"
@@ -785,7 +785,7 @@ def main(paths: list[Path]) -> None:
             drop_empty_columns(t)
             (rejected if check(t) else published).append(t)
     OUT.mkdir(parents=True, exist_ok=True)
-    for old in OUT.glob("*.json"):
+    for old in OUT.glob("hsi*.json"):                # this script's own tables; other sources stay
         old.unlink()
     index = []
     for t in sorted(published, key=lambda t: (t.book, t.number)):
@@ -797,9 +797,8 @@ def main(paths: list[Path]) -> None:
                       "kind": data["kind"], "from": first, "to": data["periods"][-1], "rows": len(data["rows"]),
                       "alias": search_words(t.title, []),
                       "words": " ".join(filter(None, [search_words("", names), " ".join(names)[:600]]))})
-    (OUT / "index.json").write_text(json.dumps({"books": {k: {**{kk: v[kk] for kk in ("title", "short", "page", "catalogue")}, "notes": notes_link(k)}
-                                                          for k, v in BOOKS.items()},
-                                                "tables": index}, ensure_ascii=False, indent=1), encoding="utf-8")
+    update_index({k: {**{kk: v[kk] for kk in ("title", "short", "page", "catalogue")}, "notes": notes_link(k),
+                      "who": "the RBI", "publisher": "Reserve Bank of India"} for k, v in BOOKS.items()}, index)
     REPORT.parent.mkdir(parents=True, exist_ok=True)
     lines = ["# RBI handbook tables: what the Compare page uses", "",
              "Written by `pipeline/rbi_tables.py`. A table is published only if every check passes.", ""]

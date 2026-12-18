@@ -98,13 +98,13 @@ def test_every_table_is_well_formed():
         for r in t["rows"]:
             assert len(r["values"]) == n, f"{t['id']} {r['name']}"
             assert all(v is None or (isinstance(v, (int, float)) and math.isfinite(v)) for v in r["values"])
-        for p in range(n):
+        for p in range(n if not t.get("freq") else 0):     # months nobody published stay, as gaps in the line
             assert any(r["values"][p] is not None for r in t["rows"]), f"{t['id']}: {t['periods'][p]} has no figures"
         if t["kind"] == "states":
             assert set(names) <= site, f"{t['id']}: {set(names) - site}"
         if t["bases"]:
             assert len(t["bases"]) == n
-        assert t["source"]["table"].startswith("https://rbidocs.rbi.org.in/"), t["id"]
+        assert t["source"]["table"].startswith("https://www.mospi.gov.in/" if t["book"] == "mospi" else "https://rbidocs.rbi.org.in/"), t["id"]
 
 
 @pytest.mark.parametrize("name, year, value", [("All India", "2023", 18.4), ("Kerala", "2004", 15.2), ("Bihar", "2012", 27.7)])

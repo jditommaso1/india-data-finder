@@ -1,18 +1,31 @@
 {
  "books": {
-  "states": {
-   "title": "Handbook of Statistics on Indian States",
-   "short": "RBI States handbook",
-   "page": "https://www.rbi.org.in/Scripts/AnnualPublications.aspx?head=Handbook%20of%20Statistics%20on%20Indian%20States",
-   "catalogue": "rbi-states-handbook",
-   "notes": "https://rbidocs.rbi.org.in/rdocs/Publications/PDFs/NOTESHSI30112026615BD82C70914A8095FA7118E4362DA0.PDF"
-  },
   "economy": {
    "title": "Handbook of Statistics on the Indian Economy",
    "short": "RBI Indian Economy handbook",
    "page": "https://www.rbi.org.in/Scripts/AnnualPublications.aspx?head=Handbook%20of%20Statistics%20on%20Indian%20Economy",
    "catalogue": "rbi-economy-handbook",
-   "notes": "https://rbidocs.rbi.org.in/rdocs/Publications/PDFs/01NOTES3107202666A7D02832C74E749181EEE01BDC92BF.PDF"
+   "notes": "https://rbidocs.rbi.org.in/rdocs/Publications/PDFs/01NOTES3107202666A7D02832C74E749181EEE01BDC92BF.PDF",
+   "who": "the RBI",
+   "publisher": "Reserve Bank of India"
+  },
+  "mospi": {
+   "title": "Consumer Price Index (CPI)",
+   "short": "MoSPI consumer prices",
+   "page": "https://www.mospi.gov.in/cpi",
+   "catalogue": "cpi",
+   "notes": null,
+   "who": "MoSPI",
+   "publisher": "National Statistics Office, Ministry of Statistics and Programme Implementation (MoSPI)"
+  },
+  "states": {
+   "title": "Handbook of Statistics on Indian States",
+   "short": "RBI States handbook",
+   "page": "https://www.rbi.org.in/Scripts/AnnualPublications.aspx?head=Handbook%20of%20Statistics%20on%20Indian%20States",
+   "catalogue": "rbi-states-handbook",
+   "notes": "https://rbidocs.rbi.org.in/rdocs/Publications/PDFs/NOTESHSI30112026615BD82C70914A8095FA7118E4362DA0.PDF",
+   "who": "the RBI",
+   "publisher": "Reserve Bank of India"
   }
  },
  "tables": [
@@ -1393,6 +1406,104 @@
    "rows": 13,
    "alias": "",
    "words": "Apr May Jun Jul Aug Sep Oct Nov Dec Jan Feb Mar Annual"
+  },
+  {
+   "id": "mospi-cpi-index-combined",
+   "book": "mospi",
+   "number": 1,
+   "title": "Consumer Price Index by state, monthly (rural and urban combined)",
+   "unit": "Index",
+   "kind": "states",
+   "freq": "month",
+   "from": "2013-01",
+   "to": "2026-11",
+   "rows": 39,
+   "alias": "cpi prices",
+   "words": "mospi nso inflation cost of living retail month"
+  },
+  {
+   "id": "mospi-cpi-index-rural",
+   "book": "mospi",
+   "number": 2,
+   "title": "Consumer Price Index by state, monthly (rural)",
+   "unit": "Index",
+   "kind": "states",
+   "freq": "month",
+   "from": "2013-01",
+   "to": "2026-11",
+   "rows": 39,
+   "alias": "cpi prices",
+   "words": "mospi nso inflation cost of living retail month"
+  },
+  {
+   "id": "mospi-cpi-index-urban",
+   "book": "mospi",
+   "number": 3,
+   "title": "Consumer Price Index by state, monthly (urban)",
+   "unit": "Index",
+   "kind": "states",
+   "freq": "month",
+   "from": "2013-01",
+   "to": "2026-11",
+   "rows": 39,
+   "alias": "cpi prices",
+   "words": "mospi nso inflation cost of living retail month"
+  },
+  {
+   "id": "mospi-cpi-inflation-combined",
+   "book": "mospi",
+   "number": 4,
+   "title": "Inflation (CPI) by state, monthly (rural and urban combined)",
+   "unit": "% change from a year earlier",
+   "kind": "states",
+   "freq": "month",
+   "from": "2014-01",
+   "to": "2026-11",
+   "rows": 39,
+   "alias": "cpi prices",
+   "words": "mospi nso inflation cost of living retail month"
+  },
+  {
+   "id": "mospi-cpi-inflation-rural",
+   "book": "mospi",
+   "number": 5,
+   "title": "Inflation (CPI) by state, monthly (rural)",
+   "unit": "% change from a year earlier",
+   "kind": "states",
+   "freq": "month",
+   "from": "2014-01",
+   "to": "2026-11",
+   "rows": 39,
+   "alias": "cpi prices",
+   "words": "mospi nso inflation cost of living retail month"
+  },
+  {
+   "id": "mospi-cpi-inflation-urban",
+   "book": "mospi",
+   "number": 6,
+   "title": "Inflation (CPI) by state, monthly (urban)",
+   "unit": "% change from a year earlier",
+   "kind": "states",
+   "freq": "month",
+   "from": "2014-01",
+   "to": "2026-11",
+   "rows": 39,
+   "alias": "cpi prices",
+   "words": "mospi nso inflation cost of living retail month"
+  },
+  {
+   "id": "mospi-cpi-india",
+   "book": "mospi",
+   "number": 7,
+   "title": "Consumer Price Index, All India: rural and urban, monthly",
+   "unit": "Index, 2024 = 100",
+   "kind": "items",
+   "freq": "month",
+   "from": "2013-01",
+   "to": "2026-11",
+   "rows": 3,
+   "alias": "cpi prices",
+   "words": "mospi nso inflation cost of living retail month"
   },
   {
    "id": "hsis-t002",

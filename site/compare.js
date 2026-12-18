@@ -1,7 +1,8 @@
 /* India Data Finder: Compare.
-   Pick a table from the RBI handbooks (data/compare/index.json), pick up to 8 states or items,
-   and see them as lines. Values, % change or an index; a year range; a CSV of what is shown.
-   Tables are written by pipeline/rbi_tables.py. No libraries: the chart is plain SVG.
+   Pick a table (data/compare/index.json), pick up to 8 states or items, and see them as lines.
+   Values, % change or an index; a range of years or months; a CSV of what is shown.
+   Tables are written by pipeline/rbi_tables.py (yearly) and pipeline/mospi.py (monthly, with
+   periods such as "2026-11"). No libraries: the chart is plain SVG.
    The address bar keeps the choices: ?t=<table>&s=<name>|<name>&x=value|change|index&from=&to= */
 (function () {
   "use strict";
@@ -29,7 +30,7 @@
     intro: $("cmp-intro"), counts: $("cmp-counts"), block: $("chart-block"), empty: $("cmp-empty"),
     title: $("chart-title"), sub: $("chart-sub"), legend: $("legend"), wrap: $("chart-wrap"), svg: $("chart"), tip: $("tip"),
     chartNote: $("chart-note"), csv: $("csv"), copy: $("copy-link"), copied: $("copied"), numbers: $("numbers"), source: $("source"),
-    foot: $("footnotes"), footList: $("footnote-list"), footMore: $("footnote-more"),
+    foot: $("footnotes"), footTitle: $("footnotes-title"), footList: $("footnote-list"), footMore: $("footnote-more"),
   };
 
   let index = null;         // { books, tables }
@@ -49,6 +50,13 @@
     const a = Math.abs(v);
     return fmtNum(v, a >= 1000 ? 0 : a >= 100 ? 1 : 2);
   }
+  // A period as shown: monthly tables store "2026-11" and show "Nov 2026".
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const when = (p, t) => ((t || table).freq === "month" ? `${MONTHS[p.slice(5) - 1]} ${p.slice(0, 4)}` : p);
+  const perYear = () => (table.freq === "month" ? 12 : 1);
+  // What the publisher calls the table: the RBI numbers its tables, MoSPI does not.
+  const ref = (t) => (t.freq === "month" ? "Monthly" : `Table ${t.number}`);
+  const changeWords = () => (table.freq === "month" ? "% change from a year earlier" : "% change from the year before");
   const words = (s) => s.toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, " ").split(/\s+/).filter(Boolean);
   function text(tag, cls, content) {
     const n = document.createElement(tag);
@@ -79,7 +87,7 @@
         if (wantedPlace && t.kind !== "states") return [t, -1];
         const title = words(t.title);
         const alias = words(t.alias || "");
-        const hay = words(`${t.title} ${books[t.book].short} table ${t.number} ${t.unit} ${t.kind === "states" ? "state states statewise" : "india national all india"} ${t.words || ""}`);
+        const hay = words(`${t.title} ${books[t.book].short} ${t.freq === "month" ? "monthly" : `table ${t.number} yearly annual`} ${t.unit} ${t.kind === "states" ? "state states statewise" : "india national all india"} ${t.words || ""}`);
         let score = 0;
         for (const w of qs) {
           if (alias.includes(w)) score += 5;                     // the title spells out a short form (GDP)
@@ -122,7 +130,7 @@
       li.dataset.id = t.id;
       li.dataset.i = i;
       li.append(text("span", "opt-title", t.title));
-      li.append(text("span", "opt-meta muted", `Table ${t.number} · ${t.from === t.to ? t.from : `${t.from} to ${t.to}`}${t.unit ? " · " + t.unit : ""}`));
+      li.append(text("span", "opt-meta muted", `${ref(t)} · ${t.from === t.to ? when(t.from, t) : `${when(t.from, t)} to ${when(t.to, t)}`}${t.unit ? " · " + t.unit : ""}`));
       el.list.append(li);
     });
     if (!found.length) el.list.append(text("li", "list-group", "No table matches. Try a broader word."));
@@ -253,8 +261,8 @@
       b.dataset.name = row.name;
       el.chips.append(b);
     }
-    el.from.replaceChildren(...table.x.map((p, i) => new Option(p, i)));
-    el.to.replaceChildren(...table.x.map((p, i) => new Option(p, i)));
+    el.from.replaceChildren(...table.x.map((p, i) => new Option(when(p), i)));
+    el.to.replaceChildren(...table.x.map((p, i) => new Option(when(p), i)));
   }
 
   function syncControls() {
@@ -303,8 +311,9 @@
       for (const [base, pts] of segs) {
         let shown;
         if (mode === "change") {
-          shown = pts.map(([xi, v], k) => {
-            const prev = k > 0 && pts[k - 1][0] === xi - 1 ? pts[k - 1][1] : null;
+          const at = new Map(pts);
+          shown = pts.map(([xi, v]) => {
+            const prev = at.get(xi - perYear());                 // a year before: 12 months back, or 1 year
             return [xi, v != null && prev != null && prev !== 0 ? (v / prev - 1) * 100 : null];
           });
         } else if (mode === "index") {
@@ -339,35 +348,39 @@
     el.block.hidden = false;
     const src = index.books[table.book];
     el.title.textContent = table.title;
-    const what = mode === "change" ? "% change from the year before" : mode === "index" ? `Index, ${table.x[range[0]]} = 100` : (table.unit || "Value");
-    el.sub.textContent = `${what} · ${src.short}, Table ${table.number}`;
+    const what = mode === "change" ? changeWords() : mode === "index" ? `Index, ${when(table.x[range[0]])} = 100` : (table.unit || "Value");
+    el.sub.textContent = `${what} · ${src.short}${table.number && !table.freq ? `, Table ${table.number}` : ""}`;
     const data = series();
     drawLegend(data);
     drawChart(data);
     drawTable(data);
     const breaks = baseBreaks();
     const notes = [];
-    if (breaks.length) notes.push(`The base year changes at ${breaks.map((b) => b.label).join(", ")} (dashed line); years the RBI gives on both bases are shown on both, and the two are not joined.`);
+    if (breaks.length) notes.push(`The base year changes at ${breaks.map((b) => b.label).join(", ")} (dashed line); ${table.freq === "month" ? "months" : "years"} ${src.who} gives on both bases are shown on both, and the two are not joined.`);
     if (mode === "index" && breaks.length) notes.push("The index restarts at 100 on each base.");
     const marks = (table.marks || []).map((m, i) => (m ? `${table.periods[i]} ${m}` : "")).filter(Boolean);
     if (marks.length) notes.push(`Marked by the RBI: ${marks.join(", ")} (e.g. P = provisional, RE = revised estimate, BE = budget estimate).`);
     if (table.notes) notes.push("Rows of the RBI's table that are not single years (such as months, quarters or averages) are not shown.");
     el.chartNote.textContent = notes.join(" ");
     drawFootnotes(src);
+    const link = (label, href) => Object.assign(text("a", null, label), { href, target: "_blank", rel: "noopener" });
     el.source.replaceChildren(
-      document.createTextNode("Source: Reserve Bank of India, "),
-      Object.assign(text("a", null, `${src.title}, Table ${table.number}`), { href: table.source.table, target: "_blank", rel: "noopener" }),
-      document.createTextNode(" (PDF). About this handbook: "),
+      document.createTextNode(`Source: ${src.publisher}, `),
+      link(table.freq ? src.title : `${src.title}, Table ${table.number}`, table.source.table),
+      document.createTextNode(table.freq ? `, from its open data service on ${day(table.fetched)}. About this source: ` : " (PDF). About this handbook: "),
       Object.assign(text("a", null, "catalogue entry"), { href: `./?q=${encodeURIComponent(src.title)}` }),
       document.createTextNode("."),
     );
     if (table.original) el.source.append(document.createTextNode(` Where the RBI got it: ${table.original.replace(/\.$/, "")}.`));
   }
 
+  const day = (iso) => `${+iso.slice(8)} ${MONTHS[iso.slice(5, 7) - 1]} ${iso.slice(0, 4)}`;
+
   // The notes printed under the RBI's table, in its own words: they say what changed in a series
   // (a state split, a merged bank) and how to read it.
   function drawFootnotes(src) {
     const notes = table.footnotes || [];
+    el.footTitle.textContent = table.freq ? "Notes on this table" : "The RBI’s notes on this table";   // MoSPI's are this site's words
     el.footList.replaceChildren(...notes.map((n) => text("li", null, n)));
     el.footMore.replaceChildren();
     if (table.backNotes) {
@@ -384,7 +397,7 @@
     if (!table.bases) return [];
     const out = [];
     for (let i = 1; i < table.periods.length; i++) {
-      if (table.bases[i] !== table.bases[i - 1]) out.push({ x: table.x.indexOf(table.periods[i]), base: table.bases[i], label: `${table.periods[i]} (base ${table.bases[i - 1] || "earlier"} → ${table.bases[i]})` });
+      if (table.bases[i] !== table.bases[i - 1]) out.push({ x: table.x.indexOf(table.periods[i]), base: table.bases[i], label: `${when(table.periods[i])} (base ${table.bases[i - 1] || "earlier"} → ${table.bases[i]})` });
     }
     return out.filter((b) => b.x >= range[0] && b.x <= range[1]);
   }
@@ -440,13 +453,16 @@
       grid.append(s("text", { x: m.l - 8, y: Y(t) + 4, "text-anchor": "end", class: "axis-label" }, fmt(t)));
     }
     svg.append(grid);
-    // Year labels: as many as fit.
-    const every = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(iw / 64))));
+    // Year or month labels: as many as fit, a whole number of years apart where months are many.
+    let every = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(iw / 72))));
+    if (table.freq === "month" && every > 3) every = every <= 6 ? 6 : Math.ceil(every / 12) * 12;
     const xa = s("g", { class: "x-axis" });
     for (let xi = range[0]; xi <= range[1]; xi++) {
       if ((xi - range[0]) % every && xi !== range[1]) continue;
       if (xi !== range[1] && range[1] - xi < every && (range[1] - range[0]) % every) continue;
-      xa.append(s("text", { x: X(xi), y: H - 10, "text-anchor": "middle", class: "axis-label" }, table.x[xi]));
+      const label = when(table.x[xi]);
+      const over = X(xi) + label.length * 3.7 > W;            // would run off the right edge
+      xa.append(s("text", { x: over ? W : X(xi), y: H - 10, "text-anchor": over ? "end" : "middle", class: "axis-label" }, label));
     }
     svg.append(xa);
     // Base-year changes: a dashed line each, labels stepped down when two are close together.
@@ -456,7 +472,9 @@
       step = x - lastX < 120 ? step + 1 : 0;
       lastX = x;
       svg.append(s("line", { x1: x, x2: x, y1: m.t, y2: m.t + ih, class: "ref" }));
-      svg.append(s("text", { x: x + 4, y: m.t + 12 + step * 15, class: "axis-label ref-label" }, `Base ${b.base}`));
+      const label = `Base ${b.base}`;
+      const left = x + 4 + label.length * 7.5 > W;            // no room on the right: write it on the left
+      svg.append(s("text", { x: left ? x - 4 : x + 4, y: m.t + 12 + step * 15, "text-anchor": left ? "end" : "start", class: "axis-label ref-label" }, label));
     }
 
     // Lines, broken where a value is missing or the base changes.
@@ -517,7 +535,7 @@
     const x = X(xi);
     cross.setAttribute("x1", x);
     cross.setAttribute("x2", x);
-    el.tip.replaceChildren(text("div", "tip-head", table.x[xi]));
+    el.tip.replaceChildren(text("div", "tip-head", when(table.x[xi])));
     const rows = [];
     for (const d of data) {
       for (const sg of d.segs) {
@@ -573,7 +591,7 @@
     const cols = [];
     table.periods.forEach((p, i) => {
       const xi = table.x.indexOf(p);
-      if (xi >= range[0] && xi <= range[1]) cols.push({ p, base: bases[i], xi, label: twoBases && bases[i] ? `${p} (base ${bases[i]})` : p });
+      if (xi >= range[0] && xi <= range[1]) cols.push({ p, base: bases[i], xi, label: twoBases && bases[i] ? `${when(p)} (base ${bases[i]})` : when(p) });
     });
     return cols;
   }
@@ -600,17 +618,18 @@
   el.csv.addEventListener("click", () => {
     const data = series();
     const cols = columns();
+    const src = index.books[table.book];
     const q = (v) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
-    const what = mode === "change" ? "% change from the year before" : mode === "index" ? `index (${table.x[range[0]]} = 100)` : table.unit;
+    const what = mode === "change" ? changeWords() : mode === "index" ? `index (${when(table.x[range[0]])} = 100)` : table.unit;
     const lines = [
       [table.kind === "states" ? "State/UT" : "Series", ...cols.map((c) => c.label)].map(q).join(","),
       ...data.map((d) => [d.name, ...cols.map((c) => { const v = valueAt(d, c); return v == null || !isFinite(v) ? "" : String(+v.toFixed(4)); })].map(q).join(",")),
       "",
       q(`${table.title}; ${what}`),
-      q(`Source: Reserve Bank of India, ${index.books[table.book].title}, Table ${table.number}: ${table.source.table}`),
+      q(`Source: ${src.publisher}, ${src.title}${table.freq ? `, downloaded ${day(table.fetched)}` : `, Table ${table.number}`}: ${table.source.table}`),
       ...(table.original ? [q(`Where the RBI got it: ${table.original}`)] : []),
-      ...(table.footnotes || []).map((n) => q(`RBI note: ${n}`)),
-      q(`Read from the RBI's PDF by India Data Finder (${location.origin}${location.pathname}); check against the original before citing.`),
+      ...(table.footnotes || []).map((n) => q(`${table.freq ? "Note" : "RBI note"}: ${n}`)),
+      q(`${table.freq ? "Downloaded from MoSPI's data service" : "Read from the RBI's PDF"} by India Data Finder (${location.origin}${location.pathname}); check against the original before citing.`),
     ];
     const blob = new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
     const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: `${table.id}-${mode}.csv` });
@@ -655,9 +674,8 @@
     .then((r) => r.json())
     .then((data) => {
       index = data;
-      const nStates = index.tables.filter((t) => t.book === "states").length;
-      const nEcon = index.tables.filter((t) => t.book === "economy").length;
-      el.counts.textContent = `${index.tables.length} tables so far: ${nStates} from the RBI's Handbook of Statistics on Indian States and ${nEcon} from its Handbook of Statistics on the Indian Economy.`;
+      const count = (book) => index.tables.filter((t) => t.book === book).length;
+      el.counts.textContent = `${index.tables.length} tables so far: ${count("states")} from the RBI's Handbook of Statistics on Indian States, ${count("economy")} from its Handbook of Statistics on the Indian Economy and ${count("mospi")} monthly price tables from the statistics ministry (MoSPI).`;
       const p = new URLSearchParams(location.search);
       const t = p.get("t");
       if (t && index.tables.some((x) => x.id === t)) {
